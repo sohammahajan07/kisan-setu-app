@@ -170,6 +170,30 @@ export interface RatePredictionIntelligence {
   sevenDayForecast: PricePredictionPoint[];
 }
 
+export interface HistoricalPricePoint {
+  dateStr: string;
+  dayLabel: string;
+  dayLabelHi?: string;
+  dayLabelMr?: string;
+  minPrice: number;
+  modalPrice: number;
+  maxPrice: number;
+  arrivalsQuintals: number;
+}
+
+export interface ApmcFeedMeta {
+  source: 'data.gov.in' | 'live-auction-feed' | 'offline-cache';
+  sourceLabel: string;
+  apiConfigured: boolean;
+  lastSyncedAt: string;
+  pollIntervalSeconds: number;
+  tickCount: number;
+  totalYards: number;
+  isLoading: boolean;
+  error?: string | null;
+  upstreamMessage?: string;
+}
+
 export interface MandiRate {
   id: string;
   vegetableName: string;
@@ -185,6 +209,7 @@ export interface MandiRate {
   changePercent: number;
   lastUpdated: string;
   unit: '₹/kg';
+  historical7Days?: HistoricalPricePoint[];
   prediction?: RatePredictionIntelligence;
 }
 

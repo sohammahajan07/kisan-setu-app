@@ -5,7 +5,8 @@ import {
   Language,
   ProduceListing,
   BidOffer,
-  UserProfile
+  UserProfile,
+  ApmcFeedMeta
 } from '../types/market';
 import { TRANSLATIONS } from '../utils/translations';
 import {
@@ -23,10 +24,13 @@ import {
   Sparkles,
   ArrowUpRight,
   ArrowDownRight,
-  Eye
+  Eye,
+  RefreshCw
 } from 'lucide-react';
 import { PredictionDetailModal } from './PredictionDetailModal';
 import { generateRatePrediction } from '../utils/ratePredictor';
+import { calculateDealAmount } from '../utils/units';
+import { MandiRateMobileCards } from './MandiRateMobileCards';
 
 interface ApmcViewProps {
   currentUser: UserProfile;
@@ -37,6 +41,8 @@ interface ApmcViewProps {
   listings: ProduceListing[];
   bids: BidOffer[];
   currentLang: Language;
+  feedMeta?: ApmcFeedMeta;
+  onRefreshRates?: () => void;
 }
 
 export const ApmcView: React.FC<ApmcViewProps> = ({
@@ -48,11 +54,17 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
   listings,
   bids,
   currentLang,
+  feedMeta,
+  onRefreshRates,
 }) => {
   const t = TRANSLATIONS[currentLang];
   const [activeTab, setActiveTab] = useState<'rates' | 'gate-passes' | 'new-gate-pass'>('rates');
   const [selectedMandiYard, setSelectedMandiYard] = useState<string>('All');
-  const [selectedPredictionRate, setSelectedPredictionRate] = useState<MandiRate | null>(null);
+  const [selectedPredictionRateId, setSelectedPredictionRateId] = useState<string | null>(null);
+
+  const selectedPredictionRate = selectedPredictionRateId
+    ? mandiRates.find((r) => r.id === selectedPredictionRateId) || null
+    : null;
 
   // Gate Pass form state
   const [farmerName, setFarmerName] = useState<string>('Ramesh Patil (Nashik)');
@@ -66,10 +78,13 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
   const [gateNumber, setGateNumber] = useState<string>('Gate No. 4 (Vegetable Yard)');
 
   const totalArrivalsQtl = mandiRates.reduce((acc, curr) => acc + curr.dailyArrivalQuintals, 0);
+  const uniqueMandisCount = new Set(mandiRates.map((r) => r.mandiName)).size;
+  const previewTotalAmount = calculateDealAmount(quantity, unit, ratePerKg);
+  const previewMandiFee = Math.round((previewTotalAmount * 1.05) / 100);
 
   const handleGenerateGatePass = (e: React.FormEvent) => {
     e.preventDefault();
-    const totalAmount = quantity * ratePerKg;
+    const totalAmount = calculateDealAmount(quantity, unit, ratePerKg);
     const mandiFeePercent = 1.05;
     const mandiFeeAmount = Math.round((totalAmount * mandiFeePercent) / 100);
 
@@ -104,11 +119,11 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       
       {/* Top Banner / APMC Authority Header */}
-      <div className="bg-gradient-to-r from-emerald-950 via-stone-900 to-emerald-950 rounded-2xl p-6 text-white shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-emerald-950 via-stone-900 to-emerald-950 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
@@ -118,22 +133,22 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                 {t.verifiedUser}
               </span>
             </div>
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
               {currentLang === 'hi'
                 ? 'लाइव मंडी भाव बुलेटिन व आधिकारिक गेट पास'
                 : currentLang === 'mr'
                 ? 'थेट बाजारभाव बुलेटिन व अधिकृत गेट पास'
                 : 'Live Mandi Auction Bulletin & Gate Clearance'}
             </h2>
-            <p className="text-xs text-stone-300 max-w-2xl">
+            <p className="text-[11px] sm:text-xs text-stone-300 max-w-2xl">
               {t.officialMandiFeed}
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
             <button
               onClick={() => setActiveTab('new-gate-pass')}
-              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>{t.generateGatePass}</span>
@@ -142,64 +157,66 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
         </div>
 
         {/* APMC Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-stone-800 text-xs">
-          <div className="bg-stone-900/80 p-3 rounded-xl border border-stone-800">
-            <span className="text-stone-400 block text-[11px]">{t.todayArrivals}</span>
-            <span className="text-xl font-bold text-white">{totalArrivalsQtl.toLocaleString('en-IN')} Qtl</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-stone-800 text-xs">
+          <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.todayArrivals}</span>
+            <span className="text-base sm:text-xl font-bold text-white">{totalArrivalsQtl.toLocaleString('en-IN')} Qtl</span>
           </div>
-          <div className="bg-stone-900/80 p-3 rounded-xl border border-stone-800">
-            <span className="text-stone-400 block text-[11px]">Active Mandis</span>
-            <span className="text-xl font-bold text-emerald-400">{mandiRates.length} Yards</span>
+          <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">Active Mandis</span>
+            <span className="text-base sm:text-xl font-bold text-emerald-400">{uniqueMandisCount} Yards</span>
           </div>
-          <div className="bg-stone-900/80 p-3 rounded-xl border border-stone-800">
-            <span className="text-stone-400 block text-[11px]">Cleared Gate Passes</span>
-            <span className="text-xl font-bold text-white">{gatePasses.length}</span>
+          <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">Cleared Gate Passes</span>
+            <span className="text-base sm:text-xl font-bold text-white">{gatePasses.length}</span>
           </div>
-          <div className="bg-stone-900/80 p-3 rounded-xl border border-stone-800">
-            <span className="text-stone-400 block text-[11px]">{t.mandiCess}</span>
-            <span className="text-xl font-bold text-emerald-300">1.05% Statutory</span>
+          <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.mandiCess}</span>
+            <span className="text-base sm:text-xl font-bold text-emerald-300">1.05% Cess</span>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center justify-between border-b border-stone-200">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-px">
           <button
             onClick={() => setActiveTab('rates')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 transition ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'rates'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
             {t.liveMandiRates} ({mandiRates.length})
           </button>
           <button
             onClick={() => setActiveTab('gate-passes')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 transition ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'gate-passes'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {currentLang === 'hi' ? 'जारी किए गए गेट पास' : currentLang === 'mr' ? 'जारी केलेले गेट पास' : 'Issued Gate Passes'} ({gatePasses.length})
+            <span className="sm:hidden">{currentLang === 'hi' ? 'गेट पास' : currentLang === 'mr' ? 'गेट पास' : 'Gate Passes'} ({gatePasses.length})</span>
+            <span className="hidden sm:inline">{currentLang === 'hi' ? 'जारी किए गए गेट पास' : currentLang === 'mr' ? 'जारी केलेले गेट पास' : 'Issued Gate Passes'} ({gatePasses.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('new-gate-pass')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 transition ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'new-gate-pass'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {t.generateGatePass}
+            <span className="sm:hidden">{currentLang === 'hi' ? '+ नया पास' : currentLang === 'mr' ? '+ नवीन पास' : '+ New Pass'}</span>
+            <span className="hidden sm:inline">{t.generateGatePass}</span>
           </button>
         </div>
 
         {/* Read-Only Notice Badge */}
-        <div className="hidden sm:flex items-center gap-1.5 text-xs text-stone-600 bg-stone-100 px-2.5 py-1 rounded-lg">
-          <Lock className="w-3.5 h-3.5 text-stone-500" />
+        <div className="hidden sm:flex items-center gap-1.5 text-xs text-stone-600 dark:text-stone-300 bg-stone-100 dark:bg-stone-800 px-2.5 py-1 rounded-lg shrink-0 mb-1">
+          <Lock className="w-3.5 h-3.5 text-stone-500 dark:text-stone-400" />
           <span className="font-medium">{t.readOnlyNotice}</span>
         </div>
       </div>
@@ -225,9 +242,31 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-stone-800 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-700">
-              <Radio className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 animate-pulse" />
-              <span>{t.officialMandiFeed}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 bg-white dark:bg-stone-800 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-700">
+                <Radio className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 animate-pulse" />
+                <span>
+                  {feedMeta?.source === 'data.gov.in'
+                    ? 'AGMARKNET API Live'
+                    : t.officialMandiFeed}
+                </span>
+                {feedMeta?.lastSyncedAt && (
+                  <span className="font-mono text-[10px] text-stone-500 dark:text-stone-400">
+                    ({new Date(feedMeta.lastSyncedAt).toLocaleTimeString('en-IN')})
+                  </span>
+                )}
+              </div>
+              {onRefreshRates && (
+                <button
+                  type="button"
+                  onClick={onRefreshRates}
+                  disabled={feedMeta?.isLoading}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${feedMeta?.isLoading ? 'animate-spin' : ''}`} />
+                  <span>{feedMeta?.isLoading ? 'Syncing...' : 'Sync Now'}</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -293,7 +332,19 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
               </span>
             </div>
 
-            <table className="w-full text-xs text-left">
+            {/* Mobile Card List (zero horizontal scroll) */}
+            <MandiRateMobileCards
+              rates={mandiRates.filter((rate) => {
+                if (selectedMandiYard === 'All' || selectedMandiYard === 'All Maharashtra Mandis') return true;
+                return rate.mandiName.toLowerCase().includes(selectedMandiYard.split(' ')[0].toLowerCase());
+              })}
+              currentLang={currentLang}
+              onSelectPrediction={(id) => setSelectedPredictionRateId(id)}
+              actionLabel={currentLang === 'hi' ? '7D चार्ट' : currentLang === 'mr' ? '७D आलेख' : '7D Forecast'}
+              showOfficialBadge
+            />
+
+            <table className="hidden md:table w-full text-xs text-left">
               <thead className="bg-stone-100 dark:bg-stone-950 text-stone-600 dark:text-stone-400 uppercase text-[10px] tracking-wider border-b border-stone-200 dark:border-stone-800 font-bold">
                 <tr>
                   <th className="px-4 py-3">{t.vegetable}</th>
@@ -387,7 +438,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                                   ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
                                   : isBearish
                                   ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
-                                  : 'bg-stone-200 dark:bg-stone-750 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
+                                  : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
                               }`}
                             >
                               {isBullish ? '▲' : isBearish ? '▼' : '⬌'} {pred.expectedChange7DayPercent >= 0 ? '+' : ''}{pred.expectedChange7DayPercent}%
@@ -395,7 +446,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                           </div>
                           <button
                             type="button"
-                            onClick={() => setSelectedPredictionRate(rate)}
+                            onClick={() => setSelectedPredictionRateId(rate.id)}
                             className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-2 py-0.5 rounded-lg border border-emerald-600 dark:border-emerald-500 transition cursor-pointer w-fit shadow-xs"
                           >
                             <Sparkles className="w-3 h-3 text-emerald-200" />
@@ -423,12 +474,12 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
       {/* Tab 2: Issued Gate Passes */}
       {activeTab === 'gate-passes' && (
         <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
-          <div className="p-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
+          <div className="p-3.5 sm:p-4 bg-stone-50 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <h3 className="font-bold text-stone-900 text-sm">
+              <h3 className="font-bold text-stone-900 dark:text-stone-100 text-sm">
                 {currentLang === 'hi' ? 'जारी किए गए APMC इलेक्ट्रॉनिक गेट पास' : currentLang === 'mr' ? 'जारी केलेले इलेक्ट्रॉनिक गेट पास' : 'Official APMC Electronic Gate Passes'}
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 {currentLang === 'hi'
                   ? 'किसान और व्यापारी के मध्य संपन्न सौदों के अधिकृत ई-पास'
                   : currentLang === 'mr'
@@ -438,7 +489,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             </div>
             <button
               onClick={() => setActiveTab('new-gate-pass')}
-              className="px-3.5 py-1.5 bg-emerald-700 text-white text-xs font-semibold rounded-lg hover:bg-emerald-800 transition"
+              className="w-full sm:w-auto px-3.5 py-2 bg-emerald-700 text-white text-xs font-semibold rounded-lg hover:bg-emerald-800 transition cursor-pointer"
             >
               + {t.generateGatePass}
             </button>
@@ -502,7 +553,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
 
       {/* Tab 3: Create New Gate Pass */}
       {activeTab === 'new-gate-pass' && (
-        <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs max-w-3xl mx-auto space-y-6">
+        <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-4 sm:p-6 shadow-xs max-w-3xl mx-auto space-y-5 sm:space-y-6">
           <div>
             <h3 className="text-lg font-bold text-stone-900">{t.generateGatePass}</h3>
             <p className="text-xs text-stone-500">
@@ -647,28 +698,28 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             </div>
 
             {/* Calculations preview */}
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-1.5 text-xs">
-              <div className="flex justify-between text-stone-700">
+            <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 space-y-1.5 text-xs">
+              <div className="flex justify-between text-stone-700 dark:text-stone-200">
                 <span>{t.totalDealAmount}:</span>
-                <strong>₹{(quantity * ratePerKg).toLocaleString('en-IN')}</strong>
+                <strong>₹{previewTotalAmount.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="flex justify-between text-stone-700">
+              <div className="flex justify-between text-stone-700 dark:text-stone-200">
                 <span>{t.mandiCess}:</span>
-                <strong>₹{Math.round(((quantity * ratePerKg) * 1.05) / 100).toLocaleString('en-IN')}</strong>
+                <strong>₹{previewMandiFee.toLocaleString('en-IN')}</strong>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-200">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 sm:gap-3 pt-3 border-t border-stone-200 dark:border-stone-800">
               <button
                 type="button"
                 onClick={() => setActiveTab('rates')}
-                className="px-4 py-2 border border-stone-300 rounded-lg text-stone-600 hover:bg-stone-50"
+                className="w-full sm:w-auto px-4 py-2.5 border border-stone-300 dark:border-stone-700 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800 cursor-pointer"
               >
                 {t.cancel}
               </button>
               <button
                 type="submit"
-                className="px-6 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-sm"
+                className="w-full sm:w-auto px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-sm cursor-pointer"
               >
                 {t.generateGatePass}
               </button>
@@ -680,7 +731,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
       {/* 7-Day Rate Prediction & 4-Factor Intelligence Modal */}
       <PredictionDetailModal
         rate={selectedPredictionRate}
-        onClose={() => setSelectedPredictionRate(null)}
+        onClose={() => setSelectedPredictionRateId(null)}
         currentLang={currentLang}
       />
 

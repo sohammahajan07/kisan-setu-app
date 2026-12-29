@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ContactEnquiry, UserProfile, Language } from '../types/market';
 import { TRANSLATIONS } from '../utils/translations';
 import { X, ShieldCheck, Lock, Send, AlertCircle } from 'lucide-react';
@@ -31,11 +31,17 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   currentLang,
 }) => {
   const t = TRANSLATIONS[currentLang];
-  const [message, setMessage] = useState<string>(
-    currentUser.role === 'vendor'
-      ? `Hello, we are interested in purchasing this lot of ${referenceTitle}. Please approve our enquiry to share contact and farmgate location.`
-      : `Hello, we can supply this requirement of ${referenceTitle}. Please approve our enquiry to connect directly.`
-  );
+  const [message, setMessage] = useState<string>('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setMessage(
+        currentUser.role === 'vendor'
+          ? `Hello, we are interested in purchasing this lot of ${referenceTitle}. Please approve our enquiry to share contact and farmgate location.`
+          : `Hello, we can supply this requirement of ${referenceTitle}. Please approve our enquiry to connect directly.`
+      );
+    }
+  }, [isOpen, referenceId, referenceTitle, currentUser.role]);
 
   if (!isOpen) return null;
 
@@ -59,27 +65,30 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-md my-6 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-md sm:my-6 max-h-[92dvh] overflow-y-auto pb-safe">
         
         {/* Header */}
-        <div className="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            <div>
-              <h3 className="text-sm font-bold">{t.requestContactModalTitle}</h3>
-              <p className="text-[11px] text-emerald-300">Privacy & Matchmaking Protocol</p>
+        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 sm:py-4">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold truncate">{t.requestContactModalTitle}</h3>
+                <p className="text-[11px] text-emerald-300">Privacy & Matchmaking Protocol</p>
+              </div>
             </div>
+            <button
+              onClick={onClose}
+              className="text-stone-400 hover:text-white p-1.5 rounded-lg transition cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="text-stone-400 hover:text-white p-1 rounded-lg transition"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 text-xs">
           {/* Privacy Note */}
           <div className="bg-stone-50 border border-stone-200 rounded-xl p-3 flex items-start gap-2.5 text-stone-700">
             <Lock className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />

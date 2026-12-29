@@ -47,6 +47,8 @@ import { suggestBestDealForListing, getTransportAdvice } from '../utils/transpor
 import { FarmerInlineVideoPlayer } from './FarmerInlineVideoPlayer';
 import { FarmerBestDealAdvisorModal } from './FarmerBestDealAdvisorModal';
 import { calculateBestFarmerDeal } from '../utils/farmerBestDealOptimizer';
+import { calculateDealAmount } from '../utils/units';
+import { MandiRateMobileCards } from './MandiRateMobileCards';
 
 interface FarmerViewProps {
   currentUser: UserProfile;
@@ -94,7 +96,10 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
   const [selectedMandiYard, setSelectedMandiYard] = useState<string>('All');
   const [counterInputId, setCounterInputId] = useState<string | null>(null);
   const [counterPrice, setCounterPrice] = useState<number>(0);
-  const [selectedPredictionRate, setSelectedPredictionRate] = useState<MandiRate | null>(null);
+  const [selectedPredictionRateId, setSelectedPredictionRateId] = useState<string | null>(null);
+  const selectedPredictionRate = selectedPredictionRateId
+    ? mandiRates.find((r) => r.id === selectedPredictionRateId) || null
+    : null;
   const [selectedTransportListingId, setSelectedTransportListingId] = useState<string | undefined>(undefined);
   const [isBestDealModalOpen, setIsBestDealModalOpen] = useState<boolean>(false);
   const [bestDealTargetListingId, setBestDealTargetListingId] = useState<string | undefined>(undefined);
@@ -123,10 +128,10 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
   const pendingIncomingCount = incomingEnquiries.filter((e) => e.status === 'pending').length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       
       {/* 1. Account Status & Quick Profile Bar */}
-      <div className="bg-emerald-950 text-white p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+      <div className="bg-emerald-950 text-white p-3 sm:p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
             {currentUser.name.slice(0, 2).toUpperCase()}
@@ -146,7 +151,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
         </div>
 
         {/* Quick Demo Switcher for fast verification */}
-        <div className="flex items-center gap-1.5 overflow-x-auto text-xs shrink-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs shrink-0 pb-0.5">
           <span className="text-[11px] text-emerald-300 font-medium mr-1 hidden sm:inline">
             {currentLang === 'hi' ? 'त्वरित किसान खाता:' : currentLang === 'mr' ? 'शेतकरी प्रोफाईल:' : 'Farmer Profile:'}
           </span>
@@ -154,7 +159,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             <button
               key={farmerUser.id}
               onClick={() => onSwitchUser && onSwitchUser(farmerUser)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                 currentUser.id === farmerUser.id
                   ? 'bg-white text-emerald-950 font-bold'
                   : 'bg-emerald-900/80 text-emerald-200 hover:bg-emerald-800'
@@ -166,7 +171,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
           {onOpenLoginModal && (
             <button
               onClick={() => onOpenLoginModal('farmer')}
-              className="px-2.5 py-1 bg-emerald-900/80 hover:bg-emerald-800 text-emerald-300 rounded-lg text-xs font-semibold cursor-pointer border border-emerald-700/60"
+              className="px-2.5 py-1 bg-emerald-900/80 hover:bg-emerald-800 text-emerald-300 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border border-emerald-700/60"
             >
               {currentLang === 'hi' ? '+ नया लॉगिन' : currentLang === 'mr' ? '+ नवीन लॉगिन' : '+ Login'}
             </button>
@@ -175,7 +180,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       </div>
 
       {/* Top Banner / Farmer Welcome */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-6 text-white shadow-xs">
+      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -187,14 +192,14 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                 <span>{t.verifiedUser}</span>
               </span>
             </div>
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
               {currentLang === 'hi'
                 ? 'सत्यापित व्यापारियों को अपनी सब्जी सीधे बेचें'
                 : currentLang === 'mr'
                 ? 'प्रमाणित व्यापाऱ्यांना थेट भाजीपाला विका'
                 : 'Sell Vegetables Directly with Quality Verification'}
             </h2>
-            <p className="text-xs text-emerald-100/80 max-w-2xl leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-emerald-100/85 max-w-2xl leading-relaxed">
               {currentLang === 'hi'
                 ? 'गोपनीयता सुरक्षित प्रणाली: व्यापारियों को फोन और खेत का पता तभी मिलेगा जब आप पूछताछ (Enquiry) स्वीकार करेंगे। ऐसे ही आप व्यापारियों की मांग के लिए संपर्क पूछ सकते हैं।'
                 : currentLang === 'mr'
@@ -203,55 +208,55 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 w-full md:w-auto">
             {onOpenPresentation && (
               <button
                 onClick={onOpenPresentation}
-                className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3.5 py-2.5 rounded-xl text-xs shadow-md transition active:scale-98 cursor-pointer"
+                className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3 py-2.5 rounded-xl text-[11px] sm:text-xs shadow-md transition active:scale-98 cursor-pointer"
                 title="Play 2-minute video presentation on how Krishi Bandhu benefits farmers"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
-                <span>
-                  {currentLang === 'hi' ? '२ मिनट वीडियो प्रस्तुति देखें' : currentLang === 'mr' ? '२ मिनिटांचे व्हिडिओ सादरीकरण' : 'Watch 2-Min Video / PPT'}
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse shrink-0" />
+                <span className="truncate">
+                  {currentLang === 'hi' ? '२ मि. वीडियो' : currentLang === 'mr' ? '२ मि. व्हिडिओ' : '2-Min Video'}
                 </span>
               </button>
             )}
             <button
               onClick={onOpenSellModal}
-              className="flex items-center gap-2 bg-white text-emerald-900 hover:bg-emerald-50 px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
+              className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 bg-white text-emerald-900 hover:bg-emerald-50 px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
             >
-              <Plus className="w-4 h-4 text-emerald-700" />
-              <span>{t.sellProduce}</span>
+              <Plus className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span className="truncate">{t.sellProduce}</span>
             </button>
           </div>
         </div>
 
         {/* Quick KPI stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-emerald-700/50 text-xs">
-          <div className="bg-emerald-950/40 p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[11px]">{t.activeListings}</span>
-            <span className="text-xl font-bold text-white">{listings.length} Lots</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-emerald-700/50 text-xs">
+          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
+            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">{t.activeListings}</span>
+            <span className="text-base sm:text-xl font-bold text-white">{listings.length} Lots</span>
           </div>
-          <div className="bg-emerald-950/40 p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[11px]">{t.quantity}</span>
-            <span className="text-xl font-bold text-white">{(totalVolumeKg / 100).toFixed(1)} Qtl</span>
+          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
+            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">{t.quantity}</span>
+            <span className="text-base sm:text-xl font-bold text-white">{(totalVolumeKg / 100).toFixed(1)} Qtl</span>
           </div>
-          <div className="bg-emerald-950/40 p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[11px]">
+          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
+            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">
               {currentLang === 'hi' ? 'संपर्क पूछताछ' : currentLang === 'mr' ? 'चौकशी विनंत्या' : 'Contact Enquiries'}
             </span>
-            <span className="text-xl font-bold text-amber-300">
-              {incomingEnquiries.length} {pendingIncomingCount > 0 && `(${pendingIncomingCount} pending)`}
+            <span className="text-base sm:text-xl font-bold text-amber-300">
+              {incomingEnquiries.length} {pendingIncomingCount > 0 && <span className="text-xs sm:text-sm">({pendingIncomingCount})</span>}
             </span>
           </div>
-          <div className="bg-emerald-950/40 p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[11px]">{t.mandiBenchmark}</span>
-            <span className="text-xl font-bold text-emerald-300">₹{mandiRates[0]?.modalPricePerKg || 27}/kg</span>
+          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
+            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">{t.mandiBenchmark}</span>
+            <span className="text-base sm:text-xl font-bold text-emerald-300">₹{mandiRates[0]?.modalPricePerKg || 27}/kg</span>
           </div>
         </div>
 
         {/* AI Best Financial & Transportation Deal Banner */}
-        <div className="mt-4 pt-3.5 border-t border-emerald-700/50 bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 p-4 rounded-2xl border border-amber-400/40 text-xs text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="mt-3 sm:mt-4 bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 p-3 sm:p-4 rounded-2xl border border-amber-400/40 text-xs text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
               <Trophy className="w-5 h-5 fill-stone-950 text-stone-950" />
@@ -368,74 +373,79 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center justify-between border-b border-stone-200">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-px">
           <button
             onClick={() => setActiveTab('listings')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'listings'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {t.myLotsAndBids} ({listings.length})
+            <span className="sm:hidden">{currentLang === 'hi' ? 'मेरी फसल' : currentLang === 'mr' ? 'माझा माल' : 'My Lots'} ({listings.length})</span>
+            <span className="hidden sm:inline">{t.myLotsAndBids} ({listings.length})</span>
           </button>
           
           <button
             onClick={() => setActiveTab('enquiries')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'enquiries'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            <span>{t.enquiriesTab}</span>
+            <span className="sm:hidden">{currentLang === 'hi' ? 'पूछताछ' : currentLang === 'mr' ? 'चौकशी' : 'Enquiries'}</span>
+            <span className="hidden sm:inline">{t.enquiriesTab}</span>
             {pendingIncomingCount > 0 && (
-              <span className="bg-amber-500 text-stone-900 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+              <span className="bg-amber-500 text-stone-950 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
                 {pendingIncomingCount}
               </span>
             )}
           </button>
 
           <button
-            onClick={() => setActiveTab('requirements')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'requirements'
-                ? 'border-emerald-700 text-emerald-800 dark:text-emerald-300'
-                : 'border-transparent text-stone-500 hover:text-stone-800 dark:hover:text-stone-300'
-            }`}
-          >
-            <Lock className="w-3.5 h-3.5 text-amber-500" />
-            <span>{currentLang === 'hi' ? 'व्यापारी मांग व प्रोफाइल' : currentLang === 'mr' ? 'व्यापारी मागण्या व प्रोफाईल' : 'Vendor Profiles & Demands'}</span>
-            <span className="bg-amber-400 text-stone-950 text-[9px] font-black px-1.5 py-0.2 rounded-full uppercase shadow-2xs">
-              OTP
-            </span>
-          </button>
-
-          <button
             onClick={() => setActiveTab('mandi')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'mandi'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {t.liveMandiRates}
+            <span className="sm:hidden">{currentLang === 'hi' ? 'मंडी भाव' : currentLang === 'mr' ? 'बाजारभाव' : 'Mandi Rates'}</span>
+            <span className="hidden sm:inline">{t.liveMandiRates}</span>
           </button>
 
           {/* Transport & Logistics Deals Tab */}
           <button
             onClick={() => setActiveTab('transport')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer ${
               activeTab === 'transport'
-                ? 'border-emerald-700 text-emerald-800 font-bold'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 font-bold'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            <Truck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{t.transportDeals}</span>
-            <span className="bg-amber-400 text-stone-950 text-[10px] font-black px-1.5 py-0.2 rounded-full shadow-2xs">
-              {currentLang === 'hi' ? '४५% बचत' : currentLang === 'mr' ? '४५% बचत' : 'Save 45%'}
+            <Truck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span className="sm:hidden">{currentLang === 'hi' ? 'परिवहन' : currentLang === 'mr' ? 'वाहतूक' : 'Transport'}</span>
+            <span className="hidden sm:inline">{t.transportDeals}</span>
+            <span className="bg-amber-400 text-stone-950 text-[9px] sm:text-[10px] font-black px-1.5 py-0.2 rounded-full shadow-2xs">
+              {currentLang === 'hi' ? '-45%' : '-45%'}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('requirements')}
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
+              activeTab === 'requirements'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
+            }`}
+          >
+            <Lock className="w-3.5 h-3.5 text-amber-500" />
+            <span className="sm:hidden">{currentLang === 'hi' ? 'व्यापारी' : currentLang === 'mr' ? 'व्यापारी' : 'Vendors'}</span>
+            <span className="hidden sm:inline">{currentLang === 'hi' ? 'व्यापारी मांग व प्रोफाइल' : currentLang === 'mr' ? 'व्यापारी मागण्या व प्रोफाईल' : 'Vendor Profiles & Demands'}</span>
+            <span className="bg-amber-400 text-stone-950 text-[9px] font-black px-1.5 py-0.2 rounded-full uppercase shadow-2xs">
+              OTP
             </span>
           </button>
 
@@ -445,37 +455,33 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
               setBestDealTargetListingId(listings[0]?.id);
               setIsBestDealModalOpen(true);
             }}
-            className="pb-3 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer border-transparent text-amber-700 dark:text-amber-400 hover:text-amber-900 bg-amber-50/70 dark:bg-amber-950/40 rounded-t-lg shadow-2xs"
+            className="pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer border-transparent text-amber-700 dark:text-amber-400 hover:text-amber-900 bg-amber-50/70 dark:bg-amber-950/40 rounded-t-lg shadow-2xs"
             title="Open AI Best Financial & Transport Deal Advisor"
           >
             <Trophy className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-            <span>{currentLang === 'hi' ? 'सर्वोत्तम डील (Best Deal)' : currentLang === 'mr' ? 'सर्वोत्तम डील (Best Deal)' : 'Best Deal Advisor'}</span>
-            <span className="bg-amber-400 text-stone-950 text-[10px] font-black px-1.5 py-0.2 rounded-full shadow-2xs">
-              AI #1
-            </span>
+            <span className="sm:hidden">{currentLang === 'hi' ? 'बेस्ट डील' : currentLang === 'mr' ? 'बेस्ट डील' : 'Best Deal'}</span>
+            <span className="hidden sm:inline">{currentLang === 'hi' ? 'सर्वोत्तम डील (Best Deal)' : currentLang === 'mr' ? 'सर्वोत्तम डील (Best Deal)' : 'Best Deal Advisor'}</span>
           </button>
 
           {/* 2-Min Express Video Tab */}
           <button
             onClick={() => setActiveTab('video')}
-            className={`pb-3 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer ${
               activeTab === 'video'
-                ? 'border-emerald-700 text-emerald-800 font-extrabold bg-emerald-50/50 rounded-t-lg'
-                : 'border-transparent text-amber-700 hover:text-amber-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 font-extrabold bg-emerald-50/50 dark:bg-emerald-950/40 rounded-t-lg'
+                : 'border-transparent text-amber-700 dark:text-amber-400 hover:text-amber-800'
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-            <Film className="w-3.5 h-3.5 text-amber-600" />
-            <span>{currentLang === 'hi' ? 'किसान वीडियो व डाउनलोड (२ मिनट)' : currentLang === 'mr' ? 'शेतकरी व्हिडिओ व डाउनलोड (२ मि.)' : 'Farmer Video & Download (2 Min)'}</span>
-            <span className="bg-emerald-600 text-white text-[10px] font-black px-1.5 py-0.2 rounded-full shadow-2xs">
-              HD
-            </span>
+            <Film className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+            <span className="sm:hidden">{currentLang === 'hi' ? 'वीडियो' : currentLang === 'mr' ? 'व्हिडिओ' : 'Video'}</span>
+            <span className="hidden sm:inline">{currentLang === 'hi' ? 'किसान वीडियो व डाउनलोड (२ मिनट)' : currentLang === 'mr' ? 'शेतकरी व्हिडिओ व डाउनलोड (२ मि.)' : 'Farmer Video & Download (2 Min)'}</span>
           </button>
         </div>
 
         <button
           onClick={onOpenSellModal}
-          className="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1 mb-2 shrink-0 cursor-pointer"
+          className="hidden sm:flex text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline items-center gap-1 mb-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t.sellProduce}</span>
@@ -655,7 +661,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                 </div>
                                 <button
                                   type="button"
-                                  onClick={() => setSelectedPredictionRate(matchingRate)}
+                                  onClick={() => setSelectedPredictionRateId(matchingRate.id)}
                                   className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-[11px] font-black rounded-lg border border-emerald-600 dark:border-emerald-500 shrink-0 cursor-pointer shadow-xs self-start sm:self-center transition"
                                 >
                                   {currentLang === 'hi' ? 'पूर्वानुमान देखें' : currentLang === 'mr' ? 'अंदाज पहा' : 'Forecast Details'}
@@ -742,9 +748,11 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                             ) : (
                               <div className="space-y-2">
                                 {listingBids.map((bid) => {
-                                  const totalBidAmount =
-                                    (bid.unit === 'quintal' ? bid.offeredQuantity * 100 : bid.offeredQuantity) *
-                                    bid.offeredPricePerKg;
+                                  const totalBidAmount = calculateDealAmount(
+                                    bid.offeredQuantity,
+                                    bid.unit,
+                                    bid.offeredPricePerKg
+                                  );
                                   const isCountering = counterInputId === bid.id;
                                   const isBidContactApproved = lotApprovedEnquiry || bid.status === 'accepted';
 
@@ -807,14 +815,14 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
                                       {/* Counter Offer Input */}
                                       {isCountering && (
-                                        <div className="mt-3 pt-3 border-t border-stone-200 flex items-center gap-2">
+                                        <div className="mt-3 pt-3 border-t border-stone-200 dark:border-stone-700 flex flex-wrap items-center gap-2">
                                           <input
                                             type="number"
                                             step="0.5"
                                             placeholder="Enter counter price ₹/kg"
                                             value={counterPrice || ''}
                                             onChange={(e) => setCounterPrice(Number(e.target.value))}
-                                            className="px-2.5 py-1.5 border border-stone-300 rounded-lg text-xs w-48 font-bold"
+                                            className="px-2.5 py-2 border border-stone-300 dark:border-stone-700 rounded-lg text-xs flex-1 min-w-[140px] max-w-[200px] font-bold"
                                           />
                                           <button
                                             onClick={() => {
@@ -823,13 +831,13 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                                 setCounterInputId(null);
                                               }
                                             }}
-                                            className="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-semibold cursor-pointer"
+                                            className="px-3 py-2 bg-emerald-700 text-white rounded-lg text-xs font-semibold cursor-pointer"
                                           >
                                             Send Counter Rate
                                           </button>
                                           <button
                                             onClick={() => setCounterInputId(null)}
-                                            className="px-2 py-1.5 text-stone-500 hover:text-stone-700 text-xs cursor-pointer"
+                                            className="px-2 py-2 text-stone-500 hover:text-stone-700 text-xs cursor-pointer"
                                           >
                                             Cancel
                                           </button>
@@ -837,12 +845,12 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                       )}
 
                                       {/* Bid Actions */}
-                                      <div className="mt-2.5 pt-2 border-t border-stone-100 flex items-center justify-between">
+                                      <div className="mt-2.5 pt-2 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                         <span className="text-[10px] text-stone-500">
                                           Received {bid.createdAt}
                                         </span>
 
-                                        <div className="flex items-center gap-2">
+                                        <div className="flex flex-wrap items-center gap-2">
                                           {bid.status === 'pending' ? (
                                             <>
                                               <button
@@ -1202,7 +1210,19 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
               </span>
             </div>
 
-            <table className="w-full text-xs text-left">
+            {/* Mobile Card List (zero horizontal scroll) */}
+            <MandiRateMobileCards
+              rates={mandiRates.filter(
+                (r) =>
+                  selectedMandiYard === 'All' ||
+                  r.mandiName.toLowerCase().includes(selectedMandiYard.toLowerCase().replace(' apmc', ''))
+              )}
+              currentLang={currentLang}
+              onSelectPrediction={(id) => setSelectedPredictionRateId(id)}
+              actionLabel={currentLang === 'hi' ? '7D अंदाज' : currentLang === 'mr' ? '७D अंदाज' : '7D Forecast'}
+            />
+
+            <table className="hidden md:table w-full text-xs text-left">
               <thead className="bg-stone-100 dark:bg-stone-950 text-stone-600 dark:text-stone-400 uppercase text-[10px] tracking-wider border-b border-stone-200 dark:border-stone-800 font-bold">
                 <tr>
                   <th className="px-4 py-3">{t.vegetable}</th>
@@ -1273,7 +1293,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                     ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
                                     : isBearish
                                     ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
-                                    : 'bg-stone-200 dark:bg-stone-750 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
+                                    : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
                                 }`}
                               >
                                 {isBullish ? '▲' : isBearish ? '▼' : '⬌'} {pred.expectedChange7DayPercent >= 0 ? '+' : ''}{pred.expectedChange7DayPercent}%
@@ -1281,7 +1301,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                             </div>
                             <button
                               type="button"
-                              onClick={() => setSelectedPredictionRate(rate)}
+                              onClick={() => setSelectedPredictionRateId(rate.id)}
                               className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-2 py-0.5 rounded-lg border border-emerald-600 dark:border-emerald-500 transition cursor-pointer w-fit shadow-xs"
                             >
                               <Sparkles className="w-3 h-3 text-emerald-200" />
@@ -1321,7 +1341,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       {/* 7-Day Rate Prediction & 4-Factor Intelligence Modal */}
       <PredictionDetailModal
         rate={selectedPredictionRate}
-        onClose={() => setSelectedPredictionRate(null)}
+        onClose={() => setSelectedPredictionRateId(null)}
         currentLang={currentLang}
       />
 

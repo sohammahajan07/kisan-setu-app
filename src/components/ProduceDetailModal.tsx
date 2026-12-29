@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ProduceListing, MandiRate, BidOffer, Language, ContactEnquiry, UserProfile } from '../types/market';
 import { TRANSLATIONS } from '../utils/translations';
+import { convertQuantityToKg, calculateDealAmount, findMatchingMandiRate } from '../utils/units';
 import {
   X,
   Sparkles,
@@ -60,24 +61,24 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
   );
   const [bidSubmitted, setBidSubmitted] = useState<boolean>(false);
 
+  // Sync form state whenever user opens a different listing or switches accounts
+  useEffect(() => {
+    if (isOpen && listing) {
+      setOfferedPrice(listing.expectedPricePerKg);
+      setOfferedQuantity(listing.quantity);
+      setVendorName(currentUser.name);
+      setVendorPhone(currentUser.phone);
+      setVendorLocation(currentUser.location);
+      setBidSubmitted(false);
+    }
+  }, [isOpen, listing, currentUser]);
+
   if (!isOpen || !listing) return null;
 
-  const matchingRate = mandiRates.find((r) =>
-    r.vegetableName.toLowerCase().includes(listing.vegetableName.split(' ')[0].toLowerCase())
-  );
+  const matchingRate = findMatchingMandiRate(mandiRates, listing.vegetableName, listing.mandiYard);
 
-  const priceDiff = matchingRate ? listing.expectedPricePerKg - matchingRate.modalPricePerKg : 0;
-  const priceDiffPercent = matchingRate
-    ? ((priceDiff / matchingRate.modalPricePerKg) * 100).toFixed(1)
-    : '0';
-
-  const totalKg =
-    listing.unit === 'quintal'
-      ? offeredQuantity * 100
-      : listing.unit === 'crate'
-      ? offeredQuantity * 25
-      : offeredQuantity;
-  const totalOfferAmount = totalKg * offeredPrice;
+  const totalKg = convertQuantityToKg(offeredQuantity, listing.unit);
+  const totalOfferAmount = calculateDealAmount(offeredQuantity, listing.unit, offeredPrice);
 
   // Check if contact has been approved by the farmer for this lot
   const isContactApproved = enquiries.some(
@@ -107,31 +108,34 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-4xl my-6 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-4xl sm:my-6 max-h-[92dvh] flex flex-col overflow-hidden">
         
         {/* Header */}
-        <div className="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="bg-emerald-800 text-emerald-100 text-xs font-bold px-2.5 py-1 rounded-md">
-              {listing.qualityGrade}
+        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="bg-emerald-800 text-emerald-100 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-1 rounded-md shrink-0">
+                {listing.qualityGrade}
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-lg font-bold truncate">{listing.vegetableName}</h2>
+                <p className="text-[11px] sm:text-xs text-emerald-300 truncate">
+                  {t.variety}: {listing.variety} · Farmer: {listing.farmerName}
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-lg font-bold">{listing.vegetableName}</h2>
-              <p className="text-xs text-emerald-300">
-                {t.variety}: {listing.variety} · Farmer: {listing.farmerName}
-              </p>
-            </div>
+            <button
+              onClick={onClose}
+              className="text-stone-400 hover:text-white p-1.5 rounded-lg transition cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="text-stone-400 hover:text-white p-1 rounded-lg transition cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 max-h-[80vh] overflow-y-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 flex-1 overflow-y-auto pb-safe">
           
           {/* Left Column: Photo Inspection & Quality Metrics */}
           <div className="p-6 border-b md:border-b-0 md:border-r border-stone-200 space-y-5 bg-stone-50/50">
@@ -319,7 +323,35 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                 </span>
               </div>
 
-              {bidSubmitted ? (
+              {listing.status === 'sold' ? (
+                <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 p-4 rounded-xl text-center space-y-1">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 mx-auto" />
+                  <p className="font-bold text-sm">
+                    {currentLang === 'hi' ? 'यह लॉट बिक चुका है' : currentLang === 'mr' ? 'हा लॉट विकला गेला आहे' : 'This Produce Lot Has Been Sold'}
+                  </p>
+                  <p className="text-xs opacity-80">
+                    {currentLang === 'hi' ? 'आधिकारिक APMC गेट पास जारी किया जा चुका है।' : 'Official APMC Gate Pass has been issued for this contract.'}
+                  </p>
+                </div>
+              ) : currentRole === 'farmer' ? (
+                <div className="bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4 rounded-xl space-y-2 text-xs text-stone-700 dark:text-stone-300">
+                  <div className="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>
+                      {currentLang === 'hi'
+                        ? 'किसान पूर्वावलोकन मोड'
+                        : currentLang === 'mr'
+                        ? 'शेतकरी पूर्वावलोकन मोड'
+                        : 'Farmer Lot Preview'}
+                    </span>
+                  </div>
+                  <p className="leading-relaxed">
+                    {currentLang === 'hi'
+                      ? 'यह आपका उत्पाद विवरण है जैसा कि सत्यापित खरीदारों को दिखाई देता है। बोलियां स्वीकार करने या मोलभाव करने के लिए "मेरी सब्जियां" टैब का उपयोग करें।'
+                      : 'This is how your produce lot appears to verified wholesale buyers. Use the My Produce Lots tab to accept, counter, or decline incoming bids.'}
+                  </p>
+                </div>
+              ) : bidSubmitted ? (
                 <div className="bg-emerald-100 border border-emerald-300 text-emerald-900 p-4 rounded-xl text-center space-y-1">
                   <CheckCircle2 className="w-6 h-6 text-emerald-700 mx-auto" />
                   <p className="font-bold text-sm">Bid Successfully Submitted!</p>

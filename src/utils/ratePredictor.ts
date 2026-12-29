@@ -1,4 +1,79 @@
-import { MandiRate, RatePredictionIntelligence, PricePredictionPoint, Language } from '../types/market';
+import { MandiRate, RatePredictionIntelligence, PricePredictionPoint, HistoricalPricePoint, Language } from '../types/market';
+
+function hashString(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+/**
+ * Generates a realistic 7-day historical price & arrival series anchored to the rate's current price.
+ */
+export function buildHistorical7Days(rate: MandiRate): HistoricalPricePoint[] {
+  if (rate.historical7Days && rate.historical7Days.length >= 2) {
+    return rate.historical7Days;
+  }
+
+  const seed = hashString(rate.id || rate.vegetableName);
+  const modal = rate.modalPricePerKg;
+  const minRatio = modal > 0 ? rate.minPricePerKg / modal : 0.85;
+  const maxRatio = modal > 0 ? rate.maxPricePerKg / modal : 1.15;
+  const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dayNamesHi = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+  const dayNamesMr = ['रवि', 'सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const today = new Date();
+  const points: HistoricalPricePoint[] = [];
+
+  for (let daysAgo = 6; daysAgo >= 0; daysAgo--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - daysAgo);
+    const dayIdx = d.getDay();
+    const formattedDate = `${d.getDate()} ${monthNames[d.getMonth()]}`;
+
+    if (daysAgo === 0) {
+      points.push({
+        dateStr: formattedDate,
+        dayLabel: 'Today',
+        dayLabelHi: 'आज',
+        dayLabelMr: 'आज',
+        minPrice: Number(rate.minPricePerKg.toFixed(1)),
+        modalPrice: Number(modal.toFixed(1)),
+        maxPrice: Number(rate.maxPricePerKg.toFixed(1)),
+        arrivalsQuintals: Math.round(rate.dailyArrivalQuintals),
+      });
+      continue;
+    }
+
+    const driftProgress = daysAgo / 6;
+    const slopeOffset = -((rate.changePercent * 1.45) / 100) * driftProgress;
+    const wave = Math.sin(daysAgo * 1.35 + (seed % 11)) * 0.032;
+    const factor = Math.max(0.78, Math.min(1.22, 1 + slopeOffset + wave));
+    const histModal = Number((modal * factor).toFixed(1));
+    const histMin = Number((histModal * minRatio).toFixed(1));
+    const histMax = Number((histModal * maxRatio).toFixed(1));
+    const histArrivals = Math.max(
+      200,
+      Math.round(rate.dailyArrivalQuintals * (1 - slopeOffset * 0.9 + Math.cos(daysAgo + (seed % 7)) * 0.08))
+    );
+
+    points.push({
+      dateStr: formattedDate,
+      dayLabel: `${dayNamesEn[dayIdx]} ${d.getDate()}`,
+      dayLabelHi: `${dayNamesHi[dayIdx]} ${d.getDate()}`,
+      dayLabelMr: `${dayNamesMr[dayIdx]} ${d.getDate()}`,
+      minPrice: histMin,
+      modalPrice: histModal,
+      maxPrice: histMax,
+      arrivalsQuintals: histArrivals,
+    });
+  }
+
+  return points;
+}
 
 /**
  * Predicts next 7 days rate based on:
@@ -378,13 +453,17 @@ export function generateRatePrediction(rate: MandiRate): RatePredictionIntellige
 }
 
 /**
- * Enriches an array of MandiRate objects with 7-day prediction intelligence.
+ * Enriches an array of MandiRate objects with 7-day prediction intelligence and 7-day historical trend points.
  */
-export function enrichMandiRatesWithPredictions(rates: MandiRate[]): MandiRate[] {
-  return rates.map((rate) => ({
-    ...rate,
-    prediction: rate.prediction || generateRatePrediction(rate)
-  }));
+export function enrichMandiRatesWithPredictions(rates: MandiRate[], forceRecompute = false): MandiRate[] {
+  return rates.map((rate) => {
+    const historical7Days = buildHistorical7Days(rate);
+    return {
+      ...rate,
+      historical7Days,
+      prediction: forceRecompute || !rate.prediction ? generateRatePrediction(rate) : rate.prediction,
+    };
+  });
 }
 
 /**

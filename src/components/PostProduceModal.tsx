@@ -2,6 +2,7 @@ import React, { useState, useId } from 'react';
 import { VegetableItem, MandiRate, ProduceListing, QualityGrade, Language, UserProfile } from '../types/market';
 import { VEGETABLE_CATALOG } from '../data/mockData';
 import { TRANSLATIONS } from '../utils/translations';
+import { convertQuantityToKg, findMatchingMandiRate } from '../utils/units';
 import {
   X,
   Upload,
@@ -58,18 +59,14 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
 
   if (!isOpen) return null;
 
-  const matchingRate = mandiRates.find((r) =>
-    r.vegetableName.toLowerCase().includes(currentVeg.name.split(' ')[0].toLowerCase())
-  ) || mandiRates[0];
+  const matchingRate = findMatchingMandiRate(mandiRates, currentVeg.name, mandiYard) || mandiRates[0];
 
   const handleVegetableChange = (vegId: string) => {
     setSelectedVegId(vegId);
     const veg = VEGETABLE_CATALOG.find((v) => v.id === vegId);
     if (veg) {
       setImageUrl(veg.sampleImages[0]);
-      const rate = mandiRates.find((r) =>
-        r.vegetableName.toLowerCase().includes(veg.name.split(' ')[0].toLowerCase())
-      );
+      const rate = findMatchingMandiRate(mandiRates, veg.name, mandiYard);
       if (rate) {
         setExpectedPrice(rate.modalPricePerKg);
       }
@@ -140,30 +137,33 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
     onClose();
   };
 
-  const totalKg = unit === 'quintal' ? quantity * 100 : unit === 'crate' ? quantity * 25 : quantity;
+  const totalKg = convertQuantityToKg(quantity, unit);
   const estimatedTotalEarnings = totalKg * expectedPrice;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-3xl my-8 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-3xl sm:my-8 max-h-[92dvh] flex flex-col overflow-hidden">
         
         {/* Modal Header */}
-        <div className="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-bold">{t.sellProduce}</h2>
-            <p className="text-xs text-emerald-200 mt-0.5">
-              {t.uploadPhotoDesc}
-            </p>
+        <div className="bg-emerald-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold truncate">{t.sellProduce}</h2>
+              <p className="text-[11px] sm:text-xs text-emerald-200 mt-0.5 line-clamp-1">
+                {t.uploadPhotoDesc}
+              </p>
+            </div>
+            <button
+              onClick={onClose}
+              className="text-emerald-300 hover:text-white p-1.5 rounded-lg transition cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="text-emerald-300 hover:text-white p-1 rounded-lg transition"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5 sm:space-y-6 flex-1 overflow-y-auto pb-safe">
           
           {/* Select Vegetable */}
           <div>

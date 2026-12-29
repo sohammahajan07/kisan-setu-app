@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   TrendingUp,
@@ -17,11 +17,27 @@ import {
   Warehouse,
   BarChart3,
   Award,
-  Table as TableIcon
+  Table as TableIcon,
+  LineChart as LineChartIcon
 } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ReferenceLine
+} from 'recharts';
 import { MandiRate, Language } from '../types/market';
 import { TRANSLATIONS } from '../utils/translations';
-import { generateRatePrediction, getFarmerAdvice, getVendorAdvice } from '../utils/ratePredictor';
+import {
+  generateRatePrediction,
+  buildHistorical7Days,
+  getFarmerAdvice,
+  getVendorAdvice
+} from '../utils/ratePredictor';
 
 interface PredictionDetailModalProps {
   rate: MandiRate | null;
@@ -37,11 +53,41 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
   const [activeTab, setActiveTab] = useState<'forecast' | 'factors'>('forecast');
   const [selectedDayOffset, setSelectedDayOffset] = useState<number>(1);
   const [forecastViewMode, setForecastViewMode] = useState<'cards' | 'table'>('cards');
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const checkDark = () => setIsDarkMode(document.documentElement.classList.contains('dark'));
+    checkDark();
+    const observer = new MutationObserver(checkDark);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   if (!rate) return null;
 
   const t = TRANSLATIONS[currentLang];
   const prediction = rate.prediction || generateRatePrediction(rate);
+  const historical7Days = buildHistorical7Days(rate);
+
+  const historyChartData = historical7Days.map((pt) => ({
+    ...pt,
+    label:
+      currentLang === 'hi'
+        ? pt.dayLabelHi || pt.dayLabel
+        : currentLang === 'mr'
+        ? pt.dayLabelMr || pt.dayLabel
+        : pt.dayLabel,
+  }));
+
+  const historyPrices = historical7Days.flatMap((p) => [p.minPrice, p.modalPrice, p.maxPrice]);
+  const histMinDomain = Math.max(0, Math.floor(Math.min(...historyPrices) * 0.92));
+  const histMaxDomain = Math.ceil(Math.max(...historyPrices) * 1.08);
+  const histStartModal = historical7Days[0]?.modalPrice || rate.modalPricePerKg;
+  const histEndModal = historical7Days[historical7Days.length - 1]?.modalPrice || rate.modalPricePerKg;
+  const histDeltaPct = histStartModal > 0 ? Number((((histEndModal - histStartModal) / histStartModal) * 100).toFixed(1)) : 0;
 
   const displayName =
     currentLang === 'hi'
@@ -56,6 +102,11 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
   const selectedPoint =
     prediction.sevenDayForecast.find((p) => p.dayOffset === selectedDayOffset) ||
     prediction.sevenDayForecast[0];
+
+  const peakForecastPoint = prediction.sevenDayForecast.reduce(
+    (best, pt) => (pt.predictedModalPrice > best.predictedModalPrice ? pt : best),
+    prediction.sevenDayForecast[0]
+  );
 
   // Calculate min and max across all 7 days for visual graph scaling
   const allPrices = prediction.sevenDayForecast.flatMap((p) => [
@@ -81,14 +132,15 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200 dark:border-stone-700 flex flex-col transition-colors">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-black/80 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-stone-200 dark:border-stone-700 flex flex-col transition-colors">
         
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-stone-200 dark:border-stone-800 bg-gradient-to-r from-stone-950 via-stone-900 to-emerald-950 text-white rounded-t-3xl relative">
+        <div className="p-4 sm:p-6 border-b border-stone-200 dark:border-stone-800 bg-gradient-to-r from-stone-950 via-stone-900 to-emerald-950 text-white rounded-t-3xl relative">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-3 sm:hidden" />
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 hover:text-white transition cursor-pointer"
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 hover:text-white transition cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -160,7 +212,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-2 px-6 pt-4 border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-xs font-semibold">
+        <div className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 pt-3 sm:pt-4 border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-xs font-semibold overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('forecast')}
             className={`pb-3 px-3 border-b-2 flex items-center gap-2 transition cursor-pointer ${
@@ -260,7 +312,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
               </div>
 
               {/* Vendor Advice */}
-              <div className="bg-gradient-to-br from-stone-50 to-stone-100 dark:from-stone-800 dark:to-stone-850 border-2 border-stone-300 dark:border-stone-600 p-4 rounded-2xl space-y-2 shadow-xs transition-colors">
+              <div className="bg-gradient-to-br from-stone-50 to-stone-100 dark:from-stone-800 dark:to-stone-900 border-2 border-stone-300 dark:border-stone-600 p-4 rounded-2xl space-y-2 shadow-xs transition-colors">
                 <div className="flex items-center gap-2 text-stone-900 dark:text-stone-100 font-black text-xs uppercase tracking-wide">
                   <Building2 className="w-4 h-4 text-stone-700 dark:text-stone-300" />
                   <span>{t.vendorRecommendation}</span>
@@ -268,6 +320,159 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 <p className="text-xs text-stone-900 dark:text-stone-100 font-semibold leading-relaxed">
                   {getVendorAdvice(prediction, currentLang)}
                 </p>
+              </div>
+            </div>
+
+            {/* HISTORICAL 7-DAY PRICE TREND LINE CHART (Recharts) */}
+            <div className="bg-white dark:bg-stone-950 rounded-2xl p-4 sm:p-5 border-2 border-stone-200 dark:border-stone-700 space-y-3 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <div className="flex items-center gap-2">
+                  <div className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                    <LineChartIcon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-black text-stone-900 dark:text-white text-xs sm:text-sm">
+                      {currentLang === 'hi'
+                        ? 'पिछले 7 दिनों का ऐतिहासिक भाव ट्रेंड (Recharts)'
+                        : currentLang === 'mr'
+                        ? 'मागील ७ दिवसांचा ऐतिहासिक बाजारभाव कल (Recharts)'
+                        : 'Historical 7-Day Price Trend (Modal, Min & Max)'}
+                    </h4>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 font-medium">
+                      {currentLang === 'hi'
+                        ? `${rate.mandiName} में दैनिक नीलामी दरों का वास्तविक उतार-चढ़ाव`
+                        : currentLang === 'mr'
+                        ? `${rate.mandiName} मधील दैनिक लिलाव दरांचे वास्तव चढ-उतार`
+                        : `Daily auction modal price corridor at ${rate.mandiName} (₹/kg)`}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
+                    <span className="w-3 h-0.5 bg-emerald-500 inline-block rounded-full" />
+                    <span>{currentLang === 'hi' ? 'मॉडल भाव' : currentLang === 'mr' ? 'मॉडेल भाव' : 'Modal'}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-300">
+                    <span className="w-3 h-0.5 border-t-2 border-dashed border-amber-500 inline-block" />
+                    <span>{currentLang === 'hi' ? 'अधिकतम' : currentLang === 'mr' ? 'कमाल' : 'Max'}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-300">
+                    <span className="w-3 h-0.5 border-t-2 border-dashed border-sky-500 inline-block" />
+                    <span>{currentLang === 'hi' ? 'न्यूनतम' : currentLang === 'mr' ? 'किमान' : 'Min'}</span>
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full border text-[10px] font-black ${
+                      histDeltaPct >= 0
+                        ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700'
+                        : 'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-700'
+                    }`}
+                  >
+                    7D: {histDeltaPct >= 0 ? '+' : ''}{histDeltaPct}%
+                  </span>
+                </div>
+              </div>
+
+              <div className="h-52 sm:h-64 w-full pt-1">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={historyChartData} margin={{ top: 8, right: 8, left: -12, bottom: 2 }}>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke={isDarkMode ? '#292524' : '#e7e5e4'}
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fill: isDarkMode ? '#d6d3d1' : '#44403c', fontSize: 11, fontWeight: 600 }}
+                      axisLine={{ stroke: isDarkMode ? '#44403c' : '#d6d3d1' }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      domain={[histMinDomain, histMaxDomain]}
+                      tickFormatter={(v) => `₹${v}`}
+                      tick={{ fill: isDarkMode ? '#d6d3d1' : '#44403c', fontSize: 11, fontWeight: 600 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={48}
+                    />
+                    <Tooltip
+                      content={({ active, payload }) => {
+                        if (!active || !payload || payload.length === 0) return null;
+                        const point = payload[0].payload as typeof historyChartData[number];
+                        return (
+                          <div className="bg-stone-950 text-white border border-emerald-500/50 rounded-xl px-3.5 py-2.5 shadow-xl text-xs space-y-1">
+                            <div className="font-black text-emerald-300 flex items-center justify-between gap-4 border-b border-stone-800 pb-1">
+                              <span>{point.label}</span>
+                              <span className="text-[10px] text-stone-400 font-semibold">{point.dateStr}</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-4">
+                              <span className="text-stone-300">Modal:</span>
+                              <span className="font-black text-emerald-400">₹{point.modalPrice}/kg</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-4">
+                              <span className="text-stone-300">Max:</span>
+                              <span className="font-bold text-amber-300">₹{point.maxPrice}/kg</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-4">
+                              <span className="text-stone-300">Min:</span>
+                              <span className="font-bold text-sky-300">₹{point.minPrice}/kg</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-4 pt-1 border-t border-stone-800 text-[11px]">
+                              <span className="text-stone-400">Arrivals:</span>
+                              <span className="font-semibold text-stone-200">
+                                {point.arrivalsQuintals.toLocaleString('en-IN')} Qtl
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      }}
+                    />
+                    <ReferenceLine
+                      y={rate.modalPricePerKg}
+                      stroke={isDarkMode ? '#34d399' : '#059669'}
+                      strokeOpacity={0.35}
+                      strokeDasharray="4 4"
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="maxPrice"
+                      name="Max Price"
+                      stroke={isDarkMode ? '#fbbf24' : '#d97706'}
+                      strokeWidth={2}
+                      strokeDasharray="5 4"
+                      dot={{ r: 3, fill: isDarkMode ? '#fbbf24' : '#d97706' }}
+                      activeDot={{ r: 5 }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="modalPrice"
+                      name="Modal Price"
+                      stroke={isDarkMode ? '#34d399' : '#059669'}
+                      strokeWidth={3}
+                      dot={{
+                        r: 4,
+                        fill: isDarkMode ? '#10b981' : '#059669',
+                        stroke: isDarkMode ? '#09090b' : '#ffffff',
+                        strokeWidth: 2,
+                      }}
+                      activeDot={{
+                        r: 6,
+                        fill: '#34d399',
+                        stroke: '#ffffff',
+                        strokeWidth: 2,
+                      }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="minPrice"
+                      name="Min Price"
+                      stroke={isDarkMode ? '#38bdf8' : '#0284c7'}
+                      strokeWidth={2}
+                      strokeDasharray="5 4"
+                      dot={{ r: 3, fill: isDarkMode ? '#38bdf8' : '#0284c7' }}
+                      activeDot={{ r: 5 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
@@ -326,7 +531,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 <div className="grid grid-cols-7 gap-1.5 sm:gap-3 items-end h-44 sm:h-48 bg-white dark:bg-stone-900 p-3 sm:p-4 rounded-2xl border-2 border-stone-200 dark:border-stone-700 shadow-inner">
                   {prediction.sevenDayForecast.map((point) => {
                     const isSelected = selectedDayOffset === point.dayOffset;
-                    const isPeak = point.dayName === prediction.peakDay;
+                    const isPeak = point.dayOffset === peakForecastPoint.dayOffset;
                     const heightPercent = Math.max(
                       24,
                       Math.round(((point.predictedModalPrice - minGraphPrice) / priceRange) * 100)
@@ -510,7 +715,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                         className={`p-3 rounded-2xl text-left transition border-2 cursor-pointer ${
                           isSelected
                             ? 'bg-gradient-to-br from-emerald-800 to-teal-900 dark:from-emerald-700 dark:to-teal-800 text-white border-emerald-400 dark:border-cyan-300 shadow-xl ring-2 ring-emerald-400/50 scale-[1.04]'
-                            : 'bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-750 text-stone-900 dark:text-white border-stone-200 dark:border-stone-700 hover:border-emerald-500 dark:hover:border-emerald-400 shadow-xs'
+                            : 'bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 text-stone-900 dark:text-white border-stone-200 dark:border-stone-700 hover:border-emerald-500 dark:hover:border-emerald-400 shadow-xs'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -558,7 +763,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
 
             {/* Selected Day Deep-Dive Card - High Contrast in Dark Mode */}
             {selectedPoint && (
-              <div className="bg-white dark:bg-stone-850 rounded-2xl p-5 border-2 border-emerald-500/70 dark:border-emerald-500 space-y-3.5 shadow-md">
+              <div className="bg-white dark:bg-stone-800 rounded-2xl p-5 border-2 border-emerald-500/70 dark:border-emerald-500 space-y-3.5 shadow-md">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-700 pb-3">
                   <div>
                     <span className="text-[11px] uppercase font-black text-emerald-700 dark:text-emerald-400 tracking-wider">
@@ -837,16 +1042,16 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
         )}
 
         {/* Footer */}
-        <div className="p-4 bg-stone-100 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-600 dark:text-stone-300 rounded-b-3xl">
+        <div className="p-4 bg-stone-100 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-600 dark:text-stone-300 sm:rounded-b-3xl pb-safe">
           <div className="flex items-center gap-2 font-medium">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-xs" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-xs shrink-0" />
             <span>
               Krishi Bandhu Predictive Rate Intelligence · Calibrated against Maharashtra Mandi Auction telemetry
             </span>
           </div>
           <button
             onClick={onClose}
-            className="px-5 py-2.5 bg-stone-900 dark:bg-emerald-600 hover:bg-stone-800 dark:hover:bg-emerald-500 text-white font-bold rounded-xl transition cursor-pointer self-end sm:self-auto shadow-sm"
+            className="w-full sm:w-auto px-5 py-2.5 bg-stone-900 dark:bg-emerald-600 hover:bg-stone-800 dark:hover:bg-emerald-500 text-white font-bold rounded-xl transition cursor-pointer shadow-sm"
           >
             {t.cancel || 'Close'}
           </button>

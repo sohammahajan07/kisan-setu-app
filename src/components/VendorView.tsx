@@ -35,6 +35,8 @@ import {
 } from 'lucide-react';
 import { PredictionDetailModal } from './PredictionDetailModal';
 import { generateRatePrediction, getVendorAdvice } from '../utils/ratePredictor';
+import { calculateDealAmount } from '../utils/units';
+import { MandiRateMobileCards } from './MandiRateMobileCards';
 
 interface VendorViewProps {
   currentUser: UserProfile;
@@ -74,7 +76,10 @@ export const VendorView: React.FC<VendorViewProps> = ({
   const [selectedVegFilter, setSelectedVegFilter] = useState<string>('all');
   const [selectedGradeFilter, setSelectedGradeFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedPredictionRate, setSelectedPredictionRate] = useState<MandiRate | null>(null);
+  const [selectedPredictionRateId, setSelectedPredictionRateId] = useState<string | null>(null);
+  const selectedPredictionRate = selectedPredictionRateId
+    ? mandiRates.find((r) => r.id === selectedPredictionRateId) || null
+    : null;
   const [selectedMandiYard, setSelectedMandiYard] = useState<string>('All');
 
   const filteredListings = listings.filter((l) => {
@@ -136,10 +141,10 @@ export const VendorView: React.FC<VendorViewProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       
       {/* 1. Account Status & Quick Profile Bar */}
-      <div className="bg-stone-900 text-white p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+      <div className="bg-stone-900 text-white p-3 sm:p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
             {currentUser.name.slice(0, 2).toUpperCase()}
@@ -159,7 +164,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
         </div>
 
         {/* Quick Demo Switcher for fast verification */}
-        <div className="flex items-center gap-1.5 overflow-x-auto text-xs shrink-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs shrink-0 pb-0.5">
           <span className="text-[11px] text-stone-400 font-medium mr-1 hidden sm:inline">
             {currentLang === 'hi' ? 'त्वरित व्यापारी खाता:' : currentLang === 'mr' ? 'व्यापारी प्रोफाईल:' : 'Vendor Profile:'}
           </span>
@@ -167,7 +172,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
             <button
               key={vendorUser.id}
               onClick={() => onSwitchUser && onSwitchUser(vendorUser)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                 currentUser.id === vendorUser.id
                   ? 'bg-emerald-600 text-white font-bold'
                   : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
@@ -179,7 +184,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
           {onOpenLoginModal && (
             <button
               onClick={() => onOpenLoginModal('vendor')}
-              className="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-emerald-400 rounded-lg text-xs font-semibold cursor-pointer border border-stone-700"
+              className="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-emerald-400 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border border-stone-700"
             >
               {currentLang === 'hi' ? '+ नया लॉगिन' : currentLang === 'mr' ? '+ नवीन लॉगिन' : '+ Login'}
             </button>
@@ -188,8 +193,8 @@ export const VendorView: React.FC<VendorViewProps> = ({
       </div>
 
       {/* Top Banner / Vendor Welcome */}
-      <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-emerald-950 rounded-2xl p-6 text-white shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-emerald-950 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
@@ -200,14 +205,14 @@ export const VendorView: React.FC<VendorViewProps> = ({
                 <span>{t.verifiedUser}</span>
               </span>
             </div>
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
               {currentLang === 'hi'
                 ? 'गुणवत्ता-प्रमाणित सब्जी सीधे किसानों से खरीदें'
                 : currentLang === 'mr'
                 ? 'प्रतवारी प्रमाणित भाजीपाला थेट शेतकऱ्यांकडून खरेदी करा'
                 : 'Source Verified Farmgate Produce with AI Quality Score'}
             </h2>
-            <p className="text-xs text-stone-300 max-w-2xl leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-stone-300 max-w-2xl leading-relaxed">
               {currentLang === 'hi'
                 ? 'सुरक्षित प्रणाली: किसानों और व्यापारियों की संपर्क जानकारी केवल आपसी पूछताछ (Enquiry) की स्वीकृति पर ही साझा की जाती है।'
                 : currentLang === 'mr'
@@ -216,10 +221,10 @@ export const VendorView: React.FC<VendorViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
             <button
               onClick={onOpenRequirementModal}
-              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{t.postRequirement}</span>
@@ -228,92 +233,97 @@ export const VendorView: React.FC<VendorViewProps> = ({
         </div>
 
         {/* Quick KPI stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-stone-700/60 text-xs">
-          <div className="bg-stone-800/60 p-3 rounded-xl border border-stone-700/60">
-            <span className="text-stone-400 block text-[11px]">{t.activeListings}</span>
-            <span className="text-xl font-bold text-white">{listings.length} Lots</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-stone-700/60 text-xs">
+          <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.activeListings}</span>
+            <span className="text-base sm:text-xl font-bold text-white">{listings.length} Lots</span>
           </div>
-          <div className="bg-stone-800/60 p-3 rounded-xl border border-stone-700/60">
-            <span className="text-stone-400 block text-[11px]">{t.myTenders}</span>
-            <span className="text-xl font-bold text-emerald-400">{requirements.length}</span>
+          <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.myTenders}</span>
+            <span className="text-base sm:text-xl font-bold text-emerald-400">{requirements.length}</span>
           </div>
-          <div className="bg-stone-800/60 p-3 rounded-xl border border-stone-700/60">
-            <span className="text-stone-400 block text-[11px]">{t.myOffers}</span>
-            <span className="text-xl font-bold text-amber-400">{bids.length}</span>
+          <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.myOffers}</span>
+            <span className="text-base sm:text-xl font-bold text-amber-400">{bids.length}</span>
           </div>
-          <div className="bg-stone-800/60 p-3 rounded-xl border border-stone-700/60">
-            <span className="text-stone-400 block text-[11px]">{t.enquiriesTab}</span>
-            <span className="text-xl font-bold text-emerald-300">
-              {enquiries.length} {pendingIncomingCount > 0 && `(${pendingIncomingCount} pending)`}
+          <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
+            <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.enquiriesTab}</span>
+            <span className="text-base sm:text-xl font-bold text-emerald-300">
+              {enquiries.length} {pendingIncomingCount > 0 && <span className="text-xs sm:text-sm">({pendingIncomingCount})</span>}
             </span>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center justify-between border-b border-stone-200">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-px">
           <button
             onClick={() => setActiveTab('catalog')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'catalog'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {t.browseProduce} ({listings.length})
+            <span className="sm:hidden">{currentLang === 'hi' ? 'फसल' : currentLang === 'mr' ? 'भाजीपाला' : 'Catalog'} ({listings.length})</span>
+            <span className="hidden sm:inline">{t.browseProduce} ({listings.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('my-requirements')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'my-requirements'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {t.myTenders} ({requirements.length})
+            <span className="sm:hidden">{currentLang === 'hi' ? 'मांगें' : currentLang === 'mr' ? 'मागण्या' : 'Demands'} ({requirements.length})</span>
+            <span className="hidden sm:inline">{t.myTenders} ({requirements.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('placed-bids')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'placed-bids'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            {t.myOffers} ({bids.length})
+            <span className="sm:hidden">{currentLang === 'hi' ? 'बोलियां' : currentLang === 'mr' ? 'बोल्या' : 'Bids'} ({bids.length})</span>
+            <span className="hidden sm:inline">{t.myOffers} ({bids.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('my-enquiries')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'my-enquiries'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            <span>{t.enquiriesTab}</span>
+            <span className="sm:hidden">{currentLang === 'hi' ? 'पूछताछ' : currentLang === 'mr' ? 'चौकशी' : 'Enquiries'}</span>
+            <span className="hidden sm:inline">{t.enquiriesTab}</span>
             {pendingIncomingCount > 0 && (
-              <span className="bg-amber-500 text-stone-900 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+              <span className="bg-amber-500 text-stone-950 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
                 {pendingIncomingCount}
               </span>
             )}
           </button>
           <button
             onClick={() => setActiveTab('mandi-forecast')}
-            className={`pb-3 px-3 text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer ${
               activeTab === 'mandi-forecast'
-                ? 'border-emerald-700 text-emerald-800'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{currentLang === 'hi' ? 'मंडी भाव व 7-दिवसीय भविष्यवाणी' : currentLang === 'mr' ? 'बाजारभाव व ७-दिवसीय अंदाज' : 'Mandi Rates & 7D Forecast'}</span>
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span className="sm:hidden">{currentLang === 'hi' ? 'मंडी व 7D' : currentLang === 'mr' ? 'दर व ७D' : 'Mandi & 7D'}</span>
+            <span className="hidden sm:inline">{currentLang === 'hi' ? 'मंडी भाव व 7-दिवसीय भविष्यवाणी' : currentLang === 'mr' ? 'बाजारभाव व ७-दिवसीय अंदाज' : 'Mandi Rates & 7D Forecast'}</span>
           </button>
         </div>
 
         <button
           onClick={onOpenRequirementModal}
-          className="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1 mb-2 shrink-0 cursor-pointer"
+          className="hidden sm:flex text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline items-center gap-1 mb-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t.postRequirement}</span>
@@ -339,17 +349,17 @@ export const VendorView: React.FC<VendorViewProps> = ({
                 />
               </div>
 
-              {/* Quality Grade filter */}
-              <div className="flex items-center gap-1.5 shrink-0 text-xs">
-                <span className="text-stone-500 font-medium">{t.filterByGrade}:</span>
+              {/* Quality Grade filter (wraps cleanly on narrow phones) */}
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="text-stone-500 dark:text-stone-400 font-medium mr-0.5">{t.filterByGrade}:</span>
                 {(['all', 'Grade A', 'Grade B', 'Grade C'] as const).map((grade) => (
                   <button
                     key={grade}
                     onClick={() => setSelectedGradeFilter(grade)}
-                    className={`px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedGradeFilter === grade
                         ? 'bg-emerald-700 text-white shadow-xs'
-                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                        : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700'
                     }`}
                   >
                     {grade === 'all' ? t.allGrades : grade}
@@ -489,7 +499,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                               </div>
                               <button
                                 type="button"
-                                onClick={() => setSelectedPredictionRate(matchingRate)}
+                                onClick={() => setSelectedPredictionRateId(matchingRate.id)}
                                 className="text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-3 py-1 rounded-lg border border-emerald-600 dark:border-emerald-500 cursor-pointer shadow-xs shrink-0 transition"
                               >
                                 {currentLang === 'hi' ? '7D विश्लेषण देखें' : currentLang === 'mr' ? '७D विश्लेषण पहा' : 'View 7D Details'}
@@ -707,7 +717,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     <div>
                       <span className="text-[10px] text-stone-400 uppercase block">{t.totalDealAmount}</span>
                       <strong className="text-sm font-bold text-stone-900">
-                        ₹{(bid.offeredQuantity * bid.offeredPricePerKg).toLocaleString('en-IN')}
+                        ₹{calculateDealAmount(bid.offeredQuantity, bid.unit, bid.offeredPricePerKg).toLocaleString('en-IN')}
                       </strong>
                     </div>
 
@@ -962,7 +972,19 @@ export const VendorView: React.FC<VendorViewProps> = ({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
+            {/* Mobile Card List (zero horizontal scroll) */}
+            <MandiRateMobileCards
+              rates={mandiRates.filter(
+                (r) =>
+                  selectedMandiYard === 'All' ||
+                  r.mandiName.toLowerCase().includes(selectedMandiYard.toLowerCase().replace(' apmc', ''))
+              )}
+              currentLang={currentLang}
+              onSelectPrediction={(id) => setSelectedPredictionRateId(id)}
+              actionLabel={currentLang === 'hi' ? '7D सलाह' : currentLang === 'mr' ? '७D सल्ला' : '7D Advice'}
+            />
+
+            <table className="hidden md:table w-full text-xs text-left">
               <thead className="bg-stone-100 dark:bg-stone-950 text-stone-600 dark:text-stone-400 uppercase text-[10px] tracking-wider border-b border-stone-200 dark:border-stone-800 font-bold">
                 <tr>
                   <th className="px-4 py-3">{t.vegetable}</th>
@@ -1033,7 +1055,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                                     ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
                                     : isBearish
                                     ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
-                                    : 'bg-stone-200 dark:bg-stone-750 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
+                                    : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
                                 }`}
                               >
                                 {isBullish ? '▲' : isBearish ? '▼' : '⬌'} {predRate.expectedChange7DayPercent >= 0 ? '+' : ''}{predRate.expectedChange7DayPercent}%
@@ -1041,7 +1063,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                             </div>
                             <button
                               type="button"
-                              onClick={() => setSelectedPredictionRate(rate)}
+                              onClick={() => setSelectedPredictionRateId(rate.id)}
                               className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-2 py-0.5 rounded-lg border border-emerald-600 dark:border-emerald-500 transition cursor-pointer w-fit shadow-xs"
                             >
                               <Sparkles className="w-3 h-3 text-emerald-200" />
@@ -1061,7 +1083,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
       {/* 7-Day Rate Prediction & 4-Factor Intelligence Modal */}
       <PredictionDetailModal
         rate={selectedPredictionRate}
-        onClose={() => setSelectedPredictionRate(null)}
+        onClose={() => setSelectedPredictionRateId(null)}
         currentLang={currentLang}
       />
 

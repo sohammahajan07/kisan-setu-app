@@ -153,11 +153,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-stone-900 rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-lg my-6 overflow-hidden text-stone-900 dark:text-stone-100 transition-colors">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-black/80 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
+      <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-lg sm:my-6 max-h-[92dvh] overflow-y-auto text-stone-900 dark:text-stone-100 transition-colors pb-safe">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 text-white px-6 py-5 flex items-center justify-between border-b border-emerald-800/40">
+        <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 text-white px-4 sm:px-6 py-4 sm:py-5 border-b border-emerald-800/40">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2.5 sm:hidden" />
+          <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-800/80 border border-emerald-600/40 text-emerald-100 flex items-center justify-center shadow-xs">
               <Lock className="w-5 h-5 text-emerald-300" />
@@ -191,6 +193,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
+          </div>
         </div>
 
         {/* Informative Lock Reason Warning (if triggered from role gate) */}

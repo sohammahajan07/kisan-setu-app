@@ -24,40 +24,43 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-xl my-6 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 w-full max-w-xl sm:my-6 max-h-[92dvh] overflow-y-auto pb-safe">
         
         {/* Modal Top Actions */}
-        <div className="bg-emerald-950 text-white px-6 py-3 flex items-center justify-between print:hidden">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            <span className="text-sm font-bold">
-              {currentLang === 'hi'
-                ? 'आधिकारिक APMC इलेक्ट्रॉनिक गेट पास'
-                : currentLang === 'mr'
-                ? 'अधिकृत APMC इलेक्ट्रॉनिक गेट पास'
-                : 'APMC Official Electronic Gate Pass'}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handlePrint}
-              className="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-lg transition"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>{t.printSlip}</span>
-            </button>
-            <button
-              onClick={onClose}
-              className="text-stone-400 hover:text-white p-1 rounded-lg transition"
-            >
-              <X className="w-5 h-5" />
-            </button>
+        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3 print:hidden">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+              <span className="text-xs sm:text-sm font-bold truncate">
+                {currentLang === 'hi'
+                  ? 'आधिकारिक APMC इलेक्ट्रॉनिक गेट पास'
+                  : currentLang === 'mr'
+                  ? 'अधिकृत APMC इलेक्ट्रॉनिक गेट पास'
+                  : 'APMC Official Electronic Gate Pass'}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={handlePrint}
+                className="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{t.printSlip}</span>
+              </button>
+              <button
+                onClick={onClose}
+                className="text-stone-400 hover:text-white p-1 rounded-lg transition cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Printable Official Slip */}
-        <div className="p-8 space-y-6 text-stone-900 bg-stone-50/30 font-sans print:p-0 print:bg-white">
+        <div className="p-4 sm:p-8 space-y-5 sm:space-y-6 text-stone-900 bg-stone-50/30 font-sans print:p-0 print:bg-white">
           
           {/* Header */}
           <div className="text-center border-b-2 border-stone-800 pb-4 space-y-1">

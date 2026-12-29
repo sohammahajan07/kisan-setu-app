@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { VendorRequirement, MandiRate, QualityGrade, Language, UserProfile } from '../types/market';
 import { VEGETABLE_CATALOG } from '../data/mockData';
 import { TRANSLATIONS } from '../utils/translations';
+import { convertQuantityToKg, findMatchingMandiRate } from '../utils/units';
 import { X, TrendingUp } from 'lucide-react';
 
 interface PostRequirementModalProps {
@@ -45,17 +46,13 @@ export const PostRequirementModal: React.FC<PostRequirementModalProps> = ({
   if (!isOpen) return null;
 
   const currentVeg = VEGETABLE_CATALOG.find((v) => v.id === selectedVegId) || VEGETABLE_CATALOG[0];
-  const matchingRate = mandiRates.find((r) =>
-    r.vegetableName.toLowerCase().includes(currentVeg.name.split(' ')[0].toLowerCase())
-  ) || mandiRates[0];
+  const matchingRate = findMatchingMandiRate(mandiRates, currentVeg.name, preferredMandi) || mandiRates[0];
 
   const handleVegetableChange = (vegId: string) => {
     setSelectedVegId(vegId);
     const veg = VEGETABLE_CATALOG.find((v) => v.id === vegId);
     if (veg) {
-      const rate = mandiRates.find((r) =>
-        r.vegetableName.toLowerCase().includes(veg.name.split(' ')[0].toLowerCase())
-      );
+      const rate = findMatchingMandiRate(mandiRates, veg.name, preferredMandi);
       if (rate) {
         setTargetPrice(rate.modalPricePerKg);
       }
@@ -85,30 +82,33 @@ export const PostRequirementModal: React.FC<PostRequirementModalProps> = ({
     onClose();
   };
 
-  const totalKg = unit === 'quintal' ? requiredQuantity * 100 : unit === 'crate' ? requiredQuantity * 25 : requiredQuantity;
+  const totalKg = convertQuantityToKg(requiredQuantity, unit);
   const estimatedOrderBudget = totalKg * targetPrice;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-2xl my-8 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-2xl sm:my-8 max-h-[92dvh] flex flex-col overflow-hidden">
         
         {/* Header */}
-        <div className="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-bold">{t.postRequirement}</h2>
-            <p className="text-xs text-emerald-300 mt-0.5">
-              Specify vegetable demand, target rate, quality grade, and delivery timeline for farmers
-            </p>
+        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+          <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold truncate">{t.postRequirement}</h2>
+              <p className="text-[11px] sm:text-xs text-emerald-300 mt-0.5 line-clamp-1">
+                Specify vegetable demand, target rate, quality grade, and delivery timeline for farmers
+              </p>
+            </div>
+            <button
+              onClick={onClose}
+              className="text-stone-400 hover:text-white p-1.5 rounded-lg transition cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="text-stone-400 hover:text-white p-1 rounded-lg transition"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-5 flex-1 overflow-y-auto pb-safe">
           
           {/* Commodity select */}
           <div>

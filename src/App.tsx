@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Role,
   Language,
@@ -9,7 +9,8 @@ import {
   GatePass,
   UserProfile,
   ContactEnquiry,
-  ThemeMode
+  ThemeMode,
+  ApmcFeedMeta
 } from './types/market';
 import {
   getStoredListings,
@@ -17,6 +18,7 @@ import {
   getStoredRequirements,
   saveStoredRequirements,
   getStoredMandiRates,
+  saveStoredMandiRates,
   getStoredBids,
   saveStoredBids,
   getStoredGatePasses,
@@ -32,8 +34,11 @@ import {
   getStoredTheme,
   saveStoredTheme
 } from './utils/storage';
+import { enrichMandiRatesWithPredictions } from './utils/ratePredictor';
+import { calculateDealAmount } from './utils/units';
 import { TRANSLATIONS } from './utils/translations';
 import { Header } from './components/Header';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { PriceTicker } from './components/PriceTicker';
 import { FarmerView } from './components/FarmerView';
 import { VendorView } from './components/VendorView';
@@ -68,21 +73,87 @@ export default function App() {
     saveStoredTheme(theme);
   }, [theme]);
   const [requirements, setRequirements] = useState<VendorRequirement[]>(getStoredRequirements);
-  const [mandiRates] = useState<MandiRate[]>(getStoredMandiRates); // Mandi rates are non-editable
+  const [mandiRates, setMandiRates] = useState<MandiRate[]>(getStoredMandiRates);
+  const [feedMeta, setFeedMeta] = useState<ApmcFeedMeta>({
+    source: 'live-auction-feed',
+    sourceLabel: 'Live APMC Auction Stream',
+    apiConfigured: false,
+    lastSyncedAt: new Date().toISOString(),
+    pollIntervalSeconds: 30,
+    tickCount: 0,
+    totalYards: 6,
+    isLoading: false,
+    error: null,
+  });
   const [bids, setBids] = useState<BidOffer[]>(getStoredBids);
   const [gatePasses, setGatePasses] = useState<GatePass[]>(getStoredGatePasses);
   const [enquiries, setEnquiries] = useState<ContactEnquiry[]>(getStoredEnquiries);
 
-  // Modals
+  // Modals (store IDs for live data so open modals reflect continuous updates)
   const [isSellModalOpen, setIsSellModalOpen] = useState<boolean>(false);
   const [isReqModalOpen, setIsReqModalOpen] = useState<boolean>(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
   const [loginTargetRole, setLoginTargetRole] = useState<Role>(() => getStoredUser().role);
   const [loginLockReason, setLoginLockReason] = useState<string | undefined>(undefined);
   const [isPresentationOpen, setIsPresentationOpen] = useState<boolean>(false);
-  const [inspectingListing, setInspectingListing] = useState<ProduceListing | null>(null);
+  const [inspectingListingId, setInspectingListingId] = useState<string | null>(null);
   const [viewingGatePass, setViewingGatePass] = useState<GatePass | null>(null);
-  const [tickerSelectedRate, setTickerSelectedRate] = useState<MandiRate | null>(null);
+  const [tickerSelectedRateId, setTickerSelectedRateId] = useState<string | null>(null);
+
+  const inspectingListing = inspectingListingId
+    ? listings.find((l) => l.id === inspectingListingId) || null
+    : null;
+  const tickerSelectedRate = tickerSelectedRateId
+    ? mandiRates.find((r) => r.id === tickerSelectedRateId) || null
+    : null;
+
+  // Fetch continuously updated APMC rates from backend API proxy
+  const fetchLiveApmcRates = useCallback(async (forceRefresh = false) => {
+    setFeedMeta((prev) => ({ ...prev, isLoading: true, error: null }));
+    try {
+      const url = forceRefresh ? '/api/apmc-rates?refresh=1' : '/api/apmc-rates';
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      if (Array.isArray(data?.rates) && data.rates.length > 0) {
+        const enriched = enrichMandiRatesWithPredictions(data.rates, true);
+        setMandiRates(enriched);
+        saveStoredMandiRates(enriched);
+        setFeedMeta({
+          source: data.source || 'live-auction-feed',
+          sourceLabel: data.sourceLabel || 'Live APMC Auction Stream',
+          apiConfigured: Boolean(data.apiConfigured),
+          lastSyncedAt: data.lastSyncedAt || new Date().toISOString(),
+          pollIntervalSeconds: Number(data.pollIntervalSeconds) || 30,
+          tickCount: Number(data.tickCount) || 0,
+          totalYards: Number(data.totalYards) || new Set(enriched.map((r) => r.mandiName)).size,
+          isLoading: false,
+          error: null,
+          upstreamMessage: data.upstreamMessage,
+        });
+      } else {
+        setFeedMeta((prev) => ({ ...prev, isLoading: false }));
+      }
+    } catch {
+      setFeedMeta((prev) => ({
+        ...prev,
+        source: 'offline-cache',
+        sourceLabel: 'Cached APMC Rates (retrying...)',
+        isLoading: false,
+        error: 'Unable to reach live APMC API; displaying cached rates.',
+      }));
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchLiveApmcRates(false);
+    const interval = setInterval(() => {
+      fetchLiveApmcRates(false);
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [fetchLiveApmcRates]);
 
   const handleOpenLoginModal = (targetRole?: Role, lockReason?: string) => {
     setLoginTargetRole(targetRole || role);
@@ -219,9 +290,7 @@ export default function App() {
     setEnquiries(updatedEnquiries);
     saveStoredEnquiries(updatedEnquiries);
 
-    const totalAmount =
-      (bid.unit === 'quintal' ? bid.offeredQuantity * 100 : bid.offeredQuantity) *
-      bid.offeredPricePerKg;
+    const totalAmount = calculateDealAmount(bid.offeredQuantity, bid.unit, bid.offeredPricePerKg);
     const mandiFeePercent = 1.05;
     const mandiFeeAmount = Math.round((totalAmount * mandiFeePercent) / 100);
 
@@ -372,13 +441,15 @@ export default function App() {
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'dark bg-stone-950 text-stone-100' : 'bg-stone-100/70 text-stone-900'} flex flex-col font-sans selection:bg-emerald-200 transition-colors duration-200`}>
       
-      {/* 1. Live APMC Price Ticker (Multilingual with 7D Predictions) */}
+      {/* 1. Live APMC Price Ticker (Multilingual with 7D Predictions & Live API Sync) */}
       <PriceTicker
         rates={mandiRates}
         onSelectRate={(rate) => {
-          setTickerSelectedRate(rate);
+          setTickerSelectedRateId(rate.id);
         }}
         currentLang={lang}
+        feedMeta={feedMeta}
+        onRefreshRates={() => fetchLiveApmcRates(true)}
       />
 
       {/* 2. Top Header Navigation with Individual Login Profile */}
@@ -398,16 +469,16 @@ export default function App() {
         unreadBidsCount={unreadBidsCount}
       />
 
-      {/* 3. Toast Notifications */}
+      {/* 3. Toast Notifications (cleared above MobileBottomNav on mobile) */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-lg border border-stone-700 flex items-center gap-2.5 text-xs animate-bounce">
+        <div className="fixed bottom-20 md:bottom-5 inset-x-3 sm:inset-x-auto sm:right-5 z-50 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-lg border border-stone-700 flex items-center gap-2.5 text-xs">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="flex-1">{toastMessage}</span>
         </div>
       )}
 
       {/* 4. Main Body Content based on active role */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
         {role === 'farmer' && (
           <FarmerView
             currentUser={currentUser}
@@ -417,7 +488,7 @@ export default function App() {
             mandiRates={mandiRates}
             enquiries={enquiries}
             onOpenSellModal={() => setIsSellModalOpen(true)}
-            onInspectProduce={(listing) => setInspectingListing(listing)}
+            onInspectProduce={(listing) => setInspectingListingId(listing.id)}
             onAcceptBid={handleAcceptBid}
             onCounterBid={handleCounterBid}
             onRejectBid={handleRejectBid}
@@ -449,7 +520,7 @@ export default function App() {
             mandiRates={mandiRates}
             enquiries={enquiries}
             onOpenRequirementModal={() => setIsReqModalOpen(true)}
-            onInspectProduce={(listing) => setInspectingListing(listing)}
+            onInspectProduce={(listing) => setInspectingListingId(listing.id)}
             onRequestFarmerEnquiry={(listing) => {
               setEnquiryContext({
                 targetId: listing.farmerId,
@@ -478,6 +549,8 @@ export default function App() {
             listings={listings}
             bids={bids}
             currentLang={lang}
+            feedMeta={feedMeta}
+            onRefreshRates={() => fetchLiveApmcRates(true)}
           />
         )}
       </main>
@@ -504,7 +577,7 @@ export default function App() {
       <ProduceDetailModal
         listing={inspectingListing}
         isOpen={!!inspectingListing}
-        onClose={() => setInspectingListing(null)}
+        onClose={() => setInspectingListingId(null)}
         mandiRates={mandiRates}
         onPlaceBid={handlePlaceBid}
         onRequestEnquiry={(listing) => {
@@ -561,7 +634,7 @@ export default function App() {
       {/* 7-Day Rate Prediction & 4-Factor Intelligence Modal */}
       <PredictionDetailModal
         rate={tickerSelectedRate}
-        onClose={() => setTickerSelectedRate(null)}
+        onClose={() => setTickerSelectedRateId(null)}
         currentLang={lang}
       />
 
@@ -572,22 +645,34 @@ export default function App() {
         currentLang={lang}
       />
 
-      {/* 6. Footer */}
-      <footer className="bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 mt-12 py-6 text-xs text-stone-500 dark:text-stone-400 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+      {/* 6. Footer (extra bottom padding on mobile for fixed bottom nav) */}
+      <footer className="bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 mt-8 sm:mt-12 pt-6 pb-24 md:pb-6 text-xs text-stone-500 dark:text-stone-400 transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
+          <div className="flex items-center gap-2 flex-wrap justify-center">
             <Sprout className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span className="font-semibold text-stone-700 dark:text-stone-300">{t.appName}</span>
             <span>·</span>
             <span>APMC & e-NAM Integrated</span>
           </div>
-          <div className="flex items-center gap-4 text-stone-600 dark:text-stone-400">
+          <div className="flex items-center gap-2 sm:gap-4 flex-wrap justify-center text-stone-600 dark:text-stone-400">
             <span>{t.officialMandiFeed}</span>
-            <span>·</span>
+            <span className="hidden sm:inline">·</span>
             <span>{t.privacyNotice}</span>
           </div>
         </div>
       </footer>
+
+      {/* 7. Fixed Mobile Bottom Navigation */}
+      <MobileBottomNav
+        currentUser={currentUser}
+        currentRole={role}
+        onRoleChange={handleRoleChange}
+        currentLang={lang}
+        onOpenSellProduce={() => setIsSellModalOpen(true)}
+        onOpenPostRequirement={() => setIsReqModalOpen(true)}
+        onOpenPresentation={() => setIsPresentationOpen(true)}
+        pendingEnquiriesCount={pendingEnquiriesCount}
+      />
 
     </div>
   );

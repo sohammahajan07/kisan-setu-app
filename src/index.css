@@ -181,3 +181,32 @@ html.dark ::-webkit-scrollbar-thumb {
 html.dark ::-webkit-scrollbar-thumb:hover {
   background: #2e3e34;
 }
+
+/* Mobile Layout & Touch Polish */
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+html.dark .border-stone-100 {
+  border-color: #1f2a23 !important;
+}
+
+html.dark .divide-stone-100 > :not(:first-child) {
+  border-color: #1f2a23 !important;
+}
+
