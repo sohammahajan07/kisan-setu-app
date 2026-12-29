@@ -3,6 +3,7 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import crypto from 'crypto';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -707,6 +708,310 @@ function sanitizeQueryFilter(value: unknown): string {
   return value.trim().slice(0, 60).toLowerCase();
 }
 
+// =========================================================================
+// Server-side Auth (OTP Challenges), Sessions & Vendor Owner Approvals
+// =========================================================================
+
+type UserRole = 'farmer' | 'vendor' | 'apmc';
+type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+interface VendorApplicationRecord {
+  id: string;
+  name: string;
+  companyName: string;
+  phone: string;
+  phoneKey: string;
+  email?: string;
+  location: string;
+  businessAddress: string;
+  apmcLicenseNumber: string;
+  gstNumber?: string;
+  expectedMonthlyVolume?: string;
+  status: ApprovalStatus;
+  ownerNote?: string;
+  submittedAt: string;
+  reviewedAt?: string;
+}
+
+interface OtpChallenge {
+  codeHash: string;
+  salt: string;
+  role: UserRole;
+  expiresAt: number;
+  attempts: number;
+  lastRequestedAt: number;
+}
+
+interface UserSession {
+  userId: string;
+  role: UserRole;
+  phoneKey: string;
+  expiresAt: number;
+}
+
+interface PendingVendorCheckSession {
+  applicationId: string;
+  phoneKey: string;
+  expiresAt: number;
+}
+
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const OTP_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const OTP_MAX_ATTEMPTS = 5;
+
+const otpChallenges = new Map<string, OtpChallenge>();
+const userSessions = new Map<string, UserSession>();
+const ownerSessions = new Map<string, { expiresAt: number }>();
+const pendingVendorChecks = new Map<string, PendingVendorCheckSession>();
+
+// Optional in-memory first-run claimed owner passcode (overridden if process.env.OWNER_PASSCODE is set)
+let claimedOwnerCred: { salt: string; hash: string } | null = null;
+
+// Seed pre-verified demo vendors so existing demo shortcuts work seamlessly
+const INITIAL_APPROVED_VENDORS: VendorApplicationRecord[] = [
+  {
+    id: 'vendor-app-deepak',
+    name: 'Deepak Agrawal',
+    companyName: 'FreshKart Direct Logistics',
+    phone: '+91 98190 77221',
+    phoneKey: '9819077221',
+    email: 'procurement@freshkart.example',
+    location: 'Navi Mumbai / Vashi APMC',
+    businessAddress: 'Sector 19 Cold Storage Hub, Vashi APMC, Navi Mumbai',
+    apmcLicenseNumber: 'MH-VASHI-2024-8841',
+    gstNumber: '27AAACF1234A1Z5',
+    expectedMonthlyVolume: '500 Quintals',
+    status: 'approved',
+    ownerNote: 'Pre-verified APMC wholesale partner.',
+    submittedAt: '2026-01-10T09:00:00.000Z',
+    reviewedAt: '2026-01-10T10:30:00.000Z',
+  },
+  {
+    id: 'vendor-app-swastik',
+    name: 'Mahesh Shah',
+    companyName: 'Swastik Agro Exporters',
+    phone: '+91 98205 33412',
+    phoneKey: '9820533412',
+    email: 'desk@swastikagro.example',
+    location: 'Panvel / JNPT Port Hub',
+    businessAddress: 'Plot 14, Agro Export Zone, Panvel, Raigad',
+    apmcLicenseNumber: 'MH-PNVL-2024-4419',
+    gstNumber: '27BBCCS5678B1Z9',
+    expectedMonthlyVolume: '1,200 Quintals',
+    status: 'approved',
+    ownerNote: 'Verified exporter license confirmed.',
+    submittedAt: '2026-01-12T11:00:00.000Z',
+    reviewedAt: '2026-01-12T12:15:00.000Z',
+  },
+  {
+    id: 'vendor-app-sachin',
+    name: 'Sachin Kadam',
+    companyName: 'Kadam Wholesale Fruits & Veggies',
+    phone: '+91 98600 44551',
+    phoneKey: '9860044551',
+    email: 'sachin@kadamwholesale.example',
+    location: 'Pune Market Yard, Gultekdi',
+    businessAddress: 'Gala #42, Vegetable Section, Market Yard, Pune',
+    apmcLicenseNumber: 'MH-PUNE-2024-9902',
+    gstNumber: '27CCDDK9012C1Z3',
+    expectedMonthlyVolume: '350 Quintals',
+    status: 'approved',
+    ownerNote: 'Verified Pune Gultekdi yard trader.',
+    submittedAt: '2026-01-15T08:00:00.000Z',
+    reviewedAt: '2026-01-15T09:10:00.000Z',
+  },
+];
+
+const vendorApplications = new Map<string, VendorApplicationRecord>(
+  INITIAL_APPROVED_VENDORS.map((v) => [v.id, v])
+);
+
+function normalizePhoneKey(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length < 10) return '';
+  return digits.slice(-10);
+}
+
+function cleanText(raw: unknown, maxLen = 160): string {
+  if (typeof raw !== 'string') return '';
+  return raw.trim().replace(/\s+/g, ' ').slice(0, maxLen);
+}
+
+function isValidRole(raw: unknown): raw is UserRole {
+  return raw === 'farmer' || raw === 'vendor' || raw === 'apmc';
+}
+
+function hashSecret(value: string, saltHex: string): string {
+  return crypto.scryptSync(value, saltHex, 32).toString('hex');
+}
+
+function safeEqualHex(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'hex');
+  const bufB = Buffer.from(b, 'hex');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+interface SmsDispatchResult {
+  sent: boolean;
+  provider?: 'fast2sms' | 'twilio';
+  error?: string;
+}
+
+async function sendSmsOtp(phoneKey: string, otpCode: string, role: UserRole): Promise<SmsDispatchResult> {
+  const message = `Krishi Bandhu: Your OTP for ${role.toUpperCase()} login is ${otpCode}. Valid for 5 minutes. Do not share.`;
+
+  // Option A: Fast2SMS (India)
+  const fast2smsKey = process.env.FAST2SMS_API_KEY?.trim();
+  if (fast2smsKey && fast2smsKey.length > 10) {
+    try {
+      const response = await fetch('https://www.fast2sms.com/dev/bulkV2', {
+        method: 'POST',
+        headers: {
+          authorization: fast2smsKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          route: 'otp',
+          variables_values: otpCode,
+          numbers: phoneKey,
+        }),
+      });
+      if (response.ok) {
+        return { sent: true, provider: 'fast2sms' };
+      }
+      return { sent: false, provider: 'fast2sms', error: `Fast2SMS returned HTTP ${response.status}.` };
+    } catch {
+      return { sent: false, provider: 'fast2sms', error: 'Could not reach Fast2SMS gateway.' };
+    }
+  }
+
+  // Option B: Twilio
+  const twilioSid = process.env.TWILIO_ACCOUNT_SID?.trim();
+  const twilioToken = process.env.TWILIO_AUTH_TOKEN?.trim();
+  const twilioFrom = process.env.TWILIO_FROM_NUMBER?.trim();
+  if (twilioSid && twilioToken && twilioFrom) {
+    try {
+      const authHeader = Buffer.from(`${twilioSid}:${twilioToken}`).toString('base64');
+      const body = new URLSearchParams({
+        To: `+91${phoneKey}`,
+        From: twilioFrom,
+        Body: message,
+      });
+      const response = await fetch(
+        `https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(twilioSid)}/Messages.json`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${authHeader}`,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: body.toString(),
+        }
+      );
+      if (response.ok) {
+        return { sent: true, provider: 'twilio' };
+      }
+      return { sent: false, provider: 'twilio', error: `Twilio returned HTTP ${response.status}.` };
+    } catch {
+      return { sent: false, provider: 'twilio', error: 'Could not reach Twilio gateway.' };
+    }
+  }
+
+  return { sent: false };
+}
+
+function getEnvOwnerPasscode(): string | null {
+  const raw = process.env.OWNER_PASSCODE?.trim();
+  return raw && raw.length >= 4 ? raw : null;
+}
+
+function verifyOwnerPasscode(candidate: string): boolean {
+  const envPasscode = getEnvOwnerPasscode();
+  if (envPasscode) {
+    const salt = 'owner-env-verify';
+    const expectedHash = hashSecret(envPasscode, salt);
+    const actualHash = hashSecret(candidate, salt);
+    return safeEqualHex(expectedHash, actualHash);
+  }
+  if (claimedOwnerCred) {
+    const actualHash = hashSecret(candidate, claimedOwnerCred.salt);
+    return safeEqualHex(claimedOwnerCred.hash, actualHash);
+  }
+  return false;
+}
+
+function extractBearerToken(req: Request): string | null {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ')) return null;
+  const token = header.slice(7).trim();
+  return token.length > 10 ? token : null;
+}
+
+function isValidOwnerRequest(req: Request): boolean {
+  const token = extractBearerToken(req);
+  if (!token) return false;
+  const session = ownerSessions.get(token);
+  if (!session) return false;
+  if (Date.now() > session.expiresAt) {
+    ownerSessions.delete(token);
+    return false;
+  }
+  return true;
+}
+
+function requireOwnerAuth(req: Request, res: Response, next: NextFunction): void {
+  if (!isValidOwnerRequest(req)) {
+    res.status(401).json({ error: 'Owner verification required. Please sign in to the Owner Console.' });
+    return;
+  }
+  next();
+}
+
+function findVendorApplicationByPhone(phoneKey: string): VendorApplicationRecord | undefined {
+  for (const app of vendorApplications.values()) {
+    if (app.phoneKey === phoneKey) return app;
+  }
+  return undefined;
+}
+
+function toPublicVendorApplication(app: VendorApplicationRecord) {
+  return {
+    id: app.id,
+    name: app.name,
+    companyName: app.companyName,
+    phone: app.phone,
+    email: app.email,
+    location: app.location,
+    businessAddress: app.businessAddress,
+    apmcLicenseNumber: app.apmcLicenseNumber,
+    gstNumber: app.gstNumber,
+    expectedMonthlyVolume: app.expectedMonthlyVolume,
+    status: app.status,
+    ownerNote: app.ownerNote,
+    submittedAt: app.submittedAt,
+    reviewedAt: app.reviewedAt,
+  };
+}
+
+function buildUserFromVendorApp(app: VendorApplicationRecord) {
+  return {
+    id: app.id,
+    name: app.name,
+    role: 'vendor' as const,
+    phone: app.phone,
+    email: app.email,
+    organization: app.companyName,
+    location: app.location,
+    businessAddress: app.businessAddress,
+    apmcLicenseNumber: app.apmcLicenseNumber,
+    gstNumber: app.gstNumber,
+    verified: true,
+    approvalStatus: app.status,
+  };
+}
+
 async function createApp() {
   const app = express();
   app.disable('x-powered-by');
@@ -744,6 +1049,406 @@ async function createApp() {
     } catch (err) {
       next(err);
     }
+  });
+
+  // 1. Request Mobile OTP (real SMS via Fast2SMS/Twilio when configured, else transparent preview mode)
+  app.post('/api/auth/request-otp', async (req: Request, res: Response) => {
+    const phoneKey = normalizePhoneKey(req.body?.phone);
+    const role = req.body?.role;
+
+    if (!phoneKey) {
+      res.status(400).json({ error: 'Please enter a valid 10-digit mobile number.' });
+      return;
+    }
+    if (!isValidRole(role)) {
+      res.status(400).json({ error: 'Please select a valid role (farmer, vendor, or apmc).' });
+      return;
+    }
+
+    const existing = otpChallenges.get(phoneKey);
+    const now = Date.now();
+    if (existing && now - existing.lastRequestedAt < 10_000) {
+      res.status(429).json({ error: 'Please wait a few seconds before requesting another OTP.' });
+      return;
+    }
+
+    const otpCode = String(crypto.randomInt(1000, 10000));
+    const salt = crypto.randomBytes(16).toString('hex');
+    otpChallenges.set(phoneKey, {
+      codeHash: hashSecret(otpCode, salt),
+      salt,
+      role,
+      expiresAt: now + OTP_TTL_MS,
+      attempts: 0,
+      lastRequestedAt: now,
+    });
+
+    const smsResult = await sendSmsOtp(phoneKey, otpCode, role);
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (smsResult.sent) {
+      res.json({
+        success: true,
+        deliveryMode: 'sms',
+        provider: smsResult.provider,
+        expiresInSeconds: Math.floor(OTP_TTL_MS / 1000),
+        message: `OTP sent via SMS to +91 ${phoneKey}.`,
+      });
+      return;
+    }
+
+    if (smsResult.provider && smsResult.error) {
+      otpChallenges.delete(phoneKey);
+      res.status(502).json({
+        error: `SMS delivery failed (${smsResult.provider}): ${smsResult.error} Please verify your SMS API credentials in server Secrets.`,
+      });
+      return;
+    }
+
+    const smsPreview = `KRISHI-BANDHU: Your OTP for ${role.toUpperCase()} portal is ${otpCode}. Valid for 5 mins. (Preview Mode — no SMS gateway configured yet)`;
+    res.json({
+      success: true,
+      deliveryMode: 'preview',
+      expiresInSeconds: Math.floor(OTP_TTL_MS / 1000),
+      smsPreview,
+      notice: 'Real SMS is not connected yet. Add FAST2SMS_API_KEY or TWILIO_* secrets to send OTPs to phones.',
+    });
+  });
+
+  // 2. Verify OTP & submit/validate user details (vendors require Owner/Publisher confirmation)
+  app.post('/api/auth/verify-otp', (req: Request, res: Response) => {
+    const phoneKey = normalizePhoneKey(req.body?.phone);
+    const rawOtp = cleanText(req.body?.otp, 8).replace(/\D/g, '');
+    const role = req.body?.role;
+    const rawProfile = req.body?.profile && typeof req.body.profile === 'object' ? req.body.profile : {};
+
+    if (!phoneKey || rawOtp.length !== 4 || !isValidRole(role)) {
+      res.status(400).json({ error: 'Invalid mobile number, OTP code, or role.' });
+      return;
+    }
+
+    const challenge = otpChallenges.get(phoneKey);
+    if (!challenge || challenge.role !== role) {
+      res.status(400).json({ error: 'No active OTP request found. Please send a new OTP.' });
+      return;
+    }
+    if (Date.now() > challenge.expiresAt) {
+      otpChallenges.delete(phoneKey);
+      res.status(400).json({ error: 'OTP has expired. Please request a new code.' });
+      return;
+    }
+    if (challenge.attempts >= OTP_MAX_ATTEMPTS) {
+      otpChallenges.delete(phoneKey);
+      res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new code.' });
+      return;
+    }
+
+    challenge.attempts += 1;
+    const actualHash = hashSecret(rawOtp, challenge.salt);
+    if (!safeEqualHex(challenge.codeHash, actualHash)) {
+      res.status(400).json({ error: 'Invalid OTP code. Please check the SMS alert and try again.' });
+      return;
+    }
+
+    // OTP verified — consume challenge
+    otpChallenges.delete(phoneKey);
+
+    const displayPhone = cleanText(req.body?.phone, 24) || `+91 ${phoneKey}`;
+    const name = cleanText(rawProfile.name, 100);
+    const location = cleanText(rawProfile.location, 140);
+    const email = cleanText(rawProfile.email, 120);
+
+    if (role !== 'vendor') {
+      if (!name || !location) {
+        res.status(400).json({ error: 'Please provide your full name and location.' });
+        return;
+      }
+
+      const organization =
+        cleanText(rawProfile.organization, 140) ||
+        (role === 'farmer' ? `${name} Farm` : 'APMC Mandi Directorate');
+      const farmName = cleanText(rawProfile.farmName, 120);
+      const primaryCrops = cleanText(rawProfile.primaryCrops, 160);
+      const designation = cleanText(rawProfile.designation, 100);
+
+      const userId = `${role}-${phoneKey}`;
+      const token = crypto.randomBytes(24).toString('hex');
+      userSessions.set(token, {
+        userId,
+        role,
+        phoneKey,
+        expiresAt: Date.now() + SESSION_TTL_MS,
+      });
+
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        status: 'approved',
+        token,
+        user: {
+          id: userId,
+          name,
+          role,
+          phone: displayPhone,
+          email: email || undefined,
+          organization,
+          location,
+          farmName: farmName || undefined,
+          primaryCrops: primaryCrops || undefined,
+          designation: designation || undefined,
+          verified: true,
+          approvalStatus: 'approved',
+        },
+      });
+      return;
+    }
+
+    // Vendor role: enforce Owner / Publisher confirmation!
+    const existingApp = findVendorApplicationByPhone(phoneKey);
+    const companyName = cleanText(rawProfile.companyName || rawProfile.organization, 140);
+    const businessAddress = cleanText(rawProfile.businessAddress, 240);
+    const apmcLicenseNumber = cleanText(rawProfile.apmcLicenseNumber, 80);
+    const gstNumber = cleanText(rawProfile.gstNumber, 40);
+    const expectedMonthlyVolume = cleanText(rawProfile.expectedMonthlyVolume, 60);
+
+    if (existingApp && existingApp.status === 'approved') {
+      const token = crypto.randomBytes(24).toString('hex');
+      userSessions.set(token, {
+        userId: existingApp.id,
+        role: 'vendor',
+        phoneKey: existingApp.phoneKey,
+        expiresAt: Date.now() + SESSION_TTL_MS,
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        status: 'approved',
+        token,
+        user: buildUserFromVendorApp(existingApp),
+        application: toPublicVendorApplication(existingApp),
+      });
+      return;
+    }
+
+    if (!name || !companyName || !location || !businessAddress || !apmcLicenseNumber) {
+      res.status(400).json({
+        error: 'Vendors must provide Full Name, Company Name, City/Mandi, Business Address, and APMC License Number for owner verification.',
+      });
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    let appRecord: VendorApplicationRecord;
+    if (existingApp) {
+      appRecord = {
+        ...existingApp,
+        name,
+        companyName,
+        phone: displayPhone,
+        email: email || undefined,
+        location,
+        businessAddress,
+        apmcLicenseNumber,
+        gstNumber: gstNumber || undefined,
+        expectedMonthlyVolume: expectedMonthlyVolume || undefined,
+        status: 'pending',
+        ownerNote: existingApp.status === 'rejected' ? 'Resubmitted for owner review.' : existingApp.ownerNote,
+        submittedAt: nowIso,
+      };
+      vendorApplications.set(existingApp.id, appRecord);
+    } else {
+      const id = `vendor-app-${Date.now()}-${crypto.randomInt(100, 999)}`;
+      appRecord = {
+        id,
+        name,
+        companyName,
+        phone: displayPhone,
+        phoneKey,
+        email: email || undefined,
+        location,
+        businessAddress,
+        apmcLicenseNumber,
+        gstNumber: gstNumber || undefined,
+        expectedMonthlyVolume: expectedMonthlyVolume || undefined,
+        status: 'pending',
+        submittedAt: nowIso,
+      };
+      vendorApplications.set(id, appRecord);
+    }
+
+    const checkToken = crypto.randomBytes(24).toString('hex');
+    pendingVendorChecks.set(checkToken, {
+      applicationId: appRecord.id,
+      phoneKey: appRecord.phoneKey,
+      expiresAt: Date.now() + SESSION_TTL_MS,
+    });
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      status: 'pending',
+      checkToken,
+      application: toPublicVendorApplication(appRecord),
+    });
+  });
+
+  // 3. Verified pending vendor checks whether Owner/Publisher has approved them
+  app.post('/api/vendor-applications/check-status', (req: Request, res: Response) => {
+    const token = extractBearerToken(req);
+    if (!token) {
+      res.status(401).json({ error: 'Verification session missing. Please re-verify your mobile OTP.' });
+      return;
+    }
+
+    const checkSession = pendingVendorChecks.get(token);
+    if (!checkSession || Date.now() > checkSession.expiresAt) {
+      pendingVendorChecks.delete(token);
+      res.status(401).json({ error: 'Verification session expired. Please verify your OTP again.' });
+      return;
+    }
+
+    const appRecord = vendorApplications.get(checkSession.applicationId);
+    if (!appRecord) {
+      res.status(404).json({ error: 'Vendor application not found.' });
+      return;
+    }
+
+    res.setHeader('Cache-Control', 'no-store');
+    if (appRecord.status === 'approved') {
+      pendingVendorChecks.delete(token);
+      const userToken = crypto.randomBytes(24).toString('hex');
+      userSessions.set(userToken, {
+        userId: appRecord.id,
+        role: 'vendor',
+        phoneKey: appRecord.phoneKey,
+        expiresAt: Date.now() + SESSION_TTL_MS,
+      });
+      res.json({
+        status: 'approved',
+        token: userToken,
+        user: buildUserFromVendorApp(appRecord),
+        application: toPublicVendorApplication(appRecord),
+      });
+      return;
+    }
+
+    res.json({
+      status: appRecord.status,
+      application: toPublicVendorApplication(appRecord),
+    });
+  });
+
+  // 4. Owner / Publisher Console Auth Routes
+  app.get('/api/owner/status', (req: Request, res: Response) => {
+    const envConfigured = Boolean(getEnvOwnerPasscode());
+    const source = envConfigured ? 'env' : claimedOwnerCred ? 'claimed' : 'unconfigured';
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      configured: envConfigured || Boolean(claimedOwnerCred),
+      source,
+      authenticated: isValidOwnerRequest(req),
+      pendingCount: Array.from(vendorApplications.values()).filter((a) => a.status === 'pending').length,
+    });
+  });
+
+  app.post('/api/owner/setup', (req: Request, res: Response) => {
+    if (getEnvOwnerPasscode()) {
+      res.status(409).json({ error: 'Owner passcode is already configured via server environment.' });
+      return;
+    }
+    if (claimedOwnerCred) {
+      res.status(409).json({ error: 'Owner passcode has already been set. Please sign in.' });
+      return;
+    }
+
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
+    if (passcode.length < 6 || passcode.length > 64) {
+      res.status(400).json({ error: 'Passcode must be between 6 and 64 characters.' });
+      return;
+    }
+
+    const salt = crypto.randomBytes(16).toString('hex');
+    claimedOwnerCred = {
+      salt,
+      hash: hashSecret(passcode, salt),
+    };
+
+    const token = crypto.randomBytes(24).toString('hex');
+    ownerSessions.set(token, { expiresAt: Date.now() + SESSION_TTL_MS });
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ success: true, token, source: 'claimed' });
+  });
+
+  app.post('/api/owner/login', (req: Request, res: Response) => {
+    if (!getEnvOwnerPasscode() && !claimedOwnerCred) {
+      res.status(400).json({ error: 'Owner passcode is not set up yet. Please complete first-run setup.' });
+      return;
+    }
+
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
+    if (!passcode || !verifyOwnerPasscode(passcode)) {
+      res.status(401).json({ error: 'Incorrect owner passcode.' });
+      return;
+    }
+
+    const token = crypto.randomBytes(24).toString('hex');
+    ownerSessions.set(token, { expiresAt: Date.now() + SESSION_TTL_MS });
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ success: true, token });
+  });
+
+  app.post('/api/owner/logout', (req: Request, res: Response) => {
+    const token = extractBearerToken(req);
+    if (token) ownerSessions.delete(token);
+    res.json({ success: true });
+  });
+
+  // 5. Protected Owner Vendor Verification Queue
+  app.get('/api/owner/vendor-applications', requireOwnerAuth, (_req: Request, res: Response) => {
+    const all = Array.from(vendorApplications.values())
+      .sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime())
+      .map(toPublicVendorApplication);
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      counts: {
+        pending: all.filter((a) => a.status === 'pending').length,
+        approved: all.filter((a) => a.status === 'approved').length,
+        rejected: all.filter((a) => a.status === 'rejected').length,
+        total: all.length,
+      },
+      applications: all,
+    });
+  });
+
+  app.post('/api/owner/vendor-applications/:id/review', requireOwnerAuth, (req: Request, res: Response) => {
+    const appId = cleanText(req.params.id, 80);
+    const decision = req.body?.decision;
+    const ownerNote = cleanText(req.body?.ownerNote, 240);
+
+    if (decision !== 'approved' && decision !== 'rejected') {
+      res.status(400).json({ error: 'Decision must be "approved" or "rejected".' });
+      return;
+    }
+
+    const existing = vendorApplications.get(appId);
+    if (!existing) {
+      res.status(404).json({ error: 'Vendor application not found.' });
+      return;
+    }
+
+    const updated: VendorApplicationRecord = {
+      ...existing,
+      status: decision,
+      ownerNote: ownerNote || (decision === 'approved' ? 'Verified and approved by Publisher.' : 'Could not verify business details.'),
+      reviewedAt: new Date().toISOString(),
+    };
+    vendorApplications.set(appId, updated);
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      success: true,
+      application: toPublicVendorApplication(updated),
+    });
   });
 
   const isProd = process.env.NODE_ENV === 'production';

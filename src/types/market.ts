@@ -3,15 +3,42 @@ export type QualityGrade = 'Grade A' | 'Grade B' | 'Grade C';
 export type Language = 'en' | 'hi' | 'mr';
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export type VendorApprovalStatus = 'pending' | 'approved' | 'rejected';
+
 export interface UserProfile {
   id: string;
   name: string;
   role: Role;
   phone: string;
+  email?: string;
   organization?: string;
   location: string;
+  farmName?: string;
+  primaryCrops?: string;
+  businessAddress?: string;
+  apmcLicenseNumber?: string;
+  gstNumber?: string;
+  designation?: string;
+  approvalStatus?: VendorApprovalStatus;
   avatar?: string;
   verified: boolean;
+}
+
+export interface VendorApplication {
+  id: string;
+  name: string;
+  companyName: string;
+  phone: string;
+  email?: string;
+  location: string;
+  businessAddress: string;
+  apmcLicenseNumber: string;
+  gstNumber?: string;
+  expectedMonthlyVolume?: string;
+  status: VendorApprovalStatus;
+  ownerNote?: string;
+  submittedAt: string;
+  reviewedAt?: string;
 }
 
 export interface VegetableItem {

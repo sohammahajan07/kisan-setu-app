@@ -10,7 +10,8 @@ import {
   UserProfile,
   ContactEnquiry,
   ThemeMode,
-  ApmcFeedMeta
+  ApmcFeedMeta,
+  VendorApplication
 } from './types/market';
 import {
   getStoredListings,
@@ -32,7 +33,9 @@ import {
   getStoredEnquiries,
   saveStoredEnquiries,
   getStoredTheme,
-  saveStoredTheme
+  saveStoredTheme,
+  getHasLoggedIn,
+  saveHasLoggedIn
 } from './utils/storage';
 import { enrichMandiRatesWithPredictions } from './utils/ratePredictor';
 import { calculateDealAmount } from './utils/units';
@@ -48,12 +51,19 @@ import { PostRequirementModal } from './components/PostRequirementModal';
 import { ProduceDetailModal } from './components/ProduceDetailModal';
 import { GatePassModal } from './components/GatePassModal';
 import { LoginModal } from './components/LoginModal';
+import { StartLoginPage } from './components/StartLoginPage';
+import { OwnerApprovalModal } from './components/OwnerApprovalModal';
 import { EnquiryModal } from './components/EnquiryModal';
 import { PredictionDetailModal } from './components/PredictionDetailModal';
 import { FarmerPresentationModal } from './components/FarmerPresentationModal';
-import { Sprout, CheckCircle2 } from 'lucide-react';
+import { Sprout, CheckCircle2, UserCheck } from 'lucide-react';
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(getHasLoggedIn);
+  const [authToken, setAuthToken] = useState<string | null>(null);
+  const [ownerToken, setOwnerToken] = useState<string | null>(null);
+  const [isOwnerModalOpen, setIsOwnerModalOpen] = useState<boolean>(false);
+  const [lastReviewedApplication, setLastReviewedApplication] = useState<VendorApplication | null>(null);
   const [currentUser, setCurrentUser] = useState<UserProfile>(getStoredUser);
   const [role, setRole] = useState<Role>(() => getStoredUser().role);
   const [lang, setLang] = useState<Language>(getStoredLang);
@@ -213,13 +223,27 @@ export default function App() {
     saveStoredLang(newLang);
   };
 
-  const handleLogin = (user: UserProfile) => {
+  const handleLogin = (user: UserProfile, token?: string) => {
     setCurrentUser(user);
     saveStoredUser(user);
     setRole(user.role);
     saveStoredRole(user.role);
+    if (token) setAuthToken(token);
+    saveHasLoggedIn(true);
+    setIsAuthenticated(true);
     showToast(`Logged in successfully as ${user.name} (${user.role.toUpperCase()})`);
   };
+
+  const handleLogout = () => {
+    saveHasLoggedIn(false);
+    setAuthToken(null);
+    setIsAuthenticated(false);
+    setIsLoginModalOpen(false);
+    setLoginLockReason(undefined);
+  };
+
+  // Reference authToken to track session presence cleanly
+  void authToken;
 
   // Add Produce
   const handleAddListing = (newListingData: Omit<ProduceListing, 'id' | 'createdAt' | 'bidsCount'>) => {
@@ -438,6 +462,35 @@ export default function App() {
 
   const unreadBidsCount = bids.filter((b) => b.status === 'pending').length;
 
+  const founderCredit =
+    lang === 'hi' || lang === 'mr' ? 'संस्थापक: सोमनाथ महाजन' : 'Founder: Somnath Mahajan';
+
+  if (!isAuthenticated) {
+    return (
+      <>
+        <StartLoginPage
+          currentLang={lang}
+          onLangChange={handleLangChange}
+          currentTheme={theme}
+          onThemeChange={setTheme}
+          onLogin={handleLogin}
+          onOpenOwnerConsole={() => setIsOwnerModalOpen(true)}
+          lastReviewedApplication={lastReviewedApplication}
+          liveRatesCount={mandiRates.length}
+          totalYards={feedMeta.totalYards || new Set(mandiRates.map((r) => r.mandiName)).size}
+        />
+        <OwnerApprovalModal
+          isOpen={isOwnerModalOpen}
+          onClose={() => setIsOwnerModalOpen(false)}
+          currentLang={lang}
+          ownerToken={ownerToken}
+          onOwnerTokenChange={setOwnerToken}
+          onApplicationReviewed={(app) => setLastReviewedApplication(app)}
+        />
+      </>
+    );
+  }
+
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'dark bg-stone-950 text-stone-100' : 'bg-stone-100/70 text-stone-900'} flex flex-col font-sans selection:bg-emerald-200 transition-colors duration-200`}>
       
@@ -610,9 +663,23 @@ export default function App() {
           setLoginLockReason(undefined);
         }}
         onLogin={handleLogin}
+        onLogout={handleLogout}
+        onOpenOwnerConsole={() => setIsOwnerModalOpen(true)}
         currentLang={lang}
         initialRole={loginTargetRole}
         lockReasonMessage={loginLockReason}
+      />
+
+      <OwnerApprovalModal
+        isOpen={isOwnerModalOpen}
+        onClose={() => setIsOwnerModalOpen(false)}
+        currentLang={lang}
+        ownerToken={ownerToken}
+        onOwnerTokenChange={setOwnerToken}
+        onApplicationReviewed={(app) => {
+          setLastReviewedApplication(app);
+          showToast(`Vendor "${app.companyName}" marked as ${app.status.toUpperCase()}.`);
+        }}
       />
 
       {enquiryContext && (
@@ -652,12 +719,23 @@ export default function App() {
             <Sprout className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span className="font-semibold text-stone-700 dark:text-stone-300">{t.appName}</span>
             <span>·</span>
+            <span className="font-semibold text-emerald-800 dark:text-emerald-400">{founderCredit}</span>
+            <span className="hidden sm:inline">·</span>
             <span>APMC & e-NAM Integrated</span>
           </div>
           <div className="flex items-center gap-2 sm:gap-4 flex-wrap justify-center text-stone-600 dark:text-stone-400">
             <span>{t.officialMandiFeed}</span>
             <span className="hidden sm:inline">·</span>
             <span>{t.privacyNotice}</span>
+            <span className="hidden sm:inline">·</span>
+            <button
+              type="button"
+              onClick={() => setIsOwnerModalOpen(true)}
+              className="inline-flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+            >
+              <UserCheck className="w-3.5 h-3.5" />
+              <span>Owner Panel</span>
+            </button>
           </div>
         </div>
       </footer>

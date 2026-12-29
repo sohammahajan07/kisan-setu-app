@@ -31,6 +31,7 @@ const STORAGE_KEYS = {
   CURRENT_USER: 'kisan_current_user_v2',
   ENQUIRIES: 'kisan_enquiries_v2',
   THEME: 'kisan_theme_v1',
+  AUTH_VERIFIED: 'kisan_auth_verified_v1',
 };
 
 export const getStoredUser = (): UserProfile => {
@@ -208,5 +209,25 @@ export const saveStoredTheme = (theme: ThemeMode) => {
     localStorage.setItem(STORAGE_KEYS.THEME, theme);
   } catch (e) {
     console.error('Failed to save theme to localStorage', e);
+  }
+};
+
+export const getHasLoggedIn = (): boolean => {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.AUTH_VERIFIED) === 'true';
+  } catch {
+    return false;
+  }
+};
+
+export const saveHasLoggedIn = (verified: boolean) => {
+  try {
+    if (verified) {
+      localStorage.setItem(STORAGE_KEYS.AUTH_VERIFIED, 'true');
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.AUTH_VERIFIED);
+    }
+  } catch (e) {
+    console.error('Failed to save auth state to localStorage', e);
   }
 };

@@ -18,13 +18,20 @@ import {
   FileCheck,
   AlertCircle,
   RefreshCw,
-  MessageSquare
+  MessageSquare,
+  LogOut,
+  Award,
+  Clock,
+  UserCheck,
+  FileBadge2
 } from 'lucide-react';
 
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onLogin: (user: UserProfile) => void;
+  onLogin: (user: UserProfile, token?: string) => void;
+  onLogout?: () => void;
+  onOpenOwnerConsole?: () => void;
   currentLang: Language;
   initialRole?: Role;
   lockReasonMessage?: string;
@@ -34,13 +41,15 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   isOpen,
   onClose,
   onLogin,
+  onLogout,
+  onOpenOwnerConsole,
   currentLang,
   initialRole = 'farmer',
   lockReasonMessage
 }) => {
   const t = TRANSLATIONS[currentLang];
   const [selectedRole, setSelectedRole] = useState<Role>(initialRole);
-  const [step, setStep] = useState<'phone' | 'otp'>('phone');
+  const [step, setStep] = useState<'phone' | 'otp' | 'pending'>('phone');
   
   // Credentials
   const [selectedDemoUser, setSelectedDemoUser] = useState<UserProfile | null>(null);
@@ -48,13 +57,18 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   const [phone, setPhone] = useState<string>('');
   const [organization, setOrganization] = useState<string>('');
   const [location, setLocation] = useState<string>('');
+  const [businessAddress, setBusinessAddress] = useState<string>('');
+  const [apmcLicenseNumber, setApmcLicenseNumber] = useState<string>('');
   
   // OTP state
   const [generatedOtp, setGeneratedOtp] = useState<string>('');
   const [enteredOtp, setEnteredOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string | null>(null);
   const [smsBanner, setSmsBanner] = useState<string | null>(null);
+  const [otpDeliveryMode, setOtpDeliveryMode] = useState<'sms' | 'preview' | null>(null);
   const [countdown, setCountdown] = useState<number>(30);
+  const [isBusy, setIsBusy] = useState<boolean>(false);
+  const [pendingNote, setPendingNote] = useState<string | null>(null);
 
   // Sync initialRole when modal opens
   useEffect(() => {
@@ -62,6 +76,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       setSelectedRole(initialRole);
       setStep('phone');
       setOtpError(null);
+      setPendingNote(null);
+      setSmsBanner(null);
       setEnteredOtp('');
       const defaultUser = DEMO_USERS.find((u) => u.role === initialRole) || DEMO_USERS[0];
       setSelectedDemoUser(defaultUser);
@@ -69,6 +85,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       setPhone(defaultUser.phone);
       setOrganization(defaultUser.organization || '');
       setLocation(defaultUser.location);
+      setBusinessAddress(defaultUser.role === 'vendor' ? defaultUser.location : '');
+      setApmcLicenseNumber(defaultUser.role === 'vendor' ? 'VERIFIED-DEMO-LICENSE' : '');
     }
   }, [isOpen, initialRole]);
 
@@ -95,6 +113,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       setPhone(demo.phone);
       setOrganization(demo.organization || '');
       setLocation(demo.location);
+      setBusinessAddress(role === 'vendor' ? demo.location : '');
+      setApmcLicenseNumber(role === 'vendor' ? 'VERIFIED-DEMO-LICENSE' : '');
     }
   };
 
@@ -104,52 +124,108 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     setPhone(demo.phone);
     setOrganization(demo.organization || '');
     setLocation(demo.location);
+    setBusinessAddress(demo.role === 'vendor' ? demo.location : '');
+    setApmcLicenseNumber(demo.role === 'vendor' ? 'VERIFIED-DEMO-LICENSE' : '');
   };
 
-  const handleSendOtp = () => {
+  const handleSendOtp = async () => {
     if (!phone || phone.replace(/\D/g, '').length < 10) {
       setOtpError('Please enter a valid 10-digit mobile number');
       return;
     }
-
-    setOtpError(null);
-    // Generate 4-digit code
-    const randomCode = Math.floor(1000 + Math.random() * 9000).toString();
-    setGeneratedOtp(randomCode);
-    setStep('otp');
-    setCountdown(30);
-
-    // Simulate incoming SMS notification
-    const sms = `KRISHI-GOV: Your OTP to access ${selectedRole.toUpperCase()} Portal is ${randomCode}. Valid for 10 mins. Do not share.`;
-    setSmsBanner(sms);
-  };
-
-  const handleVerifyOtp = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (enteredOtp !== generatedOtp) {
-      setOtpError(
-        currentLang === 'hi'
-          ? 'अमान्य OTP! कृपया SMS में आया 4-अंकीय कोड दर्ज करें।'
-          : currentLang === 'mr'
-          ? 'अवैध OTP! कृपया SMS मधील ४-अंकी कोड टाका.'
-          : 'Invalid OTP code! Please enter the 4-digit code shown in the SMS alert.'
-      );
+    if (!name.trim() || !location.trim()) {
+      setOtpError('Please enter your name and location.');
+      return;
+    }
+    if (selectedRole === 'vendor' && (!organization.trim() || !businessAddress.trim() || !apmcLicenseNumber.trim())) {
+      setOtpError('Vendors must provide Company Name, Business Address, and APMC License Number.');
       return;
     }
 
-    // Success: construct user profile and sign in
-    const authenticatedUser: UserProfile = {
-      id: selectedDemoUser?.id || `${selectedRole}-${Date.now()}`,
-      name: name || (selectedRole === 'farmer' ? 'Ramesh Patil' : 'Deepak Agrawal'),
-      role: selectedRole,
-      phone: phone,
-      organization: organization || (selectedRole === 'farmer' ? 'Patil Farms' : 'FreshKart Logistics'),
-      location: location || (selectedRole === 'farmer' ? 'Nashik' : 'Vashi APMC'),
-      verified: true
-    };
+    setOtpError(null);
+    setIsBusy(true);
+    try {
+      const res = await fetch('/api/auth/request-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phone.trim(), role: selectedRole }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setOtpError(data.error || 'Could not send OTP.');
+        return;
+      }
+      if (data.deliveryMode === 'sms') {
+        setOtpDeliveryMode('sms');
+        setGeneratedOtp('');
+        setSmsBanner(data.message || `OTP sent via SMS to ${phone}. Please check your phone messages.`);
+      } else {
+        const preview = String(data.smsPreview || '');
+        const match = preview.match(/\b(\d{4})\b/);
+        setOtpDeliveryMode('preview');
+        setGeneratedOtp(match ? match[1] : '');
+        setSmsBanner(preview);
+      }
+      setStep('otp');
+      setCountdown(30);
+    } catch {
+      setOtpError('Network error while requesting OTP.');
+    } finally {
+      setIsBusy(false);
+    }
+  };
 
-    onLogin(authenticatedUser);
-    onClose();
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (enteredOtp.trim().length !== 4) {
+      setOtpError('Please enter the 4-digit OTP code.');
+      return;
+    }
+
+    setOtpError(null);
+    setIsBusy(true);
+    try {
+      const res = await fetch('/api/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: phone.trim(),
+          otp: enteredOtp.trim(),
+          role: selectedRole,
+          profile: {
+            name: name.trim(),
+            organization: organization.trim(),
+            companyName: organization.trim(),
+            location: location.trim(),
+            businessAddress: businessAddress.trim(),
+            apmcLicenseNumber: apmcLicenseNumber.trim(),
+          },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setOtpError(data.error || 'Invalid OTP code.');
+        return;
+      }
+      if (data.status === 'pending') {
+        setPendingNote(
+          data.application?.companyName
+            ? `${data.application.companyName} has been submitted for Owner/Publisher confirmation.`
+            : 'Your vendor application is pending Owner/Publisher confirmation.'
+        );
+        setSmsBanner(null);
+        setStep('pending');
+        return;
+      }
+      if (data.user) {
+        onLogin(data.user, data.token);
+        onClose();
+      }
+    } catch {
+      setOtpError('Network error while verifying OTP.');
+    } finally {
+      setIsBusy(false);
+    }
   };
 
   return (
@@ -204,29 +280,34 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           </div>
         )}
 
-        {/* Simulated Incoming SMS Alert Banner */}
+        {/* SMS Delivery Status / Preview Banner */}
         {smsBanner && (
-          <div className="bg-emerald-950 text-white px-5 py-3 border-b border-emerald-600/50 flex items-start justify-between gap-3 text-xs animate-in slide-in-from-top-2">
+          <div className={`${otpDeliveryMode === 'sms' ? 'bg-emerald-900 border-emerald-500/50' : 'bg-emerald-950 border-amber-500/50'} text-white px-5 py-3 border-b flex items-start justify-between gap-3 text-xs animate-in slide-in-from-top-2`}>
             <div className="flex items-start gap-2.5">
               <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                 <MessageSquare className="w-3.5 h-3.5 text-white" />
               </div>
               <div>
                 <span className="font-bold text-amber-300 block text-[11px] uppercase tracking-wide">
-                  📩 Simulated Live SMS Delivery:
+                  {otpDeliveryMode === 'sms'
+                    ? 'SMS Sent to Your Phone'
+                    : 'Preview Mode · SMS Gateway Not Connected'}
                 </span>
                 <span className="font-mono text-emerald-100 text-xs">
                   {smsBanner}
                 </span>
               </div>
             </div>
-            <button
-              onClick={() => setEnteredOtp(generatedOtp)}
-              className="px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black rounded-lg text-[11px] shrink-0 transition cursor-pointer shadow-xs active:scale-95"
-              title="Click to auto-fill OTP code"
-            >
-              Auto-fill OTP
-            </button>
+            {generatedOtp && otpDeliveryMode === 'preview' && (
+              <button
+                type="button"
+                onClick={() => setEnteredOtp(generatedOtp)}
+                className="px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black rounded-lg text-[11px] shrink-0 transition cursor-pointer shadow-xs active:scale-95"
+                title="Click to auto-fill OTP code"
+              >
+                Auto-fill OTP
+              </button>
+            )}
           </div>
         )}
 
@@ -376,6 +457,38 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   </div>
                 </div>
 
+                {selectedRole === 'vendor' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-stone-700 dark:text-stone-300 font-semibold mb-1">
+                        Business Address *
+                      </label>
+                      <input
+                        type="text"
+                        value={businessAddress}
+                        onChange={(e) => setBusinessAddress(e.target.value)}
+                        placeholder="Shop / Gala No., Yard"
+                        className="w-full px-3 py-2 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-stone-700 dark:text-stone-300 font-semibold mb-1">
+                        APMC License No. *
+                      </label>
+                      <div className="relative">
+                        <input
+                          type="text"
+                          value={apmcLicenseNumber}
+                          onChange={(e) => setApmcLicenseNumber(e.target.value)}
+                          placeholder="e.g. MH-VASHI-2026"
+                          className="w-full px-3 py-2 pr-8 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-900"
+                        />
+                        <FileBadge2 className="w-3.5 h-3.5 text-amber-500 absolute right-2.5 top-2.5" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {otpError && (
                   <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -385,12 +498,15 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
                 <button
                   type="button"
+                  disabled={isBusy}
                   onClick={handleSendOtp}
-                  className="w-full mt-2 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  className="w-full mt-2 py-3 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>
-                    {currentLang === 'hi'
+                    {isBusy
+                      ? 'Sending OTP...'
+                      : currentLang === 'hi'
                       ? `${selectedRole === 'vendor' ? 'व्यापारी' : 'किसान'} सत्यापन के लिए OTP भेजें`
                       : `Send OTP for ${selectedRole.toUpperCase()} Verification`}
                   </span>
@@ -462,11 +578,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  disabled={isBusy}
+                  className="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
                   <ShieldCheck className="w-4 h-4 text-emerald-200" />
                   <span>
-                    {currentLang === 'hi'
+                    {isBusy
+                      ? 'Verifying...'
+                      : currentLang === 'hi'
                       ? `OTP सत्यापित करें व ${selectedRole === 'vendor' ? 'व्यापारी' : 'किसान'} पोर्टल खोलें`
                       : `Verify OTP & Access ${selectedRole.toUpperCase()} Portal`}
                   </span>
@@ -475,6 +594,67 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             </form>
           )}
 
+          {/* STEP 3: Pending Owner Confirmation for new Vendors */}
+          {step === 'pending' && (
+            <div className="space-y-3 text-center text-xs">
+              <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 space-y-2">
+                <Clock className="w-9 h-9 text-amber-600 dark:text-amber-400 mx-auto" />
+                <h3 className="text-sm font-bold text-stone-900 dark:text-white">
+                  Pending Owner Confirmation
+                </h3>
+                <p className="text-stone-600 dark:text-stone-300">
+                  {pendingNote || 'Your details have been submitted for review by the Owner / Publisher (Somnath Mahajan).'}
+                </p>
+              </div>
+              {onOpenOwnerConsole && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenOwnerConsole();
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>Open Owner Approval Panel</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full py-2 rounded-xl border border-stone-300 dark:border-stone-700 font-semibold cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          )}
+
+        </div>
+
+        {/* Footer with Founder Attribution & Log Out */}
+        <div className="px-5 sm:px-6 py-3.5 bg-stone-50 dark:bg-stone-950/60 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-1.5 text-stone-600 dark:text-stone-400 min-w-0">
+            <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span className="truncate">
+              {currentLang === 'hi' || currentLang === 'mr' ? (
+                <>संस्थापक: <strong className="text-stone-900 dark:text-stone-100">सोमनाथ महाजन</strong></>
+              ) : (
+                <>Founder: <strong className="text-stone-900 dark:text-stone-100">Somnath Mahajan</strong></>
+              )}
+            </span>
+          </div>
+          {onLogout && (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950/70 font-semibold transition cursor-pointer shrink-0"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>
+                {currentLang === 'hi' ? 'लॉग आउट' : currentLang === 'mr' ? 'लॉग आउट' : 'Log Out'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </div>
