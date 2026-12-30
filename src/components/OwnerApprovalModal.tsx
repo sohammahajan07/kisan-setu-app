@@ -252,7 +252,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-black/80 backdrop-blur-xs overflow-y-auto">
       <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 dark:text-stone-100">
         {/* Header */}
-        <div className="bg-gradient-to-r from-stone-950 via-emerald-950 to-teal-950 text-white px-4 sm:px-6 py-4 border-b border-emerald-800/50 shrink-0">
+        <div className="bg-gradient-to-r from-stone-950 via-sky-950 to-blue-950 text-white px-4 sm:px-6 py-4 border-b border-sky-800/50 shrink-0">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2.5 sm:hidden" />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -272,7 +272,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                     Publisher
                   </span>
                 </div>
-                <p className="text-[11px] text-emerald-200/90 truncate">
+                <p className="text-[11px] text-sky-200/90 truncate">
                   {currentLang === 'hi' || currentLang === 'mr'
                     ? `संस्थापक: ${founderDisplayName} · व्यापारी लाइसेंस व विवरण जांच`
                     : `Founder: ${founderDisplayName} · Review & Approve Vendor Accounts`}
@@ -313,7 +313,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
           )}
 
           {statusMessage && (
-            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-800 text-sky-800 dark:text-sky-200 text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{statusMessage}</span>
             </div>
@@ -361,7 +361,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value)}
                     placeholder="Enter at least 6 characters"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 focus:ring-2 focus:ring-emerald-600 focus:outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 focus:ring-2 focus:ring-sky-600 focus:outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -375,7 +375,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                     value={confirmPasscode}
                     onChange={(e) => setConfirmPasscode(e.target.value)}
                     placeholder="Re-enter passcode"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 focus:ring-2 focus:ring-emerald-600 focus:outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 focus:ring-2 focus:ring-sky-600 focus:outline-none text-sm"
                   />
                 </div>
               </div>
@@ -383,7 +383,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
               <button
                 type="submit"
                 disabled={isBusy}
-                className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{isBusy ? 'Saving...' : 'Set Passcode & Open Owner Console'}</span>
@@ -396,7 +396,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="bg-stone-50 dark:bg-stone-800/50 border border-stone-200 dark:border-stone-700 rounded-2xl p-4 space-y-1">
                 <div className="flex items-center gap-2 font-bold text-xs text-stone-800 dark:text-stone-200">
-                  <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Lock className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span>
                     {currentLang === 'hi'
                       ? 'मालिक सत्यापन आवश्यक'
@@ -423,14 +423,14 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
                   placeholder="Enter owner passcode"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 focus:ring-2 focus:ring-emerald-600 focus:outline-none text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 focus:ring-2 focus:ring-sky-600 focus:outline-none text-sm"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isBusy}
-                className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{isBusy ? 'Verifying...' : 'Unlock Approval Console'}</span>
@@ -451,11 +451,11 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                     Pending
                   </span>
                 </div>
-                <div className="rounded-xl p-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
-                  <span className="block text-lg font-black text-emerald-700 dark:text-emerald-300">
+                <div className="rounded-xl p-2.5 bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60">
+                  <span className="block text-lg font-black text-sky-700 dark:text-sky-300">
                     {counts.approved}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-800/80 dark:text-emerald-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wide text-sky-800/80 dark:text-sky-400">
                     Approved
                   </span>
                 </div>
@@ -519,7 +519,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                             <span
                               className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                                 app.status === 'approved'
-                                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
+                                  ? 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800'
                                   : app.status === 'rejected'
                                   ? 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800'
                                   : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
@@ -545,11 +545,11 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-stone-600 dark:text-stone-300 bg-stone-50 dark:bg-stone-900/80 p-3 rounded-xl border border-stone-200/70 dark:border-stone-800">
                         <div className="flex items-center gap-1.5">
-                          <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <Phone className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                           <span className="font-mono font-semibold">{app.phone}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                           <span className="truncate">{app.location}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -602,7 +602,7 @@ export const OwnerApprovalModal: React.FC<OwnerApprovalModalProps> = ({
                               type="button"
                               disabled={reviewingId === app.id}
                               onClick={() => handleReview(app.id, 'approved')}
-                              className="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                              className="flex-1 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Approve Vendor</span>

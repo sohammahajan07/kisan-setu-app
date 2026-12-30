@@ -129,7 +129,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
         {onOpenLoginModal && (
           <button
             onClick={() => onOpenLoginModal('vendor')}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-2xl text-xs shadow-md transition cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-2xl text-xs shadow-md transition cursor-pointer active:scale-95"
           >
             <KeyRound className="w-4 h-4" />
             <span>{currentLang === 'hi' ? 'मोबाइल OTP से व्यापारी खाते में लॉगिन करें' : 'Login as Vendor with Mobile OTP'}</span>
@@ -146,14 +146,14 @@ export const VendorView: React.FC<VendorViewProps> = ({
       {/* 1. Account Status & Quick Profile Bar */}
       <div className="bg-stone-900 text-white p-3 sm:p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
             {currentUser.name.slice(0, 2).toUpperCase()}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm">{currentUser.name}</span>
-              <span className="bg-emerald-800 text-emerald-200 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-300" />
+              <span className="bg-sky-800 text-sky-200 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-sky-300" />
                 <span>{t.vendorRole}</span>
               </span>
             </div>
@@ -174,7 +174,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
               onClick={() => onSwitchUser && onSwitchUser(vendorUser)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                 currentUser.id === vendorUser.id
-                  ? 'bg-emerald-600 text-white font-bold'
+                  ? 'bg-sky-600 text-white font-bold'
                   : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
               }`}
             >
@@ -184,7 +184,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
           {onOpenLoginModal && (
             <button
               onClick={() => onOpenLoginModal('vendor')}
-              className="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-emerald-400 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border border-stone-700"
+              className="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-sky-400 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border border-stone-700"
             >
               {currentLang === 'hi' ? '+ नया लॉगिन' : currentLang === 'mr' ? '+ नवीन लॉगिन' : '+ Login'}
             </button>
@@ -193,15 +193,15 @@ export const VendorView: React.FC<VendorViewProps> = ({
       </div>
 
       {/* Top Banner / Vendor Welcome */}
-      <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-emerald-950 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
+      <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-sky-950 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
                 {t.vendorRole}
               </span>
-              <span className="text-[11px] bg-emerald-900/60 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-700/50 flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <span className="text-[11px] bg-sky-900/60 text-sky-200 px-2 py-0.5 rounded-full border border-sky-700/50 flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-sky-400" />
                 <span>{t.verifiedUser}</span>
               </span>
             </div>
@@ -224,7 +224,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
           <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
             <button
               onClick={onOpenRequirementModal}
-              className="w-full md:w-auto flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-sky-700 hover:bg-sky-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{t.postRequirement}</span>
@@ -240,7 +240,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
           </div>
           <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
             <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.myTenders}</span>
-            <span className="text-base sm:text-xl font-bold text-emerald-400">{requirements.length}</span>
+            <span className="text-base sm:text-xl font-bold text-sky-400">{requirements.length}</span>
           </div>
           <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
             <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.myOffers}</span>
@@ -248,7 +248,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
           </div>
           <div className="bg-stone-800/60 p-2.5 sm:p-3 rounded-xl border border-stone-700/60">
             <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.enquiriesTab}</span>
-            <span className="text-base sm:text-xl font-bold text-emerald-300">
+            <span className="text-base sm:text-xl font-bold text-sky-300">
               {enquiries.length} {pendingIncomingCount > 0 && <span className="text-xs sm:text-sm">({pendingIncomingCount})</span>}
             </span>
           </div>
@@ -262,7 +262,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
             onClick={() => setActiveTab('catalog')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'catalog'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -273,7 +273,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
             onClick={() => setActiveTab('my-requirements')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'my-requirements'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -284,7 +284,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
             onClick={() => setActiveTab('placed-bids')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'placed-bids'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -295,7 +295,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
             onClick={() => setActiveTab('my-enquiries')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'my-enquiries'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -311,11 +311,11 @@ export const VendorView: React.FC<VendorViewProps> = ({
             onClick={() => setActiveTab('mandi-forecast')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer ${
               activeTab === 'mandi-forecast'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
             <span className="sm:hidden">{currentLang === 'hi' ? 'मंडी व 7D' : currentLang === 'mr' ? 'दर व ७D' : 'Mandi & 7D'}</span>
             <span className="hidden sm:inline">{currentLang === 'hi' ? 'मंडी भाव व 7-दिवसीय भविष्यवाणी' : currentLang === 'mr' ? 'बाजारभाव व ७-दिवसीय अंदाज' : 'Mandi Rates & 7D Forecast'}</span>
           </button>
@@ -323,7 +323,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
 
         <button
           onClick={onOpenRequirementModal}
-          className="hidden sm:flex text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline items-center gap-1 mb-2 shrink-0 cursor-pointer"
+          className="hidden sm:flex text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline items-center gap-1 mb-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t.postRequirement}</span>
@@ -345,7 +345,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                   placeholder={t.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                  className="w-full pl-9 pr-3 py-2 text-xs border border-stone-300 rounded-xl focus:ring-2 focus:ring-sky-600 focus:border-transparent"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     onClick={() => setSelectedGradeFilter(grade)}
                     className={`px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedGradeFilter === grade
-                        ? 'bg-emerald-700 text-white shadow-xs'
+                        ? 'bg-sky-700 text-white shadow-xs'
                         : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700'
                     }`}
                   >
@@ -395,7 +395,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     onClick={() => setSelectedVegFilter(veg.id)}
                     className={`px-3 py-1.5 rounded-lg whitespace-nowrap font-medium transition cursor-pointer ${
                       selectedVegFilter === veg.id
-                        ? 'bg-emerald-700 text-white font-semibold'
+                        ? 'bg-sky-700 text-white font-semibold'
                         : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                     }`}
                   >
@@ -442,11 +442,11 @@ export const VendorView: React.FC<VendorViewProps> = ({
                           className="w-full h-full object-cover group-hover:scale-103 transition duration-300"
                         />
                         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                          <span className="bg-emerald-800 text-emerald-100 text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
+                          <span className="bg-sky-800 text-sky-100 text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
                             {listing.qualityGrade}
                           </span>
                           <span className="bg-stone-900/80 text-white text-[10px] font-semibold px-2 py-0.5 rounded backdrop-blur-xs flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-emerald-400" />
+                            <Sparkles className="w-3 h-3 text-sky-400" />
                             <span>{listing.qualityMetrics.freshnessScore}% Fresh</span>
                           </span>
                         </div>
@@ -463,7 +463,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                               {listing.vegetableName}
                             </h3>
                             <div className="text-right shrink-0">
-                              <span className="text-lg font-black text-emerald-800">
+                              <span className="text-lg font-black text-sky-800">
                                 ₹{listing.expectedPricePerKg}
                               </span>
                               <span className="text-[11px] text-stone-500">/kg</span>
@@ -482,17 +482,17 @@ export const VendorView: React.FC<VendorViewProps> = ({
 
                         {/* 7-Day Market Prediction Chip for Vendor with Localized Advice */}
                         {matchingRate && pred && (
-                          <div className="bg-emerald-50/90 dark:bg-stone-800 border-2 border-emerald-300 dark:border-emerald-600/70 rounded-xl p-3 my-2 flex flex-col gap-2 text-xs shadow-xs">
+                          <div className="bg-sky-50/90 dark:bg-stone-800 border-2 border-sky-300 dark:border-sky-600/70 rounded-xl p-3 my-2 flex flex-col gap-2 text-xs shadow-xs">
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <div className="flex items-center gap-1.5">
-                                <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                                <Sparkles className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
                                 <span className="font-black text-stone-900 dark:text-white text-xs">
                                   7D Forecast:{' '}
-                                  <span className="text-emerald-700 dark:text-emerald-300 font-black">
+                                  <span className="text-sky-700 dark:text-sky-300 font-black">
                                     ₹{pred.predictedModal7Day}/kg
                                   </span>{' '}
                                   ({pred.trendOutlook}{' '}
-                                  <span className={pred.expectedChange7DayPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
+                                  <span className={pred.expectedChange7DayPercent >= 0 ? 'text-sky-700 dark:text-sky-300 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
                                     {pred.expectedChange7DayPercent >= 0 ? '+' : ''}{pred.expectedChange7DayPercent}%
                                   </span>)
                                 </span>
@@ -500,13 +500,13 @@ export const VendorView: React.FC<VendorViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setSelectedPredictionRateId(matchingRate.id)}
-                                className="text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-3 py-1 rounded-lg border border-emerald-600 dark:border-emerald-500 cursor-pointer shadow-xs shrink-0 transition"
+                                className="text-[11px] font-black text-white bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 px-3 py-1 rounded-lg border border-sky-600 dark:border-sky-500 cursor-pointer shadow-xs shrink-0 transition"
                               >
                                 {currentLang === 'hi' ? '7D विश्लेषण देखें' : currentLang === 'mr' ? '७D विश्लेषण पहा' : 'View 7D Details'}
                               </button>
                             </div>
-                            <p className="text-[11px] text-stone-900 dark:text-stone-100 font-medium leading-relaxed bg-white/80 dark:bg-stone-900 p-2 rounded-lg border border-emerald-200 dark:border-emerald-700/60">
-                              💡 <strong className="text-emerald-800 dark:text-emerald-300 font-bold">{currentLang === 'hi' ? 'खरीद सलाह:' : currentLang === 'mr' ? 'खरेदी सल्ला:' : 'Procure Advice:'}</strong> {getVendorAdvice(pred, currentLang)}
+                            <p className="text-[11px] text-stone-900 dark:text-stone-100 font-medium leading-relaxed bg-white/80 dark:bg-stone-900 p-2 rounded-lg border border-sky-200 dark:border-sky-700/60">
+                              💡 <strong className="text-sky-800 dark:text-sky-300 font-bold">{currentLang === 'hi' ? 'खरीद सलाह:' : currentLang === 'mr' ? 'खरेदी सल्ला:' : 'Procure Advice:'}</strong> {getVendorAdvice(pred, currentLang)}
                             </p>
                           </div>
                         )}
@@ -514,13 +514,13 @@ export const VendorView: React.FC<VendorViewProps> = ({
                         {/* Privacy Details Status (Mutual Protection) */}
                         <div className="bg-stone-50 p-2.5 rounded-xl border border-stone-200 text-xs">
                           {approvedEnquiry ? (
-                            <div className="space-y-1.5 text-emerald-950">
+                            <div className="space-y-1.5 text-sky-950">
                               <div className="flex items-center justify-between">
-                                <span className="font-bold flex items-center gap-1 text-emerald-800">
-                                  <Unlock className="w-3.5 h-3.5 text-emerald-600" />
+                                <span className="font-bold flex items-center gap-1 text-sky-800">
+                                  <Unlock className="w-3.5 h-3.5 text-sky-600" />
                                   <span>{t.sharedContactDetails}</span>
                                 </span>
-                                <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded">
+                                <span className="text-[10px] bg-sky-100 text-sky-800 font-bold px-1.5 py-0.5 rounded">
                                   Approved
                                 </span>
                               </div>
@@ -529,7 +529,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                                 <div className="flex items-center gap-1.5">
                                   <a
                                     href={`tel:${listing.farmerPhone.replace(/\s+/g, '')}`}
-                                    className="p-1 bg-emerald-700 text-white rounded hover:bg-emerald-800"
+                                    className="p-1 bg-sky-700 text-white rounded hover:bg-sky-800"
                                     title="Call Farmer"
                                   >
                                     <Phone className="w-3 h-3" />
@@ -569,7 +569,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                               </div>
                               <button
                                 onClick={() => onRequestFarmerEnquiry(listing)}
-                                className="w-full py-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1 cursor-pointer"
+                                className="w-full py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1 cursor-pointer"
                               >
                                 <Send className="w-3 h-3" />
                                 <span>{t.applyForEnquiry}</span>
@@ -580,7 +580,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
 
                         {/* APMC Live Benchmark */}
                         {matchingRate && (
-                          <div className="bg-emerald-50/70 border border-emerald-100 rounded-lg p-2 flex items-center justify-between text-xs">
+                          <div className="bg-sky-50/70 border border-sky-100 rounded-lg p-2 flex items-center justify-between text-xs">
                             <span className="text-stone-600">
                               {matchingRate.mandiName} {t.modalPrice}:
                             </span>
@@ -592,14 +592,14 @@ export const VendorView: React.FC<VendorViewProps> = ({
                         <div className="bg-stone-50 p-2.5 rounded-xl border border-stone-100 space-y-1.5 text-xs">
                           <div className="flex items-center justify-between text-[11px] text-stone-600">
                             <span className="flex items-center gap-1">
-                              <Sparkles className="w-3 h-3 text-emerald-600" />
+                              <Sparkles className="w-3 h-3 text-sky-600" />
                               {t.freshnessScore}:
                             </span>
                             <strong className="text-stone-800">{listing.qualityMetrics.freshnessScore}%</strong>
                           </div>
                           <div className="w-full bg-stone-200 h-1 rounded-full overflow-hidden">
                             <div
-                              className="bg-emerald-600 h-full rounded-full"
+                              className="bg-sky-600 h-full rounded-full"
                               style={{ width: `${listing.qualityMetrics.freshnessScore}%` }}
                             ></div>
                           </div>
@@ -611,7 +611,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     <div className="p-4 pt-0 space-y-2">
                       <button
                         onClick={() => onInspectProduce(listing)}
-                        className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer"
+                        className="w-full py-2.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-xl text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer"
                       >
                         <Eye className="w-4 h-4" />
                         <span>{t.inspectProduce}</span>
@@ -636,7 +636,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
                       {req.qualityGradeRequired}
                     </span>
                     <h4 className="text-base font-bold text-stone-900 mt-1">
@@ -649,7 +649,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
 
                   <div className="text-right">
                     <span className="text-[10px] text-stone-500 uppercase font-semibold block">{t.targetPrice}</span>
-                    <span className="text-lg font-bold text-emerald-800">₹{req.targetPricePerKg}/kg</span>
+                    <span className="text-lg font-bold text-sky-800">₹{req.targetPricePerKg}/kg</span>
                   </div>
                 </div>
 
@@ -668,12 +668,12 @@ export const VendorView: React.FC<VendorViewProps> = ({
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-stone-500">{t.paymentTerm}:</span>
-                    <strong className="text-emerald-700">{req.paymentTerm}</strong>
+                    <strong className="text-sky-700">{req.paymentTerm}</strong>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
-                  <span className="text-emerald-700 font-semibold flex items-center gap-1">
+                  <span className="text-sky-700 font-semibold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Active Broadcast</span>
                   </span>
@@ -724,7 +724,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     <span
                       className={`px-3 py-1 rounded-md font-bold text-xs ${
                         bid.status === 'accepted'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-sky-100 text-sky-800'
                           : bid.status === 'rejected'
                           ? 'bg-stone-100 text-stone-500'
                           : 'bg-amber-100 text-amber-800'
@@ -746,7 +746,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
           
           {/* Privacy Protocol Alert Banner */}
           <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 flex items-start gap-3 text-xs">
-            <Lock className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+            <Lock className="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
             <div>
               <h3 className="font-bold text-stone-900 text-sm">{t.privacyNotice}</h3>
               <p className="text-stone-600 mt-0.5 leading-relaxed">
@@ -761,16 +761,16 @@ export const VendorView: React.FC<VendorViewProps> = ({
 
           {/* 1. Incoming Enquiries from Farmers to this Vendor */}
           <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
-            <div className="p-4 bg-emerald-50/70 border-b border-emerald-200 flex items-center justify-between">
+            <div className="p-4 bg-sky-50/70 border-b border-sky-200 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-emerald-950 text-sm">
+                <h3 className="font-bold text-sky-950 text-sm">
                   {currentLang === 'hi' ? 'किसानों से प्राप्त पूछताछ (अनुमोदन आवश्यक)' : currentLang === 'mr' ? 'शेतकऱ्यांकडून आलेल्या चौकशी विनंत्या' : 'Incoming Enquiries from Farmers'}
                 </h3>
                 <p className="text-xs text-stone-600">
                   {currentLang === 'hi' ? 'स्वीकार करने पर किसान को आपका फोन व गोदाम का पता मिलेगा' : currentLang === 'mr' ? 'संमती दिल्यावर शेतकऱ्याला तुमचे संपर्क तपशील मिळतील' : 'Approve to unlock two-way contact details exchange'}
                 </p>
               </div>
-              <span className="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">
+              <span className="text-xs font-bold text-sky-800 bg-white px-2.5 py-1 rounded-lg border border-sky-200">
                 {incomingEnquiries.length} total
               </span>
             </div>
@@ -792,7 +792,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                           </span>
                         </div>
                         <span className="text-stone-500 text-xs block mt-0.5">
-                          Regarding: <strong className="text-emerald-800">{enq.referenceTitle}</strong>
+                          Regarding: <strong className="text-sky-800">{enq.referenceTitle}</strong>
                         </span>
                       </div>
 
@@ -801,7 +801,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                           <>
                             <button
                               onClick={() => onApproveEnquiry(enq.id)}
-                              className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-1.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                             >
                               <Unlock className="w-3.5 h-3.5" />
                               <span>{t.approveAndShare}</span>
@@ -814,7 +814,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                             </button>
                           </>
                         ) : (
-                          <span className="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-md font-bold text-xs flex items-center gap-1">
+                          <span className="px-3 py-1 bg-sky-100 text-sky-800 rounded-md font-bold text-xs flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>{t.enquiryApproved}</span>
                           </span>
@@ -827,9 +827,9 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     </p>
 
                     {enq.status === 'approved' && (
-                      <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-emerald-950 space-y-2">
-                        <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-800">
-                          <Unlock className="w-3.5 h-3.5 text-emerald-600" />
+                      <div className="bg-sky-50 border border-sky-200 p-3 rounded-xl text-sky-950 space-y-2">
+                        <div className="flex items-center gap-1.5 font-bold text-xs text-sky-800">
+                          <Unlock className="w-3.5 h-3.5 text-sky-600" />
                           <span>{t.sharedContactDetails}</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -839,7 +839,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                               <strong className="text-stone-900">{enq.farmerContact?.phone || enq.fromPhone}</strong>
                               <a
                                 href={`tel:${(enq.farmerContact?.phone || enq.fromPhone).replace(/\s+/g, '')}`}
-                                className="px-2 py-0.5 bg-emerald-700 text-white rounded text-[11px] font-semibold"
+                                className="px-2 py-0.5 bg-sky-700 text-white rounded text-[11px] font-semibold"
                               >
                                 Call
                               </a>
@@ -888,7 +888,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                       <span
                         className={`px-3 py-1 rounded-md font-bold text-xs ${
                           enq.status === 'approved'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-sky-100 text-sky-800'
                             : enq.status === 'rejected'
                             ? 'bg-stone-100 text-stone-500'
                             : 'bg-amber-100 text-amber-800'
@@ -903,9 +903,9 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     </p>
 
                     {enq.status === 'approved' && (
-                      <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-emerald-900 font-medium space-y-1.5">
+                      <div className="bg-sky-50 border border-sky-200 p-3 rounded-xl text-sky-900 font-medium space-y-1.5">
                         <span className="block font-bold flex items-center gap-1">
-                          <Unlock className="w-3.5 h-3.5 text-emerald-700" />
+                          <Unlock className="w-3.5 h-3.5 text-sky-700" />
                           <span>{t.sharedContactDetails}</span>
                         </span>
                         <div className="flex flex-wrap items-center gap-4 text-xs">
@@ -930,9 +930,9 @@ export const VendorView: React.FC<VendorViewProps> = ({
       {/* Tab 5: Mandi Rates & 7-Day Forecast for Wholesalers/Vendors */}
       {activeTab === 'mandi-forecast' && (
         <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-xs space-y-0 transition-colors">
-          <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="p-4 bg-sky-50/70 dark:bg-sky-950/60 border-b border-sky-200 dark:border-sky-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-sky-700 dark:text-sky-400 shrink-0" />
               <div>
                 <h3 className="font-bold text-stone-900 dark:text-stone-100 text-sm">
                   {currentLang === 'hi' ? 'महाराष्ट्र APMC लाइव भाव व 7-दिवसीय भविष्यवाणी' : currentLang === 'mr' ? 'महाराष्ट्र APMC बाजारभाव व ७-दिवसीय अंदाज' : 'Maharashtra APMC Benchmark & 7-Day Rate Forecast'}
@@ -942,7 +942,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-stone-800 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-700 shrink-0">
+            <span className="text-xs font-semibold text-sky-800 dark:text-sky-300 bg-white dark:bg-stone-800 px-3 py-1.5 rounded-lg border border-sky-200 dark:border-sky-700 shrink-0">
               Procurement Intelligence
             </span>
           </div>
@@ -961,8 +961,8 @@ export const VendorView: React.FC<VendorViewProps> = ({
                   onClick={() => setSelectedMandiYard(yard === 'All Maharashtra Mandis' ? 'All' : yard)}
                   className={`px-3 py-1 rounded-lg whitespace-nowrap font-semibold transition cursor-pointer ${
                     isActive
-                      ? 'bg-emerald-700 text-white shadow-xs'
-                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-600'
+                      ? 'bg-sky-700 text-white shadow-xs'
+                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-sky-600'
                   }`}
                 >
                   {yard}
@@ -990,14 +990,14 @@ export const VendorView: React.FC<VendorViewProps> = ({
                   <th className="px-4 py-3">{t.vegetable}</th>
                   <th className="px-4 py-3">{t.mandiYard}</th>
                   <th className="px-4 py-3">{t.minPrice}</th>
-                  <th className="px-4 py-3 text-emerald-900 dark:text-emerald-400">{t.modalPrice}</th>
+                  <th className="px-4 py-3 text-sky-900 dark:text-sky-400">{t.modalPrice}</th>
                   <th className="px-4 py-3">{t.maxPrice}</th>
                   <th className="px-4 py-3">{t.todayArrivals}</th>
                   <th className="px-4 py-3">{t.trend24h}</th>
                   {/* Separate Prediction Column Header */}
-                  <th className="px-4 py-3 bg-emerald-950/5 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-300 border-x border-emerald-200/80 dark:border-emerald-800 font-bold">
-                    <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-300">
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <th className="px-4 py-3 bg-sky-950/5 dark:bg-sky-950/40 text-sky-950 dark:text-sky-300 border-x border-sky-200/80 dark:border-sky-800 font-bold">
+                    <div className="flex items-center gap-1.5 text-sky-900 dark:text-sky-300">
+                      <Sparkles className="w-3.5 h-3.5 text-sky-700 dark:text-sky-400" />
                       <span>{t.predictionColumn}</span>
                     </div>
                   </th>
@@ -1021,9 +1021,9 @@ export const VendorView: React.FC<VendorViewProps> = ({
                     return (
                       <tr key={rate.id} className="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition">
                         <td className="px-4 py-3 font-bold text-stone-900 dark:text-stone-100">{vegDisplayName}</td>
-                        <td className="px-4 py-3 font-semibold text-emerald-800 dark:text-emerald-400">{rate.mandiName} ({rate.district})</td>
+                        <td className="px-4 py-3 font-semibold text-sky-800 dark:text-sky-400">{rate.mandiName} ({rate.district})</td>
                         <td className="px-4 py-3 text-stone-600 dark:text-stone-400">₹{rate.minPricePerKg}/kg</td>
-                        <td className="px-4 py-3 font-black text-stone-900 dark:text-stone-100 text-sm bg-emerald-50/50 dark:bg-emerald-950/30">
+                        <td className="px-4 py-3 font-black text-stone-900 dark:text-stone-100 text-sm bg-sky-50/50 dark:bg-sky-950/30">
                           ₹{rate.modalPricePerKg}/kg
                         </td>
                         <td className="px-4 py-3 text-stone-600 dark:text-stone-400">₹{rate.maxPricePerKg}/kg</td>
@@ -1033,7 +1033,7 @@ export const VendorView: React.FC<VendorViewProps> = ({
                         <td className="px-4 py-3">
                           <span
                             className={`font-bold inline-flex items-center gap-0.5 ${
-                              rate.changePercent >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                              rate.changePercent >= 0 ? 'text-sky-700 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'
                             }`}
                           >
                             {rate.changePercent >= 0 ? '+' : ''}
@@ -1042,17 +1042,17 @@ export const VendorView: React.FC<VendorViewProps> = ({
                         </td>
 
                         {/* Separate Prediction Column for Vendor */}
-                        <td className="px-4 py-3 bg-emerald-50/60 dark:bg-emerald-950/40 border-x border-emerald-200 dark:border-emerald-800">
+                        <td className="px-4 py-3 bg-sky-50/60 dark:bg-sky-950/40 border-x border-sky-200 dark:border-sky-800">
                           <div className="flex flex-col gap-1.5">
                             <div className="flex items-center gap-2">
-                              <span className="font-black text-emerald-800 dark:text-emerald-300 text-sm">
+                              <span className="font-black text-sky-800 dark:text-sky-300 text-sm">
                                 ₹{predRate.predictedModal7Day}
                                 <span className="text-[10px] font-semibold text-stone-600 dark:text-stone-300">/kg</span>
                               </span>
                               <span
                                 className={`inline-flex items-center text-[10px] font-black px-1.5 py-0.5 rounded ${
                                   isBullish
-                                    ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
+                                    ? 'bg-sky-100 dark:bg-sky-900/90 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-600'
                                     : isBearish
                                     ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
                                     : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
@@ -1064,9 +1064,9 @@ export const VendorView: React.FC<VendorViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setSelectedPredictionRateId(rate.id)}
-                              className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-2 py-0.5 rounded-lg border border-emerald-600 dark:border-emerald-500 transition cursor-pointer w-fit shadow-xs"
+                              className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 px-2 py-0.5 rounded-lg border border-sky-600 dark:border-sky-500 transition cursor-pointer w-fit shadow-xs"
                             >
-                              <Sparkles className="w-3 h-3 text-emerald-200" />
+                              <Sparkles className="w-3 h-3 text-sky-200" />
                               <span>{currentLang === 'hi' ? 'खरीद सलाह व 7D पूर्वानुमान' : currentLang === 'mr' ? 'खरेदी सल्ला व ७D अंदाज' : 'Procure Advice & 7D Forecast'}</span>
                             </button>
                           </div>

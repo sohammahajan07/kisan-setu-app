@@ -69,7 +69,7 @@ function drawSlideFrame(
 
   // Logo & App Name
   ctx.font = 'bold 24px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#34d399'; // Emerald-400
+  ctx.fillStyle = '#38bdf8'; // Ocean Sky-400
   ctx.fillText('🌾 KRISHI BANDHU', 50, 44);
 
   ctx.font = 'normal 15px system-ui, -apple-system, sans-serif';
@@ -94,7 +94,7 @@ function drawSlideFrame(
   ctx.stroke();
 
   ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#6ee7b7';
+  ctx.fillStyle = '#7dd3fc';
   ctx.fillText(slide.badge.toUpperCase(), 65, 116);
 
   // Slide Number
@@ -145,7 +145,7 @@ function drawSlideFrame(
     }
 
     // Number indicator
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#0ea5e9';
     ctx.beginPath();
     ctx.arc(cardX + 32, cardY + 30, 16, 0, Math.PI * 2);
     ctx.fill();
@@ -191,7 +191,7 @@ function drawSlideFrame(
   // Progress bar fill
   const overallProgress = Math.min(1, Math.max(0, overallElapsedSec / totalDurationSec));
   const pGrad = ctx.createLinearGradient(0, 0, width * overallProgress, 0);
-  pGrad.addColorStop(0, '#10b981');
+  pGrad.addColorStop(0, '#0ea5e9');
   pGrad.addColorStop(1, '#f59e0b');
   ctx.fillStyle = pGrad;
   ctx.fillRect(0, height - 16, width * overallProgress, 16);
@@ -439,7 +439,7 @@ export function downloadOfflinePresentationHTML(
     }
     .badge {
       background: rgba(16, 185, 129, 0.2);
-      color: #34d399;
+      color: #38bdf8;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
@@ -454,7 +454,7 @@ export function downloadOfflinePresentationHTML(
     .slide-badge {
       font-size: 12px;
       font-weight: 800;
-      color: #34d399;
+      color: #38bdf8;
       letter-spacing: 1px;
       margin-bottom: 12px;
       text-transform: uppercase;
@@ -528,7 +528,7 @@ export function downloadOfflinePresentationHTML(
       border-top: 1px solid #1a3721;
     }
     .btn {
-      background: #059669;
+      background: #0284c7;
       color: #ffffff;
       border: none;
       padding: 10px 20px;
@@ -541,7 +541,7 @@ export function downloadOfflinePresentationHTML(
       gap: 8px;
       transition: background 0.2s;
     }
-    .btn:hover { background: #047857; }
+    .btn:hover { background: #0369a1; }
     .btn-secondary {
       background: #1e293b;
       color: #cbd5e1;
@@ -559,7 +559,7 @@ export function downloadOfflinePresentationHTML(
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #10b981, #f59e0b);
+      background: linear-gradient(90deg, #0ea5e9, #f59e0b);
       transition: width 0.3s;
     }
     .dots {
@@ -575,7 +575,7 @@ export function downloadOfflinePresentationHTML(
       border: none;
     }
     .dot.active {
-      background: #10b981;
+      background: #0ea5e9;
       width: 24px;
     }
   </style>
@@ -584,7 +584,7 @@ export function downloadOfflinePresentationHTML(
   <div class="player-container">
     <div class="header-bar">
       <div class="logo-badge">
-        <h2 style="font-size: 18px; font-weight: 800; color: #34d399;">🌾 Krishi Bandhu</h2>
+        <h2 style="font-size: 18px; font-weight: 800; color: #38bdf8;">🌾 Krishi Bandhu</h2>
         <span class="badge">2-MINUTE VIDEO SHOWCASE</span>
       </div>
       <div id="timecode" style="font-family: monospace; font-size: 14px; color: #fbbf24;">0:00 / 2:00</div>
@@ -647,7 +647,7 @@ export function downloadOfflinePresentationHTML(
         card.className = 'card';
         card.innerHTML = \`
           <div class="card-top">
-            <span style="font-weight: 700; color: #10b981;">#\${idx + 1}</span>
+            <span style="font-weight: 700; color: #0ea5e9;">#\${idx + 1}</span>
             \${h.stat ? \`<span class="card-stat">\${h.stat}</span>\` : ''}
           </div>
           <div class="card-title">\${h.label}</div>

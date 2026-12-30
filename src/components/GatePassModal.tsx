@@ -28,11 +28,11 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
       <div className="bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 w-full max-w-xl sm:my-6 max-h-[92dvh] overflow-y-auto pb-safe">
         
         {/* Modal Top Actions */}
-        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3 print:hidden">
+        <div className="bg-sky-950 text-white px-4 sm:px-6 py-3 print:hidden">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">
                 {currentLang === 'hi'
                   ? 'आधिकारिक APMC इलेक्ट्रॉनिक गेट पास'
@@ -44,7 +44,7 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer"
+                className="flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">{t.printSlip}</span>
@@ -64,7 +64,7 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
           
           {/* Header */}
           <div className="text-center border-b-2 border-stone-800 pb-4 space-y-1">
-            <div className="inline-block px-3 py-1 bg-emerald-900 text-white text-[11px] font-bold rounded uppercase tracking-wider mb-1">
+            <div className="inline-block px-3 py-1 bg-sky-900 text-white text-[11px] font-bold rounded uppercase tracking-wider mb-1">
               Government of India · e-NAM & APMC Market Yard Network
             </div>
             <h1 className="text-xl font-black uppercase tracking-tight text-stone-900">
@@ -112,7 +112,7 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
               </div>
               <div>
                 <span className="text-stone-500 block text-[10px] uppercase font-bold">{t.totalDealAmount}</span>
-                <span className="font-bold text-emerald-800 text-sm">₹{gatePass.totalAmount.toLocaleString('en-IN')}</span>
+                <span className="font-bold text-sky-800 text-sm">₹{gatePass.totalAmount.toLocaleString('en-IN')}</span>
               </div>
               <div>
                 <span className="text-stone-500 block text-[10px] uppercase font-bold">Inward Gate</span>
@@ -122,7 +122,7 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
           </div>
 
           {/* APMC Cess & Market Fee Breakdown */}
-          <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 text-xs space-y-1.5">
+          <div className="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 text-xs space-y-1.5">
             <div className="flex items-center justify-between text-stone-700">
               <span>{t.mandiCess} ({gatePass.mandiFeePercent}%):</span>
               <span className="font-semibold text-stone-900">₹{gatePass.mandiFeeAmount.toLocaleString('en-IN')}</span>
@@ -131,9 +131,9 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
               <span>Weighbridge & Electronic Levy:</span>
               <span className="font-semibold text-stone-900">₹50.00</span>
             </div>
-            <div className="pt-1.5 border-t border-emerald-200 flex items-center justify-between font-bold text-stone-900">
+            <div className="pt-1.5 border-t border-sky-200 flex items-center justify-between font-bold text-stone-900">
               <span>Total Gate Cleared Payable:</span>
-              <span className="text-emerald-800 text-sm">
+              <span className="text-sky-800 text-sm">
                 ₹{(gatePass.totalAmount + gatePass.mandiFeeAmount + 50).toLocaleString('en-IN')}
               </span>
             </div>
@@ -154,7 +154,7 @@ export const GatePassModal: React.FC<GatePassModalProps> = ({
             </div>
 
             <div className="text-right">
-              <div className="inline-block border-2 border-emerald-800 text-emerald-800 font-black text-[10px] px-2 py-1 rounded uppercase tracking-wider -rotate-3">
+              <div className="inline-block border-2 border-sky-800 text-sky-800 font-black text-[10px] px-2 py-1 rounded uppercase tracking-wider -rotate-3">
                 APMC VERIFIED · CLEARED
               </div>
               <span className="block text-[10px] text-stone-700 mt-1">Authorized Market Secretary</span>

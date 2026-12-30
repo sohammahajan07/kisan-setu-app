@@ -112,16 +112,16 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
       <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-4xl sm:my-6 max-h-[92dvh] flex flex-col overflow-hidden">
         
         {/* Header */}
-        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+        <div className="bg-sky-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="bg-emerald-800 text-emerald-100 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-1 rounded-md shrink-0">
+              <div className="bg-sky-800 text-sky-100 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-1 rounded-md shrink-0">
                 {listing.qualityGrade}
               </div>
               <div className="min-w-0">
                 <h2 className="text-base sm:text-lg font-bold truncate">{listing.vegetableName}</h2>
-                <p className="text-[11px] sm:text-xs text-emerald-300 truncate">
+                <p className="text-[11px] sm:text-xs text-sky-300 truncate">
                   {t.variety}: {listing.variety} · Farmer: {listing.farmerName}
                 </p>
               </div>
@@ -147,7 +147,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                 className="w-full h-full object-cover transition duration-300 group-hover:scale-102"
               />
               <div className="absolute top-3 left-3 bg-stone-950/80 text-white text-xs px-2.5 py-1 rounded-md backdrop-blur-xs flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                 <span>{t.verifiedUser}</span>
               </div>
               <div className="absolute bottom-3 right-3 bg-stone-950/80 text-white text-xs px-2.5 py-1 rounded-md backdrop-blur-xs">
@@ -159,10 +159,10 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
             <div className="bg-white p-4 rounded-xl border border-stone-200 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-stone-100">
                 <div className="flex items-center gap-1.5 font-bold text-stone-900 text-sm">
-                  <Sparkles className="w-4 h-4 text-emerald-600" />
+                  <Sparkles className="w-4 h-4 text-sky-600" />
                   <span>{t.aiQualityCheck}</span>
                 </div>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
                   {listing.qualityGrade} Certified
                 </span>
               </div>
@@ -170,19 +170,19 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
               <div className="grid grid-cols-3 gap-2 text-center pt-1">
                 <div className="bg-stone-50 p-2 rounded-lg border border-stone-100">
                   <span className="text-[10px] text-stone-500 uppercase font-semibold block">{t.freshnessScore}</span>
-                  <span className="text-base font-bold text-emerald-700">{listing.qualityMetrics.freshnessScore}%</span>
+                  <span className="text-base font-bold text-sky-700">{listing.qualityMetrics.freshnessScore}%</span>
                 </div>
                 <div className="bg-stone-50 p-2 rounded-lg border border-stone-100">
                   <span className="text-[10px] text-stone-500 uppercase font-semibold block">{t.uniformityScore}</span>
-                  <span className="text-base font-bold text-emerald-700">{listing.qualityMetrics.uniformityScore}%</span>
+                  <span className="text-base font-bold text-sky-700">{listing.qualityMetrics.uniformityScore}%</span>
                 </div>
                 <div className="bg-stone-50 p-2 rounded-lg border border-stone-100">
                   <span className="text-[10px] text-stone-500 uppercase font-semibold block">{t.defectFreeScore}</span>
-                  <span className="text-base font-bold text-emerald-700">{listing.qualityMetrics.defectFreeScore}%</span>
+                  <span className="text-base font-bold text-sky-700">{listing.qualityMetrics.defectFreeScore}%</span>
                 </div>
               </div>
 
-              <p className="text-xs text-stone-600 bg-emerald-50/50 p-2.5 rounded-lg border border-emerald-100 leading-relaxed">
+              <p className="text-xs text-stone-600 bg-sky-50/50 p-2.5 rounded-lg border border-sky-100 leading-relaxed">
                 {listing.qualityMetrics.aiVerificationNotes}
               </p>
             </div>
@@ -195,7 +195,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                 </h4>
                 <div className="flex items-center gap-1 text-[11px] text-stone-500">
                   {isContactApproved ? (
-                    <span className="text-emerald-700 font-bold flex items-center gap-1">
+                    <span className="text-sky-700 font-bold flex items-center gap-1">
                       <Unlock className="w-3.5 h-3.5" />
                       <span>{t.enquiryApproved}</span>
                     </span>
@@ -217,14 +217,14 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                 {/* Masked vs Approved Contact Details */}
                 <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1.5">
                   {isContactApproved ? (
-                    <div className="space-y-2 text-emerald-950">
+                    <div className="space-y-2 text-sky-950">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold">Direct Phone:</span>
                         <div className="flex items-center gap-2">
                           <strong className="text-stone-900">{listing.farmerPhone}</strong>
                           <a
                             href={`tel:${listing.farmerPhone.replace(/\s+/g, '')}`}
-                            className="px-2 py-0.5 bg-emerald-700 text-white rounded text-[11px] font-semibold"
+                            className="px-2 py-0.5 bg-sky-700 text-white rounded text-[11px] font-semibold"
                           >
                             Call
                           </a>
@@ -255,7 +255,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={() => onRequestEnquiry(listing)}
-                        className="w-full py-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold rounded text-xs transition"
+                        className="w-full py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold rounded text-xs transition"
                       >
                         {t.applyForEnquiry}
                       </button>
@@ -269,7 +269,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-stone-500">{t.dispatchTimeline}:</span>
-                  <span className="font-medium text-emerald-700">{listing.dispatchReadyDate}</span>
+                  <span className="font-medium text-sky-700">{listing.dispatchReadyDate}</span>
                 </div>
               </div>
             </div>
@@ -279,28 +279,28 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
           <div className="p-6 space-y-5">
             
             {/* Live APMC Comparison Banner */}
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
+            <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
-                  <TrendingUp className="w-4 h-4 text-emerald-700" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-sky-900">
+                  <TrendingUp className="w-4 h-4 text-sky-700" />
                   <span>{t.mandiBenchmark}</span>
                 </div>
                 {matchingRate && (
-                  <span className="text-[11px] font-semibold text-emerald-800 bg-white px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[11px] font-semibold text-sky-800 bg-white px-2 py-0.5 rounded border border-sky-200">
                     {matchingRate.mandiName}
                   </span>
                 )}
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="bg-white p-2.5 rounded-lg border border-emerald-200">
+                <div className="bg-white p-2.5 rounded-lg border border-sky-200">
                   <span className="text-[10px] text-stone-500 uppercase block">{t.expectedPrice}</span>
                   <span className="text-lg font-bold text-stone-900">₹{listing.expectedPricePerKg}/kg</span>
                 </div>
                 {matchingRate && (
-                  <div className="bg-white p-2.5 rounded-lg border border-emerald-200">
+                  <div className="bg-white p-2.5 rounded-lg border border-sky-200">
                     <span className="text-[10px] text-stone-500 uppercase block">{t.modalPrice}</span>
-                    <span className="text-lg font-bold text-emerald-700">₹{matchingRate.modalPricePerKg}/kg</span>
+                    <span className="text-lg font-bold text-sky-700">₹{matchingRate.modalPricePerKg}/kg</span>
                   </div>
                 )}
               </div>
@@ -324,8 +324,8 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
               </div>
 
               {listing.status === 'sold' ? (
-                <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 p-4 rounded-xl text-center space-y-1">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 mx-auto" />
+                <div className="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-700 text-sky-900 dark:text-sky-200 p-4 rounded-xl text-center space-y-1">
+                  <CheckCircle2 className="w-6 h-6 text-sky-600 dark:text-sky-400 mx-auto" />
                   <p className="font-bold text-sm">
                     {currentLang === 'hi' ? 'यह लॉट बिक चुका है' : currentLang === 'mr' ? 'हा लॉट विकला गेला आहे' : 'This Produce Lot Has Been Sold'}
                   </p>
@@ -336,7 +336,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
               ) : currentRole === 'farmer' ? (
                 <div className="bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4 rounded-xl space-y-2 text-xs text-stone-700 dark:text-stone-300">
                   <div className="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     <span>
                       {currentLang === 'hi'
                         ? 'किसान पूर्वावलोकन मोड'
@@ -352,10 +352,10 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                   </p>
                 </div>
               ) : bidSubmitted ? (
-                <div className="bg-emerald-100 border border-emerald-300 text-emerald-900 p-4 rounded-xl text-center space-y-1">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-700 mx-auto" />
+                <div className="bg-sky-100 border border-sky-300 text-sky-900 p-4 rounded-xl text-center space-y-1">
+                  <CheckCircle2 className="w-6 h-6 text-sky-700 mx-auto" />
                   <p className="font-bold text-sm">Bid Successfully Submitted!</p>
-                  <p className="text-xs text-emerald-700">
+                  <p className="text-xs text-sky-700">
                     Farmer has received your offer of ₹{offeredPrice}/kg for {offeredQuantity} {listing.unit}.
                   </p>
                 </div>
@@ -373,7 +373,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                         required
                         value={offeredPrice}
                         onChange={(e) => setOfferedPrice(Number(e.target.value))}
-                        className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm font-bold text-stone-900 focus:ring-2 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm font-bold text-stone-900 focus:ring-2 focus:ring-sky-600"
                       />
                     </div>
 
@@ -388,7 +388,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                         required
                         value={offeredQuantity}
                         onChange={(e) => setOfferedQuantity(Number(e.target.value))}
-                        className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm font-bold text-stone-900 focus:ring-2 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm font-bold text-stone-900 focus:ring-2 focus:ring-sky-600"
                       />
                     </div>
                   </div>
@@ -396,7 +396,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                   {/* Total payout math */}
                   <div className="bg-stone-100 p-3 rounded-lg flex items-center justify-between text-stone-700">
                     <span>Lot: {totalKg} kg ({offeredQuantity} {listing.unit})</span>
-                    <span>{t.totalDealAmount}: <strong className="text-emerald-700 text-sm">₹{totalOfferAmount.toLocaleString('en-IN')}</strong></span>
+                    <span>{t.totalDealAmount}: <strong className="text-sky-700 text-sm">₹{totalOfferAmount.toLocaleString('en-IN')}</strong></span>
                   </div>
 
                   {/* Logistics preference */}
@@ -412,7 +412,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
                           onClick={() => setLogistics(opt)}
                           className={`p-2 rounded-lg border text-[11px] font-medium transition text-center ${
                             logistics === opt
-                              ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
+                              ? 'bg-sky-700 text-white border-sky-700 shadow-xs'
                               : 'bg-white text-stone-600 border-stone-200 hover:border-stone-300'
                           }`}
                         >
@@ -437,7 +437,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                    className="w-full py-2.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                   >
                     <Send className="w-4 h-4" />
                     <span>{t.placeBid}</span>

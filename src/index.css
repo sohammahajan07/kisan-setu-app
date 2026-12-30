@@ -15,119 +15,119 @@
 
 html.dark {
   color-scheme: dark;
-  --bg-primary: #0a0d0c;
-  --surface-primary: #131815;
-  --surface-secondary: #1a221d;
-  --border-primary: #233027;
-  --text-primary: #f4f4f5;
-  --text-muted: #a1a1aa;
+  --bg-primary: #061018;
+  --surface-primary: #0c1b28;
+  --surface-secondary: #122638;
+  --border-primary: #1d3850;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
 }
 
 /* Global Dark Mode Style Overrides */
 html.dark body {
-  background-color: #0a0d0c;
-  color: #f4f4f5;
+  background-color: #061018;
+  color: #f1f5f9;
 }
 
 /* Surfaces & Containers */
 html.dark .min-h-screen {
-  background-color: #0a0d0c !important;
-  color: #f4f4f5 !important;
+  background-color: #061018 !important;
+  color: #f1f5f9 !important;
 }
 
 html.dark header {
-  background-color: #131815 !important;
-  border-color: #233027 !important;
+  background-color: #0c1b28 !important;
+  border-color: #1d3850 !important;
 }
 
 /* Cards & Elevated Panels */
 html.dark .bg-white {
-  background-color: #131815 !important;
-  border-color: #233027 !important;
-  color: #f4f4f5 !important;
+  background-color: #0c1b28 !important;
+  border-color: #1d3850 !important;
+  color: #f1f5f9 !important;
 }
 
 html.dark .bg-stone-50 {
-  background-color: #171f1a !important;
-  border-color: #25332a !important;
+  background-color: #102232 !important;
+  border-color: #1e3a52 !important;
 }
 
 html.dark .bg-stone-100,
 html.dark .bg-stone-100\/70,
 html.dark .bg-stone-100\/80 {
-  background-color: #1a221d !important;
-  border-color: #28372d !important;
+  background-color: #122638 !important;
+  border-color: #21405a !important;
 }
 
 html.dark .bg-stone-200,
 html.dark .bg-stone-200\/60 {
-  background-color: #243028 !important;
+  background-color: #1a334a !important;
 }
 
 /* Borders */
 html.dark .border-stone-200,
 html.dark .border-stone-300 {
-  border-color: #233027 !important;
+  border-color: #1d3850 !important;
 }
 
 /* Typography Inversions */
 html.dark .text-stone-900,
 html.dark .text-stone-800 {
-  color: #f4f4f5 !important;
+  color: #f1f5f9 !important;
 }
 
 html.dark .text-stone-700 {
-  color: #d4d4d8 !important;
+  color: #cbd5e1 !important;
 }
 
 html.dark .text-stone-600 {
-  color: #a1a1aa !important;
+  color: #94a3b8 !important;
 }
 
 html.dark .text-stone-500 {
-  color: #9ca3af !important;
+  color: #94a3b8 !important;
 }
 
 html.dark .text-stone-400 {
-  color: #71717a !important;
+  color: #64748b !important;
 }
 
 /* Forms & Interactive Inputs */
 html.dark input:not([type="checkbox"]):not([type="radio"]),
 html.dark select,
 html.dark textarea {
-  background-color: #171f1a !important;
-  border-color: #2a3b30 !important;
-  color: #f4f4f5 !important;
+  background-color: #102232 !important;
+  border-color: #244663 !important;
+  color: #f1f5f9 !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #6b7280 !important;
+  color: #64748b !important;
 }
 
 html.dark input:focus,
 html.dark select:focus,
 html.dark textarea:focus {
-  border-color: #10b981 !important;
-  outline-color: #10b981 !important;
+  border-color: #0ea5e9 !important;
+  outline-color: #0ea5e9 !important;
 }
 
 /* Modals & Dialog Backdrops */
 html.dark .bg-black\/60,
 html.dark .bg-black\/70,
 html.dark .bg-black\/80 {
-  background-color: rgba(0, 0, 0, 0.85) !important;
+  background-color: rgba(2, 10, 18, 0.85) !important;
 }
 
 /* Interactive Hover States */
 html.dark .hover\:bg-stone-50:hover {
-  background-color: #1c2620 !important;
+  background-color: #142a3d !important;
 }
 
 html.dark .hover\:bg-stone-100:hover,
 html.dark .hover\:bg-stone-200\/70:hover {
-  background-color: #222d26 !important;
+  background-color: #183249 !important;
 }
 
 html.dark .hover\:text-stone-900:hover,
@@ -137,20 +137,20 @@ html.dark .hover\:text-stone-800:hover {
 
 /* Table Stripes & Rows */
 html.dark table tbody tr:hover {
-  background-color: #18221c !important;
+  background-color: #112435 !important;
 }
 
 html.dark table thead th {
-  background-color: #161e19 !important;
-  color: #a1a1aa !important;
-  border-color: #233027 !important;
+  background-color: #0e1f2d !important;
+  color: #94a3b8 !important;
+  border-color: #1d3850 !important;
 }
 
 /* Badge & Light Pill refinements in dark mode */
-html.dark .bg-emerald-50,
-html.dark .bg-emerald-50\/50 {
-  background-color: rgba(6, 78, 59, 0.3) !important;
-  color: #6ee7b7 !important;
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/50 {
+  background-color: rgba(7, 89, 133, 0.32) !important;
+  color: #7dd3fc !important;
 }
 
 html.dark .bg-amber-50 {
@@ -170,16 +170,16 @@ html.dark ::-webkit-scrollbar {
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #0d120f;
+  background: #07131d;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #233027;
+  background: #1d3850;
   border-radius: 4px;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #2e3e34;
+  background: #284c6c;
 }
 
 /* Mobile Layout & Touch Polish */
@@ -203,10 +203,10 @@ body {
 }
 
 html.dark .border-stone-100 {
-  border-color: #1f2a23 !important;
+  border-color: #172e42 !important;
 }
 
 html.dark .divide-stone-100 > :not(:first-child) {
-  border-color: #1f2a23 !important;
+  border-color: #172e42 !important;
 }
 

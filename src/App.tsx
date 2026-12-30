@@ -492,7 +492,7 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'dark bg-stone-950 text-stone-100' : 'bg-stone-100/70 text-stone-900'} flex flex-col font-sans selection:bg-emerald-200 transition-colors duration-200`}>
+    <div className={`min-h-screen ${theme === 'dark' ? 'dark bg-stone-950 text-stone-100' : 'bg-stone-100/70 text-stone-900'} flex flex-col font-sans selection:bg-sky-200 transition-colors duration-200`}>
       
       {/* 1. Live APMC Price Ticker (Multilingual with 7D Predictions & Live API Sync) */}
       <PriceTicker
@@ -525,7 +525,7 @@ export default function App() {
       {/* 3. Toast Notifications (cleared above MobileBottomNav on mobile) */}
       {toastMessage && (
         <div className="fixed bottom-20 md:bottom-5 inset-x-3 sm:inset-x-auto sm:right-5 z-50 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-lg border border-stone-700 flex items-center gap-2.5 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
           <span className="flex-1">{toastMessage}</span>
         </div>
       )}
@@ -716,10 +716,10 @@ export default function App() {
       <footer className="bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 mt-8 sm:mt-12 pt-6 pb-24 md:pb-6 text-xs text-stone-500 dark:text-stone-400 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
           <div className="flex items-center gap-2 flex-wrap justify-center">
-            <Sprout className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <Sprout className="w-4 h-4 text-sky-700 dark:text-sky-400" />
             <span className="font-semibold text-stone-700 dark:text-stone-300">{t.appName}</span>
             <span>·</span>
-            <span className="font-semibold text-emerald-800 dark:text-emerald-400">{founderCredit}</span>
+            <span className="font-semibold text-sky-800 dark:text-sky-400">{founderCredit}</span>
             <span className="hidden sm:inline">·</span>
             <span>APMC & e-NAM Integrated</span>
           </div>

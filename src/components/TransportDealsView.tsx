@@ -158,14 +158,14 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
     <div className="space-y-6">
       {/* Toast */}
       {bookingSuccessToast && (
-        <div className="fixed top-20 right-4 z-50 bg-emerald-900 text-white px-4 py-3 rounded-xl shadow-lg border border-emerald-700 flex items-center gap-2.5 animate-in slide-in-from-top-2">
-          <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />
+        <div className="fixed top-20 right-4 z-50 bg-sky-900 text-white px-4 py-3 rounded-xl shadow-lg border border-sky-700 flex items-center gap-2.5 animate-in slide-in-from-top-2">
+          <CheckCircle2 className="w-5 h-5 text-sky-300 shrink-0" />
           <span className="text-xs font-semibold">{bookingSuccessToast}</span>
         </div>
       )}
 
       {/* 1. Header Banner & Why Logistics Deals Matter for Farmer */}
-      <div className="bg-gradient-to-r from-teal-900 via-emerald-900 to-emerald-950 text-white rounded-2xl p-6 shadow-xs border border-teal-800/40">
+      <div className="bg-gradient-to-r from-blue-900 via-sky-900 to-sky-950 text-white rounded-2xl p-6 shadow-xs border border-blue-800/40">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -173,7 +173,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 <Sparkles className="w-3 h-3 text-stone-900" />
                 <span>{t.bestTransportDeal}</span>
               </span>
-              <span className="bg-teal-800/80 text-teal-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-teal-600/40">
+              <span className="bg-blue-800/80 text-blue-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-blue-600/40">
                 {currentLang === 'hi'
                   ? 'भाड़े में ४५% तक की सीधी बचत'
                   : currentLang === 'mr'
@@ -184,7 +184,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
             <h2 className="text-2xl font-bold tracking-tight">
               {t.transportDeals}
             </h2>
-            <p className="text-xs text-teal-100/80 max-w-2xl leading-relaxed">
+            <p className="text-xs text-blue-100/80 max-w-2xl leading-relaxed">
               {currentLang === 'hi'
                 ? 'अकेले प्राइवेट वाहन करने के बजाय साझा सामुदायिक ट्रक (Community Pool) या खाली लौटते वाहन (Return Load) से सब्जी भेजें। इससे आपकी शुद्ध कमाई (Net Realization) ₹२ से ₹३ प्रति किलो बढ़ जाती है।'
                 : currentLang === 'mr'
@@ -194,22 +194,22 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
           </div>
 
           {/* Quick Pillar Highlights */}
-          <div className="flex flex-wrap md:flex-nowrap items-center gap-2 bg-teal-950/60 p-3 rounded-xl border border-teal-700/40 text-xs shrink-0">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-2 bg-blue-950/60 p-3 rounded-xl border border-blue-700/40 text-xs shrink-0">
             <div className="flex items-center gap-2 px-2 py-1">
-              <div className="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold">
+              <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">
                 🤝
               </div>
               <div>
                 <span className="block font-semibold text-white">
                   {currentLang === 'hi' ? 'पूल शेयरिंग' : currentLang === 'mr' ? 'पूल शेअरींग' : 'Shared Pool'}
                 </span>
-                <span className="text-[10px] text-teal-300">
+                <span className="text-[10px] text-blue-300">
                   {currentLang === 'hi' ? '४५% भाड़ा बचत' : currentLang === 'mr' ? '४५% भाडे बचत' : 'Save 45%'}
                 </span>
               </div>
             </div>
 
-            <div className="h-6 w-px bg-teal-700/60 hidden md:block" />
+            <div className="h-6 w-px bg-blue-700/60 hidden md:block" />
 
             <div className="flex items-center gap-2 px-2 py-1">
               <div className="w-7 h-7 rounded-lg bg-amber-500 text-stone-900 flex items-center justify-center font-bold">
@@ -232,7 +232,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
       <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
           <div className="flex items-center gap-2">
-            <Package className="w-5 h-5 text-emerald-700" />
+            <Package className="w-5 h-5 text-sky-700" />
             <h3 className="text-sm font-bold text-stone-900">
               {t.selectProduceToOptimize}
             </h3>
@@ -261,16 +261,16 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                     onClick={() => handleSelectLot(l)}
                     className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
                       isSelected
-                        ? 'bg-emerald-50 border-emerald-600 text-emerald-950 font-semibold ring-2 ring-emerald-500/20'
+                        ? 'bg-sky-50 border-sky-600 text-sky-950 font-semibold ring-2 ring-sky-500/20'
                         : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
                     }`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    <span className="w-2 h-2 rounded-full bg-sky-600" />
                     <span>{l.vegetableName}</span>
                     <span className="text-stone-500">
                       ({l.quantity} {l.unit})
                     </span>
-                    <span className="text-emerald-700 font-bold">
+                    <span className="text-sky-700 font-bold">
                       → {l.mandiYard.split(' ')[0]}
                     </span>
                   </button>
@@ -280,7 +280,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 onClick={() => setSelectedLotId('custom')}
                 className={`px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
                   selectedLotId === 'custom'
-                    ? 'bg-emerald-50 border-emerald-600 text-emerald-950 font-semibold'
+                    ? 'bg-sky-50 border-sky-600 text-sky-950 font-semibold'
                     : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'
                 }`}
               >
@@ -303,7 +303,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 setCustomCommodity(e.target.value);
                 if (selectedLotId !== 'custom') setSelectedLotId('custom');
               }}
-              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-sky-500"
             />
           </div>
 
@@ -320,7 +320,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 setCustomQuantityQtl(Number(e.target.value));
                 if (selectedLotId !== 'custom') setSelectedLotId('custom');
               }}
-              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-bold text-emerald-900"
+              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-sky-500 font-bold text-sky-900"
             />
           </div>
 
@@ -334,7 +334,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 setCustomDestination(e.target.value);
                 if (selectedLotId !== 'custom') setSelectedLotId('custom');
               }}
-              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-sky-500"
             >
               <option value="Pune APMC">Pune APMC (Market Yard)</option>
               <option value="Vashi APMC">Vashi APMC (Navi Mumbai)</option>
@@ -357,17 +357,17 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 setCustomExpectedRate(Number(e.target.value));
                 if (selectedLotId !== 'custom') setSelectedLotId('custom');
               }}
-              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-bold"
+              className="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-sky-500 font-bold"
             />
           </div>
         </div>
 
         {/* 3. Live Deal Comparison Summary Box for Farmer */}
         {bestResult && (
-          <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50/60 rounded-xl p-4 border border-emerald-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-sky-50 via-blue-50 to-amber-50/60 rounded-xl p-4 border border-sky-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                <span className="bg-sky-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                   <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
                   <span>{currentLang === 'hi' ? 'सर्वोत्तम डील' : currentLang === 'mr' ? 'सर्वोत्तम डील' : 'Optimal Deal Identified'}</span>
                 </span>
@@ -382,7 +382,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
 
             {/* Financial Metrics */}
             <div className="flex items-center gap-3 shrink-0">
-              <div className="bg-white px-3 py-2 rounded-xl border border-emerald-200 shadow-2xs text-center">
+              <div className="bg-white px-3 py-2 rounded-xl border border-sky-200 shadow-2xs text-center">
                 <span className="block text-[10px] text-stone-500 font-medium">{t.grossValue}</span>
                 <span className="text-xs font-bold text-stone-800">
                   ₹{bestResult.grossCropValue.toLocaleString('en-IN')}
@@ -399,12 +399,12 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 </span>
               </div>
 
-              <div className="bg-emerald-900 text-white px-3.5 py-2 rounded-xl shadow-xs text-center">
-                <span className="block text-[10px] text-emerald-200 font-medium">{t.netRealization}</span>
+              <div className="bg-sky-900 text-white px-3.5 py-2 rounded-xl shadow-xs text-center">
+                <span className="block text-[10px] text-sky-200 font-medium">{t.netRealization}</span>
                 <span className="text-sm font-extrabold text-white">
                   ₹{bestResult.netRealizationPerKg}/kg
                 </span>
-                <span className="block text-[9px] text-emerald-300 font-semibold">
+                <span className="block text-[9px] text-sky-300 font-semibold">
                   +₹{bestResult.savingsVsSoloHire.toLocaleString('en-IN')} {currentLang === 'hi' ? 'बचत' : currentLang === 'mr' ? 'बचत' : 'saved'}
                 </span>
               </div>
@@ -415,15 +415,15 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
 
       {/* 4. Active Transport Bookings (if any) */}
       {bookedDeals.length > 0 && (
-        <div className="bg-emerald-950 text-white rounded-2xl p-5 shadow-xs border border-emerald-800 space-y-3">
+        <div className="bg-sky-950 text-white rounded-2xl p-5 shadow-xs border border-sky-800 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-300" />
+              <CheckCircle2 className="w-5 h-5 text-sky-300" />
               <h3 className="text-sm font-bold text-white">
                 {t.activeBookings} ({bookedDeals.length})
               </h3>
             </div>
-            <span className="text-xs text-emerald-300 font-medium">
+            <span className="text-xs text-sky-300 font-medium">
               {currentLang === 'hi' ? 'ड्राइवर से सीधा संपर्क चालू है' : currentLang === 'mr' ? 'चालकाशी थेट संपर्क' : 'Driver confirmed'}
             </span>
           </div>
@@ -432,27 +432,27 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
             {bookedDeals.map((b) => (
               <div
                 key={b.id}
-                className="bg-emerald-900/80 rounded-xl p-3.5 border border-emerald-700/60 flex items-start justify-between gap-3 text-xs"
+                className="bg-sky-900/80 rounded-xl p-3.5 border border-sky-700/60 flex items-start justify-between gap-3 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-white">{b.produceName}</span>
-                    <span className="bg-emerald-800 text-emerald-200 text-[10px] px-2 py-0.5 rounded-full font-semibold">
+                    <span className="bg-sky-800 text-sky-200 text-[10px] px-2 py-0.5 rounded-full font-semibold">
                       {b.vehicleNumber}
                     </span>
                   </div>
-                  <p className="text-emerald-200/90 text-[11px]">
-                    {b.transporterName} · <a href={`tel:${b.transporterPhone}`} className="text-emerald-300 underline font-semibold">{b.transporterPhone}</a>
+                  <p className="text-sky-200/90 text-[11px]">
+                    {b.transporterName} · <a href={`tel:${b.transporterPhone}`} className="text-sky-300 underline font-semibold">{b.transporterPhone}</a>
                   </p>
                   <p className="text-stone-300 text-[11px] flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-emerald-400" />
+                    <Clock className="w-3 h-3 text-sky-400" />
                     <span>{b.pickupTime}</span>
                   </p>
                   <div className="pt-1 flex items-center gap-2">
-                    <span className="bg-emerald-800/90 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold">
+                    <span className="bg-sky-800/90 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold">
                       OTP: {b.trackingOtp}
                     </span>
-                    <span className="text-emerald-300 font-semibold text-[11px]">
+                    <span className="text-sky-300 font-semibold text-[11px]">
                       {currentLang === 'hi' ? 'कुल भाड़ा:' : currentLang === 'mr' ? 'एकूण भाडे:' : 'Freight:'} ₹{b.totalFreightCost.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -460,7 +460,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
 
                 <button
                   onClick={() => setActiveBookingModal(b)}
-                  className="bg-white text-emerald-950 font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-emerald-50 transition cursor-pointer shrink-0"
+                  className="bg-white text-sky-950 font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-sky-50 transition cursor-pointer shrink-0"
                 >
                   {currentLang === 'hi' ? 'रसीद देखें' : currentLang === 'mr' ? 'पावती पहा' : 'View Pass'}
                 </button>
@@ -474,7 +474,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Truck className="w-5 h-5 text-emerald-800" />
+            <Truck className="w-5 h-5 text-sky-800" />
             <h3 className="text-sm font-bold text-stone-900">
               {currentLang === 'hi'
                 ? `उपलब्ध वाहन डील्स (${filteredResults.length})`
@@ -490,7 +490,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
               onClick={() => setDealTypeFilter('all')}
               className={`px-3 py-1.5 rounded-xl font-medium transition cursor-pointer ${
                 dealTypeFilter === 'all'
-                  ? 'bg-emerald-800 text-white font-bold'
+                  ? 'bg-sky-800 text-white font-bold'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -500,7 +500,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
               onClick={() => setDealTypeFilter('recommended')}
               className={`px-3 py-1.5 rounded-xl font-medium transition cursor-pointer flex items-center gap-1 ${
                 dealTypeFilter === 'recommended'
-                  ? 'bg-emerald-800 text-white font-bold'
+                  ? 'bg-sky-800 text-white font-bold'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -511,7 +511,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
               onClick={() => setDealTypeFilter('shared_pool')}
               className={`px-3 py-1.5 rounded-xl font-medium transition cursor-pointer ${
                 dealTypeFilter === 'shared_pool'
-                  ? 'bg-emerald-800 text-white font-bold'
+                  ? 'bg-sky-800 text-white font-bold'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -521,7 +521,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
               onClick={() => setDealTypeFilter('return_load')}
               className={`px-3 py-1.5 rounded-xl font-medium transition cursor-pointer ${
                 dealTypeFilter === 'return_load'
-                  ? 'bg-emerald-800 text-white font-bold'
+                  ? 'bg-sky-800 text-white font-bold'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -531,7 +531,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
               onClick={() => setDealTypeFilter('ev_green')}
               className={`px-3 py-1.5 rounded-xl font-medium transition cursor-pointer ${
                 dealTypeFilter === 'ev_green'
-                  ? 'bg-emerald-800 text-white font-bold'
+                  ? 'bg-sky-800 text-white font-bold'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -551,7 +551,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                 key={deal.id}
                 className={`rounded-2xl p-5 transition flex flex-col justify-between space-y-4 border ${
                   isTopDeal
-                    ? 'bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-emerald-500 shadow-md ring-2 ring-emerald-500/20'
+                    ? 'bg-gradient-to-br from-sky-50/90 via-white to-blue-50/70 border-sky-500 shadow-md ring-2 ring-sky-500/20'
                     : 'bg-white border-stone-200 shadow-xs hover:border-stone-300 hover:shadow-sm'
                 }`}
               >
@@ -563,11 +563,11 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                         isTopDeal
                           ? 'bg-amber-400 text-stone-900 shadow-2xs font-extrabold'
                           : deal.dealType === 'shared_pool'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-sky-100 text-sky-800'
                           : deal.dealType === 'return_load'
                           ? 'bg-amber-100 text-amber-900'
                           : deal.dealType === 'ev_green'
-                          ? 'bg-teal-100 text-teal-800'
+                          ? 'bg-blue-100 text-blue-800'
                           : 'bg-stone-100 text-stone-700'
                       }`}
                     >
@@ -578,7 +578,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                     {/* AI Match Score Badge */}
                     <div className="flex items-center gap-1 bg-stone-100 px-2 py-0.5 rounded-lg text-[11px] font-bold text-stone-800">
                       <span>{t.dealScoreLabel}:</span>
-                      <span className={`${result.dealScore >= 95 ? 'text-emerald-700' : 'text-stone-700'}`}>
+                      <span className={`${result.dealScore >= 95 ? 'text-sky-700' : 'text-stone-700'}`}>
                         {result.dealScore}/100
                       </span>
                     </div>
@@ -589,7 +589,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                     <div>
                       <h4 className="font-bold text-sm text-stone-900 flex items-center gap-1.5">
                         <span>{deal.transporterName}</span>
-                        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <ShieldCheck className="w-4 h-4 text-sky-600 shrink-0" />
                       </h4>
                       <p className="text-xs text-stone-500">
                         {deal.vehicleType} · <span className="font-semibold text-stone-700">{deal.vehicleNumber}</span>
@@ -612,7 +612,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                     <div className="flex items-center gap-2 text-stone-700">
                       <MapPin className="w-3.5 h-3.5 text-stone-500 shrink-0" />
                       <span className="truncate">
-                        <strong className="text-stone-900">{deal.fromLocation}</strong> → <strong className="text-emerald-800">{deal.toDestination}</strong>
+                        <strong className="text-stone-900">{deal.fromLocation}</strong> → <strong className="text-sky-800">{deal.toDestination}</strong>
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-stone-600 text-[11px]">
@@ -620,8 +620,8 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                       <span>{deal.departureSchedule}</span>
                     </div>
                     {deal.coFarmersSharing && deal.coFarmersSharing.length > 0 && (
-                      <div className="flex items-center gap-1.5 text-emerald-800 text-[11px] font-medium pt-0.5">
-                        <Users className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-sky-800 text-[11px] font-medium pt-0.5">
+                        <Users className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                         <span>
                           {currentLang === 'hi' ? 'साथी किसान:' : currentLang === 'mr' ? 'सोबतचे शेतकरी:' : 'Co-farmers pooling:'} {deal.coFarmersSharing.join(', ')}
                         </span>
@@ -641,16 +641,16 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                     </div>
                     <div>
                       <span className="block text-[10px] text-stone-500">{t.netRealization}</span>
-                      <span className="font-extrabold text-emerald-800">₹{result.netRealizationPerKg}/kg</span>
+                      <span className="font-extrabold text-sky-800">₹{result.netRealizationPerKg}/kg</span>
                     </div>
                   </div>
 
                   {/* Savings Callout */}
-                  <div className="bg-emerald-50 rounded-lg px-2.5 py-1.5 border border-emerald-200/80 flex items-center justify-between text-xs">
-                    <span className="text-emerald-900 font-semibold text-[11px]">
+                  <div className="bg-sky-50 rounded-lg px-2.5 py-1.5 border border-sky-200/80 flex items-center justify-between text-xs">
+                    <span className="text-sky-900 font-semibold text-[11px]">
                       {deal.dealSavingsNote}
                     </span>
-                    <span className="bg-emerald-700 text-white font-bold text-[10px] px-2 py-0.5 rounded-full shrink-0">
+                    <span className="bg-sky-700 text-white font-bold text-[10px] px-2 py-0.5 rounded-full shrink-0">
                       {currentLang === 'hi' ? 'बचत' : currentLang === 'mr' ? 'बचत' : 'Save'} ₹{result.savingsVsSoloHire.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -661,7 +661,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                   <div className="grid grid-cols-2 gap-1.5 text-[11px] text-stone-600 mb-3">
                     {deal.perks.slice(0, 4).map((perk, i) => (
                       <div key={i} className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-3 h-3 text-sky-600 shrink-0" />
                         <span className="truncate">{perk}</span>
                       </div>
                     ))}
@@ -673,7 +673,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
                       onClick={() => handleBookDeal(result)}
                       className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs ${
                         isTopDeal
-                          ? 'bg-emerald-800 hover:bg-emerald-900 text-white'
+                          ? 'bg-sky-800 hover:bg-sky-900 text-white'
                           : 'bg-stone-900 hover:bg-black text-white'
                       }`}
                     >
@@ -735,7 +735,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
           </div>
 
           <div className="bg-stone-800/80 p-3.5 rounded-xl border border-stone-700 space-y-1.5">
-            <span className="font-bold text-emerald-300 block">
+            <span className="font-bold text-sky-300 block">
               2. {currentLang === 'hi' ? 'क्रेट का उपयोग, बोरी नहीं' : currentLang === 'mr' ? 'क्रेट्सचा वापर करा' : 'Always Use Ventilated Crates'}
             </span>
             <p className="text-stone-300 text-[11px] leading-relaxed">
@@ -748,7 +748,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
           </div>
 
           <div className="bg-stone-800/80 p-3.5 rounded-xl border border-stone-700 space-y-1.5">
-            <span className="font-bold text-teal-300 block">
+            <span className="font-bold text-blue-300 block">
               3. {currentLang === 'hi' ? 'पड़ोसी किसानों से तालमेल' : currentLang === 'mr' ? 'गावातील शेतकऱ्यांशी समन्वय' : 'Coordinate Village Pooling'}
             </span>
             <p className="text-stone-300 text-[11px] leading-relaxed">
@@ -768,8 +768,8 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-5 animate-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-700" />
+                <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
+                  <CheckCircle2 className="w-5 h-5 text-sky-700" />
                 </div>
                 <div>
                   <h3 className="font-bold text-stone-900 text-base">
@@ -802,12 +802,12 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
 
               <div className="flex items-center justify-between border-b border-stone-200 pb-2">
                 <span className="text-stone-600">{currentLang === 'hi' ? 'गाड़ी नंबर एवं प्रकार:' : currentLang === 'mr' ? 'गाडी क्रमांक:' : 'Vehicle:'}</span>
-                <span className="font-bold text-emerald-800">{activeBookingModal.vehicleNumber} ({activeBookingModal.vehicleType})</span>
+                <span className="font-bold text-sky-800">{activeBookingModal.vehicleNumber} ({activeBookingModal.vehicleType})</span>
               </div>
 
               <div className="flex items-center justify-between border-b border-stone-200 pb-2">
                 <span className="text-stone-600">{currentLang === 'hi' ? 'ड्राइवर का मोबाइल:' : currentLang === 'mr' ? 'चालकाचा फोन:' : 'Driver Phone:'}</span>
-                <a href={`tel:${activeBookingModal.transporterPhone}`} className="font-bold text-emerald-700 underline">
+                <a href={`tel:${activeBookingModal.transporterPhone}`} className="font-bold text-sky-700 underline">
                   {activeBookingModal.transporterPhone}
                 </a>
               </div>
@@ -833,9 +833,9 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
             </div>
 
             {/* Savings Callout in modal */}
-            <div className="bg-emerald-50 rounded-xl p-3 border border-emerald-200 flex items-center justify-between text-xs text-emerald-900 font-semibold">
+            <div className="bg-sky-50 rounded-xl p-3 border border-sky-200 flex items-center justify-between text-xs text-sky-900 font-semibold">
               <span>{currentLang === 'hi' ? 'इस डील से आपकी बचत:' : currentLang === 'mr' ? 'या डीलमुळे झालेली बचत:' : 'Estimated Savings on this deal:'}</span>
-              <span className="text-sm font-extrabold text-emerald-800">
+              <span className="text-sm font-extrabold text-sky-800">
                 +₹{activeBookingModal.estimatedSavings.toLocaleString('en-IN')}
               </span>
             </div>
@@ -844,7 +844,7 @@ export const TransportDealsView: React.FC<TransportDealsViewProps> = ({
             <div className="flex items-center gap-2 pt-2">
               <a
                 href={`tel:${activeBookingModal.transporterPhone}`}
-                className="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+                className="flex-1 bg-sky-800 hover:bg-sky-900 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Phone className="w-4 h-4" />
                 <span>{currentLang === 'hi' ? 'ड्राइवर को कॉल करें' : currentLang === 'mr' ? 'चालकाला कॉल करा' : 'Call Driver Now'}</span>

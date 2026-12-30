@@ -100,7 +100,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         }}
       >
         {/* Subtle glowing emerald accent indicator at bottom */}
-        <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-3 h-0.5 rounded-full bg-emerald-600 dark:bg-emerald-400 transition-all duration-300" />
+        <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-3 h-0.5 rounded-full bg-sky-600 dark:bg-sky-400 transition-all duration-300" />
       </span>
 
       {/* Languages Icon with spin animation on change */}
@@ -145,7 +145,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
               {compact ? lang.compactLabel : lang.label}
             </span>
             {isSelected && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse hidden sm:inline-block" />
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-600 dark:bg-sky-400 animate-pulse hidden sm:inline-block" />
             )}
           </button>
         );

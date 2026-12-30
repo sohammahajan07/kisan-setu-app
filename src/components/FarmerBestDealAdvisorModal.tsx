@@ -142,7 +142,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
       <div className="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden text-stone-900 dark:text-stone-100 transition-colors">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 text-white p-5 sm:p-6 border-b border-emerald-800/40 shrink-0">
+        <div className="bg-gradient-to-r from-sky-950 via-blue-950 to-stone-950 text-white p-5 sm:p-6 border-b border-sky-800/40 shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
@@ -150,7 +150,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                   <Trophy className="w-3 h-3 text-stone-950" />
                   <span>{currentLang === 'hi' ? 'वित्तीय व परिवहन सलाहकार' : currentLang === 'mr' ? 'आर्थिक व वाहतूक सल्लागार' : 'Financial & Transport Advisor'}</span>
                 </span>
-                <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                <span className="bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] font-semibold px-2 py-0.5 rounded-full">
                   AI Net Profit Optimizer
                 </span>
                 <span className="text-xs text-stone-400">
@@ -164,7 +164,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                   ? 'शेतकऱ्यांसाठी सर्वोत्तम आर्थिक व वाहतूक डील'
                   : 'Best Financial & Transport Deal for Farmer'}
               </h2>
-              <p className="text-xs text-emerald-100/80 max-w-2xl leading-relaxed">
+              <p className="text-xs text-sky-100/80 max-w-2xl leading-relaxed">
                 {currentLang === 'hi'
                   ? 'यह प्रणाली खरीदार के भाव, मंडी नीलामी, और परिवहन खर्च का संयुक्त विश्लेषण कर बताती है कि आपकी जेब में सबसे ज्यादा शुद्ध मुनाफा किस रास्ते से आएगा।'
                   : currentLang === 'mr'
@@ -183,8 +183,8 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
           </div>
 
           {/* Lot Selector Pills */}
-          <div className="mt-4 pt-3 border-t border-emerald-800/50 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
-            <span className="text-emerald-300/80 text-[11px] font-semibold shrink-0">
+          <div className="mt-4 pt-3 border-t border-sky-800/50 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+            <span className="text-sky-300/80 text-[11px] font-semibold shrink-0">
               {currentLang === 'hi' ? 'फसल चुनें:' : currentLang === 'mr' ? 'पीक निवडा:' : 'Select Produce:'}
             </span>
             {listings.map((lot) => {
@@ -199,10 +199,10 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                   className={`px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer shrink-0 border flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm font-bold'
-                      : 'bg-emerald-900/60 text-emerald-100 border-emerald-700/60 hover:bg-emerald-800'
+                      : 'bg-sky-900/60 text-sky-100 border-sky-700/60 hover:bg-sky-800'
                   }`}
                 >
-                  <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-stone-950' : 'bg-emerald-400'}`} />
+                  <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-stone-950' : 'bg-sky-400'}`} />
                   <span>{lot.vegetableName}</span>
                   <span className="opacity-80">({lot.quantity} {lot.unit})</span>
                 </button>
@@ -216,7 +216,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
               className={`px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer shrink-0 border ${
                 selectedLotId === 'custom'
                   ? 'bg-amber-400 text-stone-950 border-amber-300 font-bold shadow-sm'
-                  : 'bg-emerald-900/60 text-emerald-100 border-emerald-700/60 hover:bg-emerald-800'
+                  : 'bg-sky-900/60 text-sky-100 border-sky-700/60 hover:bg-sky-800'
               }`}
             >
               {currentLang === 'hi' ? '✏️ कस्टम गणना (अलग वजन)' : '✏️ Custom Simulator'}
@@ -231,7 +231,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
           {selectedLotId === 'custom' && (
             <div className="bg-stone-50 dark:bg-stone-800/60 p-4 rounded-2xl border border-stone-200 dark:border-stone-700 space-y-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <h4 className="text-xs font-bold uppercase tracking-wider text-stone-800 dark:text-stone-200">
                   {currentLang === 'hi' ? 'कस्टम फसल व वजन सिमुलेटर' : 'Custom Produce Calculator'}
                 </h4>
@@ -282,8 +282,8 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
           )}
 
           {/* 1. HERO WINNER CARD: The Single Best Financial + Transport Combo */}
-          <div className="bg-gradient-to-br from-emerald-900 via-teal-950 to-stone-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-emerald-500/40 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-gradient-to-br from-sky-900 via-blue-950 to-stone-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-sky-500/40 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
             
             {/* Top Badge & Score */}
             <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
@@ -292,13 +292,13 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                   <Trophy className="w-3.5 h-3.5 fill-stone-950" />
                   <span>{currentLang === 'hi' ? 'सर्वोत्तम डील: विजेता कॉम्बो' : currentLang === 'mr' ? 'सर्वोत्तम डील: विजेता कॉम्बो' : '#1 Optimal Deal Winner'}</span>
                 </span>
-                <span className="text-xs text-emerald-200 font-mono bg-emerald-800/80 px-2 py-0.5 rounded-md border border-emerald-600/50">
+                <span className="text-xs text-sky-200 font-mono bg-sky-800/80 px-2 py-0.5 rounded-md border border-sky-600/50">
                   AI Match Score: {verdict.overallScore}/100
                 </span>
               </div>
 
-              <div className="bg-emerald-800/70 border border-emerald-500/50 px-3 py-1 rounded-xl text-xs font-bold text-emerald-200 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="bg-sky-800/70 border border-sky-500/50 px-3 py-1 rounded-xl text-xs font-bold text-sky-200 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-sky-400" />
                 <span>{verdict.commodityName} · {verdict.quantityKg} kg ({verdict.quantityQuintals} Qtl)</span>
               </div>
             </div>
@@ -307,13 +307,13 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
               
               {/* Financial Partner Box */}
-              <div className="bg-stone-900/80 backdrop-blur-xs rounded-2xl p-4 border border-emerald-500/30 space-y-2">
+              <div className="bg-stone-900/80 backdrop-blur-xs rounded-2xl p-4 border border-sky-500/30 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1">
                     <DollarSign className="w-3.5 h-3.5" />
                     <span>{currentLang === 'hi' ? 'सर्वश्रेष्ठ वित्तीय खरीद चैनल' : 'Best Financial Buyer Route'}</span>
                   </span>
-                  <span className="text-xs font-black text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-700/60">
+                  <span className="text-xs font-black text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-700/60">
                     ₹{verdict.financialChannel.grossPricePerKg}/kg
                   </span>
                 </div>
@@ -323,20 +323,20 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                 <p className="text-xs text-stone-300">
                   {verdict.financialChannel.description}
                 </p>
-                <div className="pt-1 flex items-center justify-between text-[11px] text-emerald-300 font-medium">
+                <div className="pt-1 flex items-center justify-between text-[11px] text-sky-300 font-medium">
                   <span>{verdict.financialChannel.paymentTerms}</span>
-                  <span className="text-emerald-400 font-bold">Cess: ₹0 (Exempt)</span>
+                  <span className="text-sky-400 font-bold">Cess: ₹0 (Exempt)</span>
                 </div>
               </div>
 
               {/* Transportation Partner Box */}
-              <div className="bg-stone-900/80 backdrop-blur-xs rounded-2xl p-4 border border-emerald-500/30 space-y-2">
+              <div className="bg-stone-900/80 backdrop-blur-xs rounded-2xl p-4 border border-sky-500/30 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 flex items-center gap-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 flex items-center gap-1">
                     <Truck className="w-3.5 h-3.5" />
                     <span>{currentLang === 'hi' ? 'सर्वश्रेष्ठ परिवहन डील (लॉजिस्टिक्स)' : 'Best Transport Vehicle'}</span>
                   </span>
-                  <span className="text-xs font-black text-teal-300 bg-teal-950/80 px-2 py-0.5 rounded border border-teal-700/60">
+                  <span className="text-xs font-black text-blue-300 bg-blue-950/80 px-2 py-0.5 rounded border border-blue-700/60">
                     ₹{verdict.transportChannel.freightPerKg}/kg
                   </span>
                 </div>
@@ -346,7 +346,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                 <p className="text-xs text-stone-300">
                   {verdict.transportChannel.deal.transporterName} · {verdict.transportChannel.deal.vehicleNumber}
                 </p>
-                <div className="pt-1 flex items-center justify-between text-[11px] text-teal-300 font-medium">
+                <div className="pt-1 flex items-center justify-between text-[11px] text-blue-300 font-medium">
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3 text-amber-400" />
                     <span>{verdict.transportChannel.departureSchedule}</span>
@@ -359,16 +359,16 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
             </div>
 
             {/* 3 Core Impact Numbers */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5 pt-4 border-t border-emerald-700/50">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5 pt-4 border-t border-sky-700/50">
               
-              <div className="bg-emerald-950/70 rounded-2xl p-3.5 border border-emerald-600/40 text-center">
-                <span className="block text-[11px] text-emerald-300 font-medium">
+              <div className="bg-sky-950/70 rounded-2xl p-3.5 border border-sky-600/40 text-center">
+                <span className="block text-[11px] text-sky-300 font-medium">
                   {currentLang === 'hi' ? 'जेब में शुद्ध मुनाफा (Net in Pocket)' : currentLang === 'mr' ? 'हातात निव्वळ नफा' : 'Net Take-Home Cash'}
                 </span>
                 <span className="text-2xl sm:text-3xl font-black text-white block mt-0.5">
                   ₹{verdict.netTakeHomeCash.toLocaleString('en-IN')}
                 </span>
-                <span className="text-xs font-bold text-emerald-300">
+                <span className="text-xs font-bold text-sky-300">
                   ₹{verdict.netRealizationPerKg}/kg net
                 </span>
               </div>
@@ -385,14 +385,14 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                 </span>
               </div>
 
-              <div className="bg-teal-950/70 rounded-2xl p-3.5 border border-teal-600/40 text-center">
-                <span className="block text-[11px] text-teal-300 font-medium">
+              <div className="bg-blue-950/70 rounded-2xl p-3.5 border border-blue-600/40 text-center">
+                <span className="block text-[11px] text-blue-300 font-medium">
                   {currentLang === 'hi' ? 'भाड़े में सीधी बचत (पूल शेयरिंग)' : currentLang === 'mr' ? 'वाहतूक भाड्यात थेट बचत' : 'Freight Savings (Shared Pool)'}
                 </span>
-                <span className="text-2xl sm:text-3xl font-black text-teal-200 block mt-0.5">
+                <span className="text-2xl sm:text-3xl font-black text-blue-200 block mt-0.5">
                   ₹{verdict.transportSavings.toLocaleString('en-IN')}
                 </span>
-                <span className="text-xs font-bold text-teal-300">
+                <span className="text-xs font-bold text-blue-300">
                   45% Cheaper than Solo Hire
                 </span>
               </div>
@@ -411,9 +411,9 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
             </div>
 
             {/* Action Buttons inside Hero */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-emerald-700/50">
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-sky-700/50">
               <div className="flex items-center gap-2 text-xs text-stone-300">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-sky-400" />
                 <span>100% Verified Transporter & Buyer</span>
               </div>
 
@@ -422,7 +422,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                   href={`tel:${verdict.transportChannel.deal.transporterPhone}`}
                   className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl transition cursor-pointer border border-white/20"
                 >
-                  <Phone className="w-3.5 h-3.5 text-emerald-300" />
+                  <Phone className="w-3.5 h-3.5 text-sky-300" />
                   <span>{currentLang === 'hi' ? 'ड्राइवर को कॉल करें' : 'Call Driver'}</span>
                 </a>
 
@@ -431,7 +431,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                   disabled={isBooked}
                   className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer shadow-lg active:scale-95 ${
                     isBooked
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-sky-600 text-white'
                       : 'bg-amber-400 hover:bg-amber-300 text-stone-950'
                   }`}
                 >
@@ -453,19 +453,19 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
 
           {/* Booking Confirmation Pass (if booked) */}
           {isBooked && confirmedBooking && (
-            <div className="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/60 rounded-2xl p-5 space-y-3 animate-in fade-in">
+            <div className="bg-sky-50 dark:bg-sky-950/60 border border-sky-500/60 rounded-2xl p-5 space-y-3 animate-in fade-in">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  <h4 className="text-sm font-bold text-emerald-950 dark:text-emerald-100">
+                  <CheckCircle2 className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+                  <h4 className="text-sm font-bold text-sky-950 dark:text-sky-100">
                     {currentLang === 'hi' ? 'परिवहन डील कन्फर्मेशन व गेट पास जारी' : 'Booking Confirmed & Gate Pass Generated'}
                   </h4>
                 </div>
-                <span className="bg-emerald-700 text-white text-xs font-mono px-2 py-0.5 rounded font-bold">
+                <span className="bg-sky-700 text-white text-xs font-mono px-2 py-0.5 rounded font-bold">
                   OTP: {confirmedBooking.trackingOtp}
                 </span>
               </div>
-              <p className="text-xs text-emerald-900 dark:text-emerald-200">
+              <p className="text-xs text-sky-900 dark:text-sky-200">
                 {currentLang === 'hi'
                   ? `चालक ${confirmedBooking.transporterName} (${confirmedBooking.transporterPhone}) को आपकी बुकिंग और खेत के पते की सूचना दे दी गई है। वाहन ${confirmedBooking.vehicleNumber} आज शाम रवानगी के लिए पहुंचेगा।`
                   : `Transporter ${confirmedBooking.transporterName} has been notified. Vehicle ${confirmedBooking.vehicleNumber} will coordinate gate pickup.`}
@@ -477,7 +477,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
           <div className="bg-white dark:bg-stone-800/80 rounded-2xl p-5 border border-stone-200 dark:border-stone-700 space-y-4">
             <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-700/60 pb-3">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                <Layers className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                 <h3 className="text-sm font-bold text-stone-900 dark:text-stone-100">
                   {currentLang === 'hi' ? 'शुद्ध कमाई की पूर्ण वित्तीय गणना (Ledger)' : 'Step-by-Step Financial Ledger'}
                 </h3>
@@ -510,17 +510,17 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
                 <span>
                   3. {currentLang === 'hi' ? 'मंडी सेस / दलाली कटौती' : 'Mandi Cess / Market Brokerage'}:
                 </span>
-                <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                <span className="font-bold text-sky-700 dark:text-sky-400">
                   {verdict.cessDeduction === 0 ? '₹0 (सीधे सौदे में पूरी छूट / 0% Cess)' : `-₹${verdict.cessDeduction.toLocaleString('en-IN')}`}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 bg-emerald-50 dark:bg-emerald-950/60 px-3 rounded-xl border border-emerald-200 dark:border-emerald-800 text-sm font-black text-emerald-950 dark:text-emerald-100">
+              <div className="flex items-center justify-between py-2.5 bg-sky-50 dark:bg-sky-950/60 px-3 rounded-xl border border-sky-200 dark:border-sky-800 text-sm font-black text-sky-950 dark:text-sky-100">
                 <span>
                   = {currentLang === 'hi' ? 'किसान की जेब में शुद्ध कमाई (Net Take-Home Cash)' : 'Net Profit In Farmer Pocket'}:
                 </span>
-                <span className="text-emerald-800 dark:text-emerald-300 text-base">
-                  ₹{verdict.netTakeHomeCash.toLocaleString('en-IN')} <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">(₹{verdict.netRealizationPerKg}/kg)</span>
+                <span className="text-sky-800 dark:text-sky-300 text-base">
+                  ₹{verdict.netTakeHomeCash.toLocaleString('en-IN')} <span className="text-xs font-bold text-sky-700 dark:text-sky-400">(₹{verdict.netRealizationPerKg}/kg)</span>
                 </span>
               </div>
             </div>
@@ -571,7 +571,7 @@ Freight Saved: ₹${verdict.transportSavings.toLocaleString('en-IN')}`;
         <div className="bg-stone-50 dark:bg-stone-950 p-4 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3 shrink-0">
           <button
             onClick={shareSummary}
-            className="flex items-center gap-1.5 text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-emerald-700 px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 cursor-pointer shadow-2xs"
+            className="flex items-center gap-1.5 text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-sky-700 px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 cursor-pointer shadow-2xs"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>{currentLang === 'hi' ? 'डील कॉपी करें' : 'Copy Deal Details'}</span>

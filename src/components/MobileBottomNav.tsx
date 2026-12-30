@@ -74,7 +74,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           onClick={() => onRoleChange('farmer')}
           className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition active:scale-95 cursor-pointer ${
             currentRole === 'farmer'
-              ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/70'
+              ? 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70'
               : 'text-stone-500 dark:text-stone-400'
           }`}
         >
@@ -100,7 +100,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           onClick={() => onRoleChange('vendor')}
           className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition active:scale-95 cursor-pointer ${
             currentRole === 'vendor'
-              ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/70'
+              ? 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70'
               : 'text-stone-500 dark:text-stone-400'
           }`}
         >
@@ -126,7 +126,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           onClick={() => onRoleChange('apmc')}
           className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition active:scale-95 cursor-pointer ${
             currentRole === 'apmc'
-              ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/70'
+              ? 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70'
               : 'text-stone-500 dark:text-stone-400'
           }`}
         >
@@ -141,7 +141,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-bold shadow-xs transition active:scale-95 cursor-pointer ${
             currentRole === 'apmc'
               ? 'bg-amber-500 text-stone-950'
-              : 'bg-emerald-700 text-white'
+              : 'bg-sky-700 text-white'
           }`}
         >
           {currentRole === 'apmc' ? (

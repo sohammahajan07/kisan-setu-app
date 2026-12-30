@@ -136,7 +136,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
       <div className="bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-stone-200 dark:border-stone-700 flex flex-col transition-colors">
         
         {/* Header */}
-        <div className="p-4 sm:p-6 border-b border-stone-200 dark:border-stone-800 bg-gradient-to-r from-stone-950 via-stone-900 to-emerald-950 text-white rounded-t-3xl relative">
+        <div className="p-4 sm:p-6 border-b border-stone-200 dark:border-stone-800 bg-gradient-to-r from-stone-950 via-stone-900 to-sky-950 text-white rounded-t-3xl relative">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-3 sm:hidden" />
           <button
             onClick={onClose}
@@ -147,12 +147,12 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
           </button>
 
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+            <span className="bg-sky-500/25 text-sky-300 border border-sky-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
               <span>{t.predictedRate}</span>
             </span>
             <span className="bg-white/15 text-stone-100 text-[11px] font-medium px-2.5 py-0.5 rounded-full flex items-center gap-1">
-              <Building2 className="w-3 h-3 text-emerald-300" />
+              <Building2 className="w-3 h-3 text-sky-300" />
               <span>{rate.mandiName} ({rate.district})</span>
             </span>
             <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
@@ -182,21 +182,21 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 </span>
               </div>
 
-              <div className="text-emerald-400 font-black text-xl">→</div>
+              <div className="text-sky-400 font-black text-xl">→</div>
 
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-emerald-300 font-bold block">
+                <span className="text-[10px] uppercase tracking-wider text-sky-300 font-bold block">
                   {currentLang === 'hi' ? '7वें दिन का लक्ष्य' : currentLang === 'mr' ? '७ व्या दिवसाचा अंदाज' : 'Day 7 Target'}
                 </span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-2xl font-black text-emerald-300">
+                  <span className="text-2xl font-black text-sky-300">
                     ₹{prediction.predictedModal7Day}
-                    <span className="text-xs font-normal text-emerald-200">/kg</span>
+                    <span className="text-xs font-normal text-sky-200">/kg</span>
                   </span>
                   <span
                     className={`inline-flex items-center text-xs font-black px-2 py-0.5 rounded-full ${
                       isBullish
-                        ? 'bg-emerald-500/30 text-emerald-300 border border-emerald-400/60'
+                        ? 'bg-sky-500/30 text-sky-300 border border-sky-400/60'
                         : isBearish
                         ? 'bg-rose-500/30 text-rose-300 border border-rose-400/60'
                         : 'bg-stone-500/30 text-stone-200 border border-stone-400/60'
@@ -217,22 +217,22 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
             onClick={() => setActiveTab('forecast')}
             className={`pb-3 px-3 border-b-2 flex items-center gap-2 transition cursor-pointer ${
               activeTab === 'forecast'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 font-black'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300 font-black'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
             }`}
           >
-            <Calendar className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Calendar className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             <span>{t.forecastTimeline}</span>
           </button>
           <button
             onClick={() => setActiveTab('factors')}
             className={`pb-3 px-3 border-b-2 flex items-center gap-2 transition cursor-pointer ${
               activeTab === 'factors'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 font-black'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300 font-black'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
             }`}
           >
-            <BarChart3 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <BarChart3 className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             <span>{t.factorsBreakdown}</span>
           </button>
         </div>
@@ -249,7 +249,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 </span>
                 <span
                   className={`text-base font-black flex items-center gap-1 mt-1 ${
-                    isBullish ? 'text-emerald-700 dark:text-emerald-400' : isBearish ? 'text-rose-600 dark:text-rose-400' : 'text-stone-900 dark:text-white'
+                    isBullish ? 'text-sky-700 dark:text-sky-400' : isBearish ? 'text-rose-600 dark:text-rose-400' : 'text-stone-900 dark:text-white'
                   }`}
                 >
                   {isBullish ? <TrendingUp className="w-4 h-4" /> : isBearish ? <TrendingDown className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
@@ -267,7 +267,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 <span className="text-base font-black text-amber-600 dark:text-amber-400 mt-1 block">
                   {prediction.peakDay}
                 </span>
-                <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-bold block">
+                <span className="text-[11px] text-sky-700 dark:text-sky-300 font-bold block">
                   {currentLang === 'hi' ? 'सर्वोत्तम बिक्री खिड़की' : 'Best price window'}
                 </span>
               </div>
@@ -284,15 +284,15 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 </span>
               </div>
 
-              <div className="bg-emerald-50 dark:bg-stone-800 border-2 border-emerald-300 dark:border-emerald-600 p-3.5 rounded-2xl shadow-xs">
-                <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">
+              <div className="bg-sky-50 dark:bg-stone-800 border-2 border-sky-300 dark:border-sky-600 p-3.5 rounded-2xl shadow-xs">
+                <span className="text-[11px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider block">
                   {t.confidenceScore}
                 </span>
-                <span className="text-2xl font-black text-emerald-800 dark:text-emerald-300 mt-0.5 block">
+                <span className="text-2xl font-black text-sky-800 dark:text-sky-300 mt-0.5 block">
                   {prediction.confidenceScorePercent}%
                 </span>
-                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-[11px] text-sky-700 dark:text-sky-400 font-bold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                   <span>30D & Stock Grounded</span>
                 </span>
               </div>
@@ -301,12 +301,12 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
             {/* Strategic Recommendations for Farmer and Buyer in Selected Language */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Farmer Advice */}
-              <div className="bg-gradient-to-br from-emerald-50 to-emerald-100/70 dark:from-emerald-950/80 dark:to-teal-950/80 border-2 border-emerald-400 dark:border-emerald-600 p-4 rounded-2xl space-y-2 shadow-xs transition-colors">
-                <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-black text-xs uppercase tracking-wide">
-                  <Lightbulb className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <div className="bg-gradient-to-br from-sky-50 to-sky-100/70 dark:from-sky-950/80 dark:to-blue-950/80 border-2 border-sky-400 dark:border-sky-600 p-4 rounded-2xl space-y-2 shadow-xs transition-colors">
+                <div className="flex items-center gap-2 text-sky-900 dark:text-sky-200 font-black text-xs uppercase tracking-wide">
+                  <Lightbulb className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                   <span>{t.farmerRecommendation}</span>
                 </div>
-                <p className="text-xs text-emerald-950 dark:text-stone-100 font-semibold leading-relaxed">
+                <p className="text-xs text-sky-950 dark:text-stone-100 font-semibold leading-relaxed">
                   {getFarmerAdvice(prediction, currentLang)}
                 </p>
               </div>
@@ -327,7 +327,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
             <div className="bg-white dark:bg-stone-950 rounded-2xl p-4 sm:p-5 border-2 border-stone-200 dark:border-stone-700 space-y-3 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                  <div className="p-1.5 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800">
                     <LineChartIcon className="w-4 h-4" />
                   </div>
                   <div>
@@ -348,8 +348,8 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold">
-                  <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                    <span className="w-3 h-0.5 bg-emerald-500 inline-block rounded-full" />
+                  <span className="inline-flex items-center gap-1.5 text-sky-700 dark:text-sky-300">
+                    <span className="w-3 h-0.5 bg-sky-500 inline-block rounded-full" />
                     <span>{currentLang === 'hi' ? 'मॉडल भाव' : currentLang === 'mr' ? 'मॉडेल भाव' : 'Modal'}</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-300">
@@ -363,7 +363,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   <span
                     className={`px-2 py-0.5 rounded-full border text-[10px] font-black ${
                       histDeltaPct >= 0
-                        ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700'
+                        ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-700'
                         : 'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-700'
                     }`}
                   >
@@ -399,14 +399,14 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                         if (!active || !payload || payload.length === 0) return null;
                         const point = payload[0].payload as typeof historyChartData[number];
                         return (
-                          <div className="bg-stone-950 text-white border border-emerald-500/50 rounded-xl px-3.5 py-2.5 shadow-xl text-xs space-y-1">
-                            <div className="font-black text-emerald-300 flex items-center justify-between gap-4 border-b border-stone-800 pb-1">
+                          <div className="bg-stone-950 text-white border border-sky-500/50 rounded-xl px-3.5 py-2.5 shadow-xl text-xs space-y-1">
+                            <div className="font-black text-sky-300 flex items-center justify-between gap-4 border-b border-stone-800 pb-1">
                               <span>{point.label}</span>
                               <span className="text-[10px] text-stone-400 font-semibold">{point.dateStr}</span>
                             </div>
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-stone-300">Modal:</span>
-                              <span className="font-black text-emerald-400">₹{point.modalPrice}/kg</span>
+                              <span className="font-black text-sky-400">₹{point.modalPrice}/kg</span>
                             </div>
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-stone-300">Max:</span>
@@ -428,7 +428,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                     />
                     <ReferenceLine
                       y={rate.modalPricePerKg}
-                      stroke={isDarkMode ? '#34d399' : '#059669'}
+                      stroke={isDarkMode ? '#38bdf8' : '#0284c7'}
                       strokeOpacity={0.35}
                       strokeDasharray="4 4"
                     />
@@ -446,17 +446,17 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                       type="monotone"
                       dataKey="modalPrice"
                       name="Modal Price"
-                      stroke={isDarkMode ? '#34d399' : '#059669'}
+                      stroke={isDarkMode ? '#38bdf8' : '#0284c7'}
                       strokeWidth={3}
                       dot={{
                         r: 4,
-                        fill: isDarkMode ? '#10b981' : '#059669',
+                        fill: isDarkMode ? '#0ea5e9' : '#0284c7',
                         stroke: isDarkMode ? '#09090b' : '#ffffff',
                         strokeWidth: 2,
                       }}
                       activeDot={{
                         r: 6,
-                        fill: '#34d399',
+                        fill: '#38bdf8',
                         stroke: '#ffffff',
                         strokeWidth: 2,
                       }}
@@ -480,7 +480,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
             <div className="bg-stone-50 dark:bg-stone-950 rounded-2xl p-4 sm:p-5 border-2 border-stone-200 dark:border-stone-700 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  <BarChart3 className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                   <h4 className="font-black text-stone-900 dark:text-white text-xs sm:text-sm">
                     {currentLang === 'hi'
                       ? '7-दिवसीय मूल्य वक्र दृश्य ग्राफ (High Contrast Dark Mode)'
@@ -491,7 +491,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                 </div>
                 <div className="flex items-center gap-3 text-xs">
                   <span className="flex items-center gap-1.5 font-bold text-stone-700 dark:text-stone-200">
-                    <span className="w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-emerald-300 dark:ring-emerald-400" />
+                    <span className="w-3 h-3 rounded-full bg-sky-500 ring-2 ring-sky-300 dark:ring-sky-400" />
                     <span>{currentLang === 'hi' ? 'अनुमानित भाव' : 'Predicted Price'}</span>
                   </span>
                   <span className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-300">
@@ -504,7 +504,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                       onClick={() => setForecastViewMode('cards')}
                       className={`px-2 py-0.5 text-[11px] font-bold rounded cursor-pointer transition ${
                         forecastViewMode === 'cards'
-                          ? 'bg-emerald-700 text-white shadow-xs'
+                          ? 'bg-sky-700 text-white shadow-xs'
                           : 'text-stone-600 dark:text-stone-400'
                       }`}
                     >
@@ -515,7 +515,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                       onClick={() => setForecastViewMode('table')}
                       className={`px-2 py-0.5 text-[11px] font-bold rounded cursor-pointer transition flex items-center gap-1 ${
                         forecastViewMode === 'table'
-                          ? 'bg-emerald-700 text-white shadow-xs'
+                          ? 'bg-sky-700 text-white shadow-xs'
                           : 'text-stone-600 dark:text-stone-400'
                       }`}
                     >
@@ -558,14 +558,14 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                         <div className="mb-1 text-center">
                           <span className={`text-[11px] sm:text-xs font-black block leading-tight ${
                             isSelected
-                              ? 'text-emerald-700 dark:text-emerald-300 scale-110 drop-shadow-sm'
+                              ? 'text-sky-700 dark:text-sky-300 scale-110 drop-shadow-sm'
                               : 'text-stone-900 dark:text-white drop-shadow-xs'
                           }`}>
                             ₹{point.predictedModalPrice}
                           </span>
                           <span className={`text-[9px] sm:text-[10px] font-black block ${
                             isPositive
-                              ? 'text-emerald-700 dark:text-emerald-300'
+                              ? 'text-sky-700 dark:text-sky-300'
                               : 'text-rose-600 dark:text-rose-300'
                           }`}>
                             {isPositive ? '+' : ''}{point.expectedChangePercent}%
@@ -577,10 +577,10 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                           style={{ height: `${heightPercent}%` }}
                           className={`w-full max-w-[44px] rounded-t-xl transition-all duration-300 relative flex items-center justify-center ${
                             isSelected
-                              ? 'bg-gradient-to-t from-emerald-600 via-teal-400 to-cyan-300 ring-4 ring-cyan-300 shadow-xl shadow-cyan-500/40'
+                              ? 'bg-gradient-to-t from-sky-600 via-blue-400 to-cyan-300 ring-4 ring-cyan-300 shadow-xl shadow-cyan-500/40'
                               : isPeak
                               ? 'bg-gradient-to-t from-amber-600 via-amber-400 to-yellow-300 ring-2 ring-amber-300/80 shadow-md shadow-amber-500/30'
-                              : 'bg-emerald-600/40 dark:bg-emerald-500/40 border border-emerald-500/60 dark:border-emerald-400/80 hover:bg-emerald-500/60'
+                              : 'bg-sky-600/40 dark:bg-sky-500/40 border border-sky-500/60 dark:border-sky-400/80 hover:bg-sky-500/60'
                           }`}
                         >
                           {isSelected && (
@@ -592,12 +592,12 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                         <div className="mt-2 text-center w-full">
                           <span className={`text-[11px] sm:text-xs font-black block truncate ${
                             isSelected
-                              ? 'text-emerald-700 dark:text-emerald-300'
+                              ? 'text-sky-700 dark:text-sky-300'
                               : 'text-stone-900 dark:text-white'
                           }`}>
                             {getDayLabel(point)}
                           </span>
-                          <span className="text-[9px] sm:text-[10px] text-emerald-800 dark:text-emerald-300 font-bold block">
+                          <span className="text-[9px] sm:text-[10px] text-sky-800 dark:text-sky-300 font-bold block">
                             +{point.dayOffset}d
                           </span>
                         </div>
@@ -611,12 +611,12 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
             {/* TABULAR VIEW OF 7-DAY FORECAST (IF TOGGLED) */}
             {forecastViewMode === 'table' && (
               <div className="bg-white dark:bg-stone-900 rounded-2xl border-2 border-stone-200 dark:border-stone-700 overflow-hidden shadow-sm">
-                <div className="p-3.5 bg-emerald-50 dark:bg-stone-800 border-b border-emerald-200 dark:border-stone-700 flex items-center justify-between">
+                <div className="p-3.5 bg-sky-50 dark:bg-stone-800 border-b border-sky-200 dark:border-stone-700 flex items-center justify-between">
                   <h4 className="font-black text-stone-900 dark:text-white text-xs sm:text-sm flex items-center gap-1.5">
-                    <TableIcon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <TableIcon className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     <span>{currentLang === 'hi' ? '7-दिवसीय पूर्ण डेटा तालिका (Day-by-Day Table)' : '7-Day Complete Forecast Matrix'}</span>
                   </h4>
-                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  <span className="text-[11px] font-bold text-sky-700 dark:text-sky-300">
                     {rate.mandiName}
                   </span>
                 </div>
@@ -626,7 +626,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                       <tr>
                         <th className="px-3.5 py-3">Day</th>
                         <th className="px-3.5 py-3">Date</th>
-                        <th className="px-3.5 py-3 text-emerald-800 dark:text-emerald-300">Target Modal</th>
+                        <th className="px-3.5 py-3 text-sky-800 dark:text-sky-300">Target Modal</th>
                         <th className="px-3.5 py-3">Min - Max Corridor</th>
                         <th className="px-3.5 py-3">Delta vs Today</th>
                         <th className="px-3.5 py-3">Arrival Volume</th>
@@ -644,7 +644,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                             onClick={() => setSelectedDayOffset(point.dayOffset)}
                             className={`cursor-pointer transition ${
                               isSelected
-                                ? 'bg-emerald-50 dark:bg-emerald-950/60'
+                                ? 'bg-sky-50 dark:bg-sky-950/60'
                                 : 'hover:bg-stone-50 dark:hover:bg-stone-800/50'
                             }`}
                           >
@@ -654,14 +654,14 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                             <td className="px-3.5 py-3 text-stone-700 dark:text-stone-300 font-medium">
                               {point.dateStr}
                             </td>
-                            <td className="px-3.5 py-3 font-black text-emerald-700 dark:text-emerald-300 text-sm">
+                            <td className="px-3.5 py-3 font-black text-sky-700 dark:text-sky-300 text-sm">
                               ₹{point.predictedModalPrice} / kg
                             </td>
                             <td className="px-3.5 py-3 text-stone-800 dark:text-stone-200 font-bold">
                               ₹{point.predictedMinPrice} - ₹{point.predictedMaxPrice}
                             </td>
                             <td className="px-3.5 py-3">
-                              <span className={`font-black text-xs ${isPositive ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'}`}>
+                              <span className={`font-black text-xs ${isPositive ? 'text-sky-700 dark:text-sky-300' : 'text-rose-600 dark:text-rose-400'}`}>
                                 {isPositive ? '+' : ''}{point.expectedChangePercent}%
                               </span>
                             </td>
@@ -688,7 +688,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-black text-stone-900 dark:text-white text-sm flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                    <Calendar className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                     <span>
                       {currentLang === 'hi'
                         ? 'दिन-प्रति-दिन विस्तृत भाव कार्ड (Day-by-Day Forecast)'
@@ -714,15 +714,15 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                         onClick={() => setSelectedDayOffset(point.dayOffset)}
                         className={`p-3 rounded-2xl text-left transition border-2 cursor-pointer ${
                           isSelected
-                            ? 'bg-gradient-to-br from-emerald-800 to-teal-900 dark:from-emerald-700 dark:to-teal-800 text-white border-emerald-400 dark:border-cyan-300 shadow-xl ring-2 ring-emerald-400/50 scale-[1.04]'
-                            : 'bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 text-stone-900 dark:text-white border-stone-200 dark:border-stone-700 hover:border-emerald-500 dark:hover:border-emerald-400 shadow-xs'
+                            ? 'bg-gradient-to-br from-sky-800 to-blue-900 dark:from-sky-700 dark:to-blue-800 text-white border-sky-400 dark:border-cyan-300 shadow-xl ring-2 ring-sky-400/50 scale-[1.04]'
+                            : 'bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 text-stone-900 dark:text-white border-stone-200 dark:border-stone-700 hover:border-sky-500 dark:hover:border-sky-400 shadow-xs'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className={`text-[10px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-md ${
                             isSelected
                               ? 'bg-white/20 text-white'
-                              : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                              : 'bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
                           }`}>
                             Day +{point.dayOffset}
                           </span>
@@ -730,7 +730,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                             isSelected
                               ? 'text-cyan-200'
                               : isPositive
-                              ? 'text-emerald-700 dark:text-emerald-400'
+                              ? 'text-sky-700 dark:text-sky-400'
                               : 'text-rose-600 dark:text-rose-400'
                           }`}>
                             {isPositive ? '+' : ''}{point.expectedChangePercent}%
@@ -743,13 +743,13 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                           </span>
                           <span className={`text-xl font-black block mt-0.5 ${isSelected ? 'text-white' : 'text-stone-950 dark:text-white'}`}>
                             ₹{point.predictedModalPrice}
-                            <span className={`text-xs font-bold ${isSelected ? 'text-emerald-200' : 'text-emerald-700 dark:text-emerald-400'}`}>/kg</span>
+                            <span className={`text-xs font-bold ${isSelected ? 'text-sky-200' : 'text-sky-700 dark:text-sky-400'}`}>/kg</span>
                           </span>
                         </div>
 
                         <div className={`mt-2 pt-2 border-t text-[11px] font-bold ${
                           isSelected
-                            ? 'border-white/25 text-emerald-100'
+                            ? 'border-white/25 text-sky-100'
                             : 'border-stone-100 dark:border-stone-700 text-stone-700 dark:text-stone-200'
                         }`}>
                           ₹{point.predictedMinPrice} - ₹{point.predictedMaxPrice}
@@ -763,10 +763,10 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
 
             {/* Selected Day Deep-Dive Card - High Contrast in Dark Mode */}
             {selectedPoint && (
-              <div className="bg-white dark:bg-stone-800 rounded-2xl p-5 border-2 border-emerald-500/70 dark:border-emerald-500 space-y-3.5 shadow-md">
+              <div className="bg-white dark:bg-stone-800 rounded-2xl p-5 border-2 border-sky-500/70 dark:border-sky-500 space-y-3.5 shadow-md">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-700 pb-3">
                   <div>
-                    <span className="text-[11px] uppercase font-black text-emerald-700 dark:text-emerald-400 tracking-wider">
+                    <span className="text-[11px] uppercase font-black text-sky-700 dark:text-sky-400 tracking-wider">
                       {currentLang === 'hi' ? `चयनित दिन विश्लेषण (Day +${selectedPoint.dayOffset})` : `Selected Day Deep-Dive (Day +${selectedPoint.dayOffset})`}
                     </span>
                     <h4 className="font-black text-stone-950 dark:text-white text-lg">
@@ -776,7 +776,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   <div className="flex items-center gap-3">
                     <div className="text-right">
                       <span className="text-[10px] text-stone-600 dark:text-stone-300 uppercase block font-bold">Expected Modal</span>
-                      <span className="text-2xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-300 drop-shadow-xs">
+                      <span className="text-2xl sm:text-3xl font-black text-sky-700 dark:text-sky-300 drop-shadow-xs">
                         ₹{selectedPoint.predictedModalPrice} / kg
                       </span>
                     </div>
@@ -801,14 +801,14 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   </div>
                   <div className="bg-stone-50 dark:bg-stone-900 p-3.5 rounded-xl border border-stone-200 dark:border-stone-700">
                     <span className="text-stone-600 dark:text-stone-300 block text-[11px] font-bold">{currentLang === 'hi' ? 'आज के मुकाबले अंतर' : 'Price Delta vs Today'}</span>
-                    <strong className={`font-black text-base block mt-0.5 ${selectedPoint.expectedChangePercent >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                    <strong className={`font-black text-base block mt-0.5 ${selectedPoint.expectedChangePercent >= 0 ? 'text-sky-700 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'}`}>
                       {selectedPoint.expectedChangePercent >= 0 ? '+' : ''}{selectedPoint.expectedChangePercent}% (₹{(selectedPoint.predictedModalPrice - rate.modalPricePerKg).toFixed(1)}/kg)
                     </strong>
                   </div>
                 </div>
 
-                <p className="text-xs text-stone-900 dark:text-stone-100 bg-stone-50 dark:bg-stone-900 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-700/80 leading-relaxed font-medium">
-                  💡 <strong className="font-black text-emerald-800 dark:text-emerald-300">{currentLang === 'hi' ? 'मंडी नोट:' : currentLang === 'mr' ? 'बाजार टीप:' : 'Market Note:'}</strong> {getMarketNote(selectedPoint)}
+                <p className="text-xs text-stone-900 dark:text-stone-100 bg-stone-50 dark:bg-stone-900 p-3.5 rounded-xl border border-sky-200 dark:border-sky-700/80 leading-relaxed font-medium">
+                  💡 <strong className="font-black text-sky-800 dark:text-sky-300">{currentLang === 'hi' ? 'मंडी नोट:' : currentLang === 'mr' ? 'बाजार टीप:' : 'Market Note:'}</strong> {getMarketNote(selectedPoint)}
                 </p>
               </div>
             )}
@@ -820,15 +820,15 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
         {activeTab === 'factors' && (
           <div className="p-5 sm:p-6 space-y-6">
             
-            <div className="bg-emerald-50/90 dark:bg-emerald-950/70 border-2 border-emerald-300 dark:border-emerald-700 rounded-2xl p-4 text-xs text-emerald-950 dark:text-emerald-100 flex items-start gap-3">
-              <Activity className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <div className="bg-sky-50/90 dark:bg-sky-950/70 border-2 border-sky-300 dark:border-sky-700 rounded-2xl p-4 text-xs text-sky-950 dark:text-sky-100 flex items-start gap-3">
+              <Activity className="w-5 h-5 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-black text-emerald-950 dark:text-emerald-200 text-sm">
+                <h4 className="font-black text-sky-950 dark:text-sky-200 text-sm">
                   {currentLang === 'hi'
                     ? 'पारदर्शी 4-स्तंभीय एल्गोरिद्मिक फॉर्मूलेशन'
                     : 'Transparent 4-Pillar Algorithmic Formulation'}
                 </h4>
-                <p className="text-emerald-900 dark:text-emerald-100 mt-0.5 leading-relaxed font-medium">
+                <p className="text-sky-900 dark:text-sky-100 mt-0.5 leading-relaxed font-medium">
                   {currentLang === 'hi'
                     ? 'कृषि बंधु 7-दिवसीय भाव भविष्यवाणी में (1) 30-दिवसीय गतिशील मूल्य रुझान, (2) पिछले वर्ष का मौसमी चक्र, (3) वर्तमान यार्ड आवक व स्टॉक बफर, और (4) पंजीकृत कृषि क्षेत्रों से भविष्य की फसल पाइपलाइन को समाहित किया गया है।'
                     : 'The Krishi Bandhu 7-Day rate prediction blends (1) 30-Day moving price momentum, (2) YoY seasonal historical cycle, (3) Present yard arrivals and stock buffers, and (4) Future field harvest pipeline data from registered farm belts.'}
@@ -842,14 +842,14 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
               <div className="bg-white dark:bg-stone-900 rounded-2xl border-2 border-stone-200 dark:border-stone-700 p-5 shadow-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <History className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                    <History className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                     <h4 className="font-black text-stone-900 dark:text-white text-sm">
                       1. {t.last30DaysTrend}
                     </h4>
                   </div>
                   <span className={`text-xs font-black px-2 py-0.5 rounded-full ${
                     prediction.last30Days.priceChange30dPercent >= 0
-                      ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                      ? 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-700'
                       : 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-700'
                   }`}>
                     {prediction.last30Days.priceChange30dPercent >= 0 ? '+' : ''}
@@ -895,8 +895,8 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                           <div
                             className={`w-full rounded-t transition ${
                               i === prediction.last30Days.historyPoints.length - 1
-                                ? 'bg-emerald-600 dark:bg-emerald-400'
-                                : 'bg-stone-300 dark:bg-stone-600 group-hover:bg-emerald-500'
+                                ? 'bg-sky-600 dark:bg-sky-400'
+                                : 'bg-stone-300 dark:bg-stone-600 group-hover:bg-sky-500'
                             }`}
                             style={{ height: `${heightPercent}%` }}
                           />
@@ -914,12 +914,12 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
               <div className="bg-white dark:bg-stone-900 rounded-2xl border-2 border-stone-200 dark:border-stone-700 p-5 shadow-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                    <Calendar className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                     <h4 className="font-black text-stone-900 dark:text-white text-sm">
                       2. {t.lastYearBenchmark}
                     </h4>
                   </div>
-                  <span className="text-xs font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
+                  <span className="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-700">
                     {prediction.lastYear.yoyPriceChangePercent >= 0 ? '+' : ''}{prediction.lastYear.yoyPriceChangePercent}% YoY
                   </span>
                 </div>
@@ -931,7 +931,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   </div>
                   <div className="bg-stone-50 dark:bg-stone-800 p-2.5 rounded-xl">
                     <span className="text-stone-600 dark:text-stone-300 block text-[10px] font-bold">Annual Price Difference</span>
-                    <strong className="text-emerald-700 dark:text-emerald-400 font-black text-sm">
+                    <strong className="text-sky-700 dark:text-sky-400 font-black text-sm">
                       +₹{(rate.modalPricePerKg - prediction.lastYear.samePeriodPrice).toFixed(1)} / kg
                     </strong>
                   </div>
@@ -957,7 +957,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
               <div className="bg-white dark:bg-stone-900 rounded-2xl border-2 border-stone-200 dark:border-stone-700 p-5 shadow-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <Boxes className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                    <Boxes className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                     <h4 className="font-black text-stone-900 dark:text-white text-sm">
                       3. {t.presentStock}
                     </h4>
@@ -997,12 +997,12 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
               <div className="bg-white dark:bg-stone-900 rounded-2xl border-2 border-stone-200 dark:border-stone-700 p-5 shadow-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <Warehouse className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                    <Warehouse className="w-4 h-4 text-sky-700 dark:text-sky-400" />
                     <h4 className="font-black text-stone-900 dark:text-white text-sm">
                       4. {t.futureStock}
                     </h4>
                   </div>
-                  <span className="text-xs font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
+                  <span className="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-700">
                     {prediction.futureStock.expectedSupplyPhase}
                   </span>
                 </div>
@@ -1016,7 +1016,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   </div>
                   <div className="bg-stone-50 dark:bg-stone-800 p-2.5 rounded-xl">
                     <span className="text-stone-600 dark:text-stone-300 block text-[10px] font-bold">Farmer Registered Pipeline</span>
-                    <strong className={`font-black text-sm ${prediction.futureStock.farmerPipelineChangePercent >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                    <strong className={`font-black text-sm ${prediction.futureStock.farmerPipelineChangePercent >= 0 ? 'text-sky-700 dark:text-sky-400' : 'text-amber-600 dark:text-amber-400'}`}>
                       {prediction.futureStock.farmerPipelineChangePercent >= 0 ? '+' : ''}{prediction.futureStock.farmerPipelineChangePercent}% vs norm
                     </strong>
                   </div>
@@ -1028,7 +1028,7 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-emerald-50/80 dark:bg-emerald-950/60 p-3 rounded-xl border border-emerald-200/90 dark:border-emerald-700 space-y-1 text-xs text-emerald-950 dark:text-emerald-200">
+                <div className="bg-sky-50/80 dark:bg-sky-950/60 p-3 rounded-xl border border-sky-200/90 dark:border-sky-700 space-y-1 text-xs text-sky-950 dark:text-sky-200">
                   <span className="font-black block text-[11px]">Upcoming Harvest Outlook:</span>
                   <p className="leading-relaxed font-medium">
                     {prediction.futureStock.harvestOutlookNote}
@@ -1044,14 +1044,14 @@ export const PredictionDetailModal: React.FC<PredictionDetailModalProps> = ({
         {/* Footer */}
         <div className="p-4 bg-stone-100 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-600 dark:text-stone-300 sm:rounded-b-3xl pb-safe">
           <div className="flex items-center gap-2 font-medium">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-xs shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse shadow-xs shrink-0" />
             <span>
               Krishi Bandhu Predictive Rate Intelligence · Calibrated against Maharashtra Mandi Auction telemetry
             </span>
           </div>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2.5 bg-stone-900 dark:bg-emerald-600 hover:bg-stone-800 dark:hover:bg-emerald-500 text-white font-bold rounded-xl transition cursor-pointer shadow-sm"
+            className="w-full sm:w-auto px-5 py-2.5 bg-stone-900 dark:bg-sky-600 hover:bg-stone-800 dark:hover:bg-sky-500 text-white font-bold rounded-xl transition cursor-pointer shadow-sm"
           >
             {t.cancel || 'Close'}
           </button>

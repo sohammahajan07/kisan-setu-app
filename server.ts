@@ -881,7 +881,17 @@ async function sendSmsOtp(phoneKey: string, otpCode: string, role: UserRole): Pr
       if (response.ok) {
         return { sent: true, provider: 'fast2sms' };
       }
-      return { sent: false, provider: 'fast2sms', error: `Fast2SMS returned HTTP ${response.status}.` };
+      let reason = `HTTP ${response.status}`;
+      try {
+        const errBody = (await response.json()) as { message?: string | string[] };
+        const msg = Array.isArray(errBody?.message) ? errBody.message.join(' ') : errBody?.message;
+        if (typeof msg === 'string' && msg.trim()) {
+          reason = msg.trim().slice(0, 120);
+        }
+      } catch {
+        // Ignore unparseable body
+      }
+      return { sent: false, provider: 'fast2sms', error: reason };
     } catch {
       return { sent: false, provider: 'fast2sms', error: 'Could not reach Fast2SMS gateway.' };
     }
@@ -1067,8 +1077,8 @@ async function createApp() {
 
     const existing = otpChallenges.get(phoneKey);
     const now = Date.now();
-    if (existing && now - existing.lastRequestedAt < 10_000) {
-      res.status(429).json({ error: 'Please wait a few seconds before requesting another OTP.' });
+    if (existing && now - existing.lastRequestedAt < 3_000) {
+      res.status(429).json({ error: 'Please wait a moment before requesting another OTP.' });
       return;
     }
 
@@ -1097,21 +1107,19 @@ async function createApp() {
       return;
     }
 
-    if (smsResult.provider && smsResult.error) {
-      otpChallenges.delete(phoneKey);
-      res.status(502).json({
-        error: `SMS delivery failed (${smsResult.provider}): ${smsResult.error} Please verify your SMS API credentials in server Secrets.`,
-      });
-      return;
-    }
+    const smsPreview = `KRISHI-BANDHU: Your OTP for ${role.toUpperCase()} portal is ${otpCode}. Valid for 5 mins.`;
+    const notice =
+      smsResult.provider && smsResult.error
+        ? `SMS gateway (${smsResult.provider}) returned: ${smsResult.error}. Using on-screen OTP so you can still sign in.`
+        : 'Real SMS is not connected yet. Add a valid FAST2SMS_API_KEY or TWILIO_* secrets to deliver SMS to phones.';
 
-    const smsPreview = `KRISHI-BANDHU: Your OTP for ${role.toUpperCase()} portal is ${otpCode}. Valid for 5 mins. (Preview Mode — no SMS gateway configured yet)`;
     res.json({
       success: true,
       deliveryMode: 'preview',
+      provider: smsResult.provider,
       expiresInSeconds: Math.floor(OTP_TTL_MS / 1000),
       smsPreview,
-      notice: 'Real SMS is not connected yet. Add FAST2SMS_API_KEY or TWILIO_* secrets to send OTPs to phones.',
+      notice,
     });
   });
 

@@ -583,13 +583,13 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-stone-800 bg-stone-950/80">
           <div className="flex items-center gap-3">
             <span className="flex h-3 w-3 relative">
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPlaying ? 'bg-emerald-400 opacity-75' : 'bg-amber-400 opacity-40'}`}></span>
-              <span className={`relative inline-flex rounded-full h-3 w-3 ${isPlaying ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPlaying ? 'bg-sky-400 opacity-75' : 'bg-amber-400 opacity-40'}`}></span>
+              <span className={`relative inline-flex rounded-full h-3 w-3 ${isPlaying ? 'bg-sky-500' : 'bg-amber-500'}`}></span>
             </span>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 flex-wrap">
                 <span>{currentLang === 'hi' ? 'किसान २-मिनट वीडियो प्रस्तुति (यथार्थवादी हिंदी आवाज़)' : currentLang === 'mr' ? 'शेतकरी २-मिनिटे व्हिडिओ सादरीकरण (आवाजासह)' : 'Farmer Express Presentation: 2-Minute Video Showcase'}</span>
-                <span className="text-[11px] font-semibold bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                <span className="text-[11px] font-semibold bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded-full border border-sky-500/30">
                   2:00 MIN HD
                 </span>
                 <span className="text-[11px] font-semibold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
@@ -606,7 +606,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
           <div className="flex items-center gap-2">
             <button
               onClick={handleDownloadVideoWebM}
-              className="hidden sm:flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition shadow-sm cursor-pointer"
+              className="hidden sm:flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition shadow-sm cursor-pointer"
               title="Download 2-minute video file (.webm)"
             >
               <Film className="w-3.5 h-3.5" />
@@ -632,7 +632,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
             {/* Top Badge & Slide Tracker */}
             <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">
                   {activeSlide.badge[currentLang] || activeSlide.badge.hi || activeSlide.badge.en}
                 </span>
                 <span className="text-xs text-stone-400 font-mono">
@@ -646,7 +646,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
                     onClick={() => handleSelectSlide(idx)}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
                       idx === currentSlideIndex
-                        ? 'w-7 bg-emerald-500'
+                        ? 'w-7 bg-sky-500'
                         : idx < currentSlideIndex
                         ? 'w-3 bg-stone-500'
                         : 'w-2 bg-stone-700 hover:bg-stone-600'
@@ -670,14 +670,14 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
               {activeSlide.highlights.map((h, i) => (
                 <div
                   key={i}
-                  className="bg-stone-900/90 border border-stone-700/50 p-4 rounded-xl flex flex-col justify-between hover:border-emerald-500/50 transition group"
+                  className="bg-stone-900/90 border border-stone-700/50 p-4 rounded-xl flex flex-col justify-between hover:border-sky-500/50 transition group"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold text-stone-300">
                       {h.label[currentLang] || h.label.hi || h.label.en}
                     </span>
                     {h.stat && (
-                      <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800">
+                      <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-sky-950/80 text-sky-400 border border-sky-800">
                         {h.stat}
                       </span>
                     )}
@@ -691,11 +691,11 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
 
             {/* Real Case Study / Field Calculation Box */}
             {activeSlide.caseStudy && (
-              <div className="bg-emerald-950/40 border border-emerald-600/40 rounded-xl p-4 sm:p-5 mb-5">
+              <div className="bg-sky-950/40 border border-sky-600/40 rounded-xl p-4 sm:p-5 mb-5">
                 <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-emerald-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    <Sparkles className="w-4 h-4 text-sky-400" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-sky-300">
                       {currentLang === 'hi' ? 'वास्तविक किसान परिणाम (केस स्टडी)' : currentLang === 'mr' ? 'प्रत्यक्ष शेतकरी अनुभव (केस स्टडी)' : 'Verified Field Impact / Real Farmer Case Study'}
                     </span>
                   </div>
@@ -704,21 +704,21 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm mt-3 pt-3 border-t border-emerald-800/40">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm mt-3 pt-3 border-t border-sky-800/40">
                   <div className="bg-stone-900/60 p-2.5 rounded-lg border border-red-900/30">
                     <span className="block text-[11px] text-red-400 font-semibold mb-1">
                       {currentLang === 'hi' ? 'पारंपरिक पुराना तरीका' : currentLang === 'mr' ? 'जुनी पद्धत' : 'Traditional Way'}
                     </span>
                     <span className="text-stone-300">{activeSlide.caseStudy.oldWay}</span>
                   </div>
-                  <div className="bg-stone-900/60 p-2.5 rounded-lg border border-emerald-900/40">
-                    <span className="block text-[11px] text-emerald-400 font-semibold mb-1">
+                  <div className="bg-stone-900/60 p-2.5 rounded-lg border border-sky-900/40">
+                    <span className="block text-[11px] text-sky-400 font-semibold mb-1">
                       {currentLang === 'hi' ? 'कृषि बंधु के साथ' : currentLang === 'mr' ? 'कृषी बंधू वापरून' : 'With Krishi Bandhu'}
                     </span>
                     <span className="text-stone-200">{activeSlide.caseStudy.newWay}</span>
                   </div>
-                  <div className="bg-emerald-900/50 p-2.5 rounded-lg border border-emerald-500/50 flex flex-col justify-center">
-                    <span className="block text-[11px] text-emerald-300 font-bold mb-1">
+                  <div className="bg-sky-900/50 p-2.5 rounded-lg border border-sky-500/50 flex flex-col justify-center">
+                    <span className="block text-[11px] text-sky-300 font-bold mb-1">
                       {currentLang === 'hi' ? 'शुद्ध अतिरिक्त बचत / मुनाफा' : currentLang === 'mr' ? 'निव्वळ जादा नफा' : 'Direct Extra Benefit'}
                     </span>
                     <span className="font-extrabold text-white text-sm">
@@ -731,13 +731,13 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
 
             {/* Video Subtitle & Voice Narration Caption */}
             <div className="bg-stone-950/90 border border-stone-800 p-3.5 sm:p-4 rounded-xl flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-600/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                <Volume2 className={`w-4 h-4 ${isSpeaking ? 'animate-pulse text-emerald-400' : 'text-stone-400'}`} />
+              <div className="w-8 h-8 rounded-lg bg-sky-600/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                <Volume2 className={`w-4 h-4 ${isSpeaking ? 'animate-pulse text-sky-400' : 'text-stone-400'}`} />
               </div>
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-1 flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-sky-400 uppercase tracking-wider">
                       {currentLang === 'hi' ? 'यथार्थवादी हिंदी वॉयस कमेंट्री' : currentLang === 'mr' ? 'मराठी / हिंदी ऑडिओ संवाद' : 'Realistic Voice Narration'}
                     </span>
                     <span className="text-[10px] bg-stone-800 text-stone-300 px-2 py-0.5 rounded-full border border-stone-700">
@@ -788,7 +788,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
             >
               {/* Completed bar */}
               <div
-                className="h-full bg-emerald-500 transition-all duration-300 relative"
+                className="h-full bg-sky-500 transition-all duration-300 relative"
                 style={{ width: `${(elapsedTotalSec / 120) * 100}%` }}
               />
 
@@ -810,7 +810,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
             <div className="flex items-center gap-2">
               <button
                 onClick={togglePlay}
-                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-md active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-md active:scale-95 cursor-pointer"
               >
                 {isPlaying ? (
                   <>
@@ -870,7 +870,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
                   onClick={() => handleSelectSlide(idx)}
                   className={`text-[11px] font-medium px-2.5 py-1 rounded-lg transition cursor-pointer ${
                     idx === currentSlideIndex
-                      ? 'bg-emerald-700 text-white font-bold'
+                      ? 'bg-sky-700 text-white font-bold'
                       : 'text-stone-400 hover:text-stone-200 hover:bg-stone-800'
                   }`}
                 >
@@ -885,7 +885,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
               <button
                 onClick={toggleMute}
                 className={`p-2 rounded-lg transition cursor-pointer flex items-center gap-1.5 text-xs ${
-                  isMuted ? 'text-stone-500 hover:text-stone-300' : 'text-emerald-400 hover:text-emerald-300 bg-emerald-950/40 border border-emerald-800/40'
+                  isMuted ? 'text-stone-500 hover:text-stone-300' : 'text-sky-400 hover:text-sky-300 bg-sky-950/40 border border-sky-800/40'
                 }`}
                 title={isMuted ? 'Unmute voice' : 'Mute voice'}
               >
@@ -925,7 +925,7 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
               {/* 1. Main Download Video (.webm) */}
               <button
                 onClick={handleDownloadVideoWebM}
-                className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-md cursor-pointer"
+                className="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-md cursor-pointer"
                 title="Download 2-minute playable video file (.webm)"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -961,8 +961,8 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
       {/* Video Generation Progress Modal Overlay */}
       {isExportingVideo && (
         <div className="fixed inset-0 z-60 bg-black/80 flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-emerald-500/50 rounded-2xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/40">
+          <div className="bg-stone-900 border border-sky-500/50 rounded-2xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
+            <div className="w-12 h-12 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center mx-auto border border-sky-500/40">
               <Film className="w-6 h-6 animate-pulse" />
             </div>
             
@@ -976,14 +976,14 @@ export const FarmerPresentationModal: React.FC<FarmerPresentationModalProps> = (
 
             <div className="w-full bg-stone-800 h-3 rounded-full overflow-hidden">
               <div
-                className="bg-gradient-to-r from-emerald-500 to-amber-500 h-full transition-all duration-200"
+                className="bg-gradient-to-r from-sky-500 to-amber-500 h-full transition-all duration-200"
                 style={{ width: `${exportProgress}%` }}
               />
             </div>
 
             <div className="flex items-center justify-between text-xs font-mono text-stone-400">
               <span>HD 1280x720</span>
-              <span className="font-bold text-emerald-400">{exportProgress}%</span>
+              <span className="font-bold text-sky-400">{exportProgress}%</span>
               <span>WebM / Audio</span>
             </div>
 

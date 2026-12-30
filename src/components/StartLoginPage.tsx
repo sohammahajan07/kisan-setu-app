@@ -85,6 +85,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
   // OTP state
   const [enteredOtp, setEnteredOtp] = useState('');
   const [smsBanner, setSmsBanner] = useState<string | null>(null);
+  const [smsNotice, setSmsNotice] = useState<string | null>(null);
   const [otpDeliveryMode, setOtpDeliveryMode] = useState<'sms' | 'preview' | null>(null);
   const [demoExtractedOtp, setDemoExtractedOtp] = useState<string | null>(null);
   const [countdown, setCountdown] = useState(0);
@@ -208,12 +209,14 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
       if (data.deliveryMode === 'sms') {
         setOtpDeliveryMode('sms');
         setSmsBanner(data.message || `OTP sent via SMS to ${phone}. Please check your phone messages.`);
+        setSmsNotice(null);
         setDemoExtractedOtp(null);
       } else {
         const preview = String(data.smsPreview || '');
         const otpMatch = preview.match(/\b(\d{4})\b/);
         setOtpDeliveryMode('preview');
         setSmsBanner(preview);
+        setSmsNotice(typeof data.notice === 'string' ? data.notice : null);
         setDemoExtractedOtp(otpMatch ? otpMatch[1] : null);
       }
       setStep('otp');
@@ -521,28 +524,28 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
       className={`min-h-screen flex flex-col font-sans transition-colors duration-200 ${
         currentTheme === 'dark'
           ? 'dark bg-stone-950 text-stone-100'
-          : 'bg-gradient-to-b from-emerald-50/80 via-stone-50 to-stone-100/70 text-stone-900'
+          : 'bg-gradient-to-b from-sky-50/80 via-stone-50 to-stone-100/70 text-stone-900'
       }`}
     >
       {/* Top Sticky Bar */}
       <header className="sticky top-0 z-30 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-xs shrink-0">
-              <Sprout className="w-5 h-5 text-emerald-200" />
+            <div className="w-9 h-9 rounded-xl bg-sky-700 text-white flex items-center justify-center shadow-xs shrink-0">
+              <Sprout className="w-5 h-5 text-sky-200" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-base sm:text-lg font-black tracking-tight text-stone-900 dark:text-white truncate">
                   {currentLang === 'hi' ? (
-                    <>कृषि<span className="text-emerald-700 dark:text-emerald-400"> बंधु</span></>
+                    <>कृषि<span className="text-sky-700 dark:text-sky-400"> बंधु</span></>
                   ) : currentLang === 'mr' ? (
-                    <>कृषी<span className="text-emerald-700 dark:text-emerald-400"> बंधू</span></>
+                    <>कृषी<span className="text-sky-700 dark:text-sky-400"> बंधू</span></>
                   ) : (
-                    <>Krishi<span className="text-emerald-700 dark:text-emerald-400">Bandhu</span></>
+                    <>Krishi<span className="text-sky-700 dark:text-sky-400">Bandhu</span></>
                   )}
                 </span>
-                <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-1.5 py-0.5 rounded">
+                <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 px-1.5 py-0.5 rounded">
                   APMC Maharashtra
                 </span>
               </div>
@@ -570,7 +573,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
             <button
               type="button"
               onClick={() => scrollToSection('login-section')}
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-bold transition cursor-pointer shadow-2xs"
             >
               <Lock className="w-3 h-3" />
               <span>
@@ -598,8 +601,8 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             {/* Left: Description, Founder, CTAs */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 px-3 py-1 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider bg-sky-100 dark:bg-sky-950/90 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-700 px-3 py-1 rounded-full">
+                <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
                 <span>
                   {currentLang === 'hi'
                     ? `${totalYards} महाराष्ट्र APMC मंडियां · ${liveRatesCount}+ लाइव भाव`
@@ -630,7 +633,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                 <button
                   type="button"
                   onClick={() => scrollToSection('login-section')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition cursor-pointer active:scale-98"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm shadow-md transition cursor-pointer active:scale-98"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>
@@ -660,7 +663,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
               </div>
 
               {/* Founder Showcase Card */}
-              <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-900 text-white rounded-2xl p-4 sm:p-5 border border-emerald-700/60 shadow-lg max-w-2xl">
+              <div className="bg-gradient-to-r from-sky-950 via-blue-950 to-stone-900 text-white rounded-2xl p-4 sm:p-5 border border-sky-700/60 shadow-lg max-w-2xl">
                 <div className="flex items-center gap-3.5 sm:gap-4">
                   <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-stone-950 font-black text-lg sm:text-xl flex items-center justify-center shadow-md shrink-0 ring-2 ring-amber-300/60">
                     SM
@@ -671,14 +674,14 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                         <Award className="w-3 h-3" />
                         <span>{founderLabel} & Publisher</span>
                       </span>
-                      <span className="text-[11px] text-emerald-300 font-semibold">
+                      <span className="text-[11px] text-sky-300 font-semibold">
                         Krishi Bandhu
                       </span>
                     </div>
                     <h2 className="text-lg sm:text-xl font-black tracking-tight text-white mt-1">
                       {founderDisplayName}
                     </h2>
-                    <p className="text-[11px] sm:text-xs text-emerald-100/85 mt-0.5 leading-snug">
+                    <p className="text-[11px] sm:text-xs text-sky-100/85 mt-0.5 leading-snug">
                       {currentLang === 'hi'
                         ? 'पारदर्शी मंडी भाव, सुरक्षित व्यापार और हर नए व्यापारी की व्यक्तिगत पुष्टि।'
                         : currentLang === 'mr'
@@ -692,7 +695,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
               {/* 3-Step Login Flow Preview */}
               <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl pt-1">
                 <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-2.5 sm:p-3">
-                  <span className="inline-flex w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-black items-center justify-center mb-1.5">
+                  <span className="inline-flex w-6 h-6 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-[11px] font-black items-center justify-center mb-1.5">
                     1
                   </span>
                   <strong className="block text-[11px] sm:text-xs text-stone-900 dark:text-white leading-tight">
@@ -703,7 +706,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                   </span>
                 </div>
                 <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-2.5 sm:p-3">
-                  <span className="inline-flex w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-black items-center justify-center mb-1.5">
+                  <span className="inline-flex w-6 h-6 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-[11px] font-black items-center justify-center mb-1.5">
                     2
                   </span>
                   <strong className="block text-[11px] sm:text-xs text-stone-900 dark:text-white leading-tight">
@@ -731,10 +734,10 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
             <div id="login-section" className="lg:col-span-5 scroll-mt-20">
               <div className="bg-white dark:bg-stone-900 rounded-3xl shadow-xl border border-stone-200 dark:border-stone-800 overflow-hidden">
                 {/* Card Header */}
-                <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white px-5 py-4 flex items-center justify-between gap-2">
+                <div className="bg-gradient-to-r from-sky-900 via-sky-800 to-blue-900 text-white px-5 py-4 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-                      <Lock className="w-5 h-5 text-emerald-200" />
+                      <Lock className="w-5 h-5 text-sky-200" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-base sm:text-lg font-bold tracking-tight truncate">
@@ -744,7 +747,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                           ? 'नोंदणी व OTP लॉगिन'
                           : 'Details & OTP Sign In'}
                       </h2>
-                      <p className="text-[11px] text-emerald-200 truncate">
+                      <p className="text-[11px] text-sky-200 truncate">
                         {step === 'details'
                           ? currentLang === 'hi'
                             ? 'चरण 1/2: पहले अपनी जानकारी भरें'
@@ -771,8 +774,8 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                   <div
                     className={`py-2 text-center border-b-2 transition ${
                       step === 'details'
-                        ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                        : 'border-emerald-500/40 text-stone-500 dark:text-stone-400'
+                        ? 'border-sky-600 text-sky-700 dark:text-sky-400'
+                        : 'border-sky-500/40 text-stone-500 dark:text-stone-400'
                     }`}
                   >
                     1. Details
@@ -780,9 +783,9 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                   <div
                     className={`py-2 text-center border-b-2 transition ${
                       step === 'otp'
-                        ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
+                        ? 'border-sky-600 text-sky-700 dark:text-sky-400'
                         : step === 'pending'
-                        ? 'border-emerald-500/40 text-stone-500 dark:text-stone-400'
+                        ? 'border-sky-500/40 text-stone-500 dark:text-stone-400'
                         : 'border-transparent text-stone-400'
                     }`}
                   >
@@ -801,7 +804,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
 
                 {/* SMS Delivery Status / Preview Banner */}
                 {smsBanner && step === 'otp' && (
-                  <div className={`${otpDeliveryMode === 'sms' ? 'bg-emerald-900 border-emerald-600/60' : 'bg-emerald-950 border-amber-500/50'} text-white px-4 py-3 border-b flex items-start justify-between gap-2 text-xs`}>
+                  <div className={`${otpDeliveryMode === 'sms' ? 'bg-sky-900 border-sky-600/60' : 'bg-sky-950 border-amber-500/50'} text-white px-4 py-3 border-b flex items-start justify-between gap-2 text-xs`}>
                     <div className="flex items-start gap-2 min-w-0">
                       <MessageSquare className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                       <div className="min-w-0 space-y-0.5">
@@ -810,9 +813,14 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                             ? 'SMS Sent to Your Phone'
                             : 'Preview Mode · SMS Gateway Not Connected'}
                         </span>
-                        <span className="font-mono text-emerald-100 text-[11px] break-words block">
+                        <span className="font-mono text-sky-100 text-[11px] break-words block">
                           {smsBanner}
                         </span>
+                        {smsNotice && otpDeliveryMode === 'preview' && (
+                          <span className="text-[10px] text-amber-200/90 block leading-snug">
+                            {smsNotice}
+                          </span>
+                        )}
                       </div>
                     </div>
                     {demoExtractedOtp && otpDeliveryMode === 'preview' && (
@@ -844,11 +852,11 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                           onClick={() => handleRoleSelect('farmer')}
                           className={`p-2.5 rounded-xl border text-center transition flex flex-col items-center gap-1 cursor-pointer ${
                             selectedRole === 'farmer'
-                              ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/30 font-bold'
+                              ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/70 text-sky-900 dark:text-sky-200 ring-2 ring-sky-500/30 font-bold'
                               : 'border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/40 text-stone-600 dark:text-stone-400'
                           }`}
                         >
-                          <Sprout className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                          <Sprout className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                           <span className="text-[11px] font-bold">
                             {currentLang === 'hi' ? 'किसान' : currentLang === 'mr' ? 'शेतकरी' : 'Farmer'}
                           </span>
@@ -872,11 +880,11 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                           onClick={() => handleRoleSelect('apmc')}
                           className={`p-2.5 rounded-xl border text-center transition flex flex-col items-center gap-1 cursor-pointer ${
                             selectedRole === 'apmc'
-                              ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/30 font-bold'
+                              ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/70 text-sky-900 dark:text-sky-200 ring-2 ring-sky-500/30 font-bold'
                               : 'border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/40 text-stone-600 dark:text-stone-400'
                           }`}
                         >
-                          <Building2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                          <Building2 className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                           <span className="text-[11px] font-bold">APMC</span>
                         </button>
                       </div>
@@ -914,7 +922,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                               resetFormErrors();
                             }}
                             placeholder={selectedRole === 'vendor' ? 'Contact person name' : 'e.g. Ramesh Patil'}
-                            className="w-full px-3 py-2 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-950 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                            className="w-full px-3 py-2 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-950 focus:ring-2 focus:ring-sky-600 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -931,7 +939,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                                 resetFormErrors();
                               }}
                               placeholder="+91 98XXX XXXXX"
-                              className="w-full px-3 py-2 pr-8 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-950 font-mono font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                              className="w-full px-3 py-2 pr-8 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-950 font-mono font-semibold focus:ring-2 focus:ring-sky-600 focus:outline-none"
                             />
                             <Phone className="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-2.5" />
                           </div>
@@ -956,7 +964,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                               resetFormErrors();
                             }}
                             placeholder="e.g. Niphad, Nashik"
-                            className="w-full px-3 py-2 pr-8 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-950 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                            className="w-full px-3 py-2 pr-8 border border-stone-300 dark:border-stone-700 rounded-xl bg-white dark:bg-stone-950 focus:ring-2 focus:ring-sky-600 focus:outline-none"
                           />
                           <MapPin className="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-2.5" />
                         </div>
@@ -1136,7 +1144,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={handleRequestOtp}
-                        className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                        className="w-full py-3 bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                       >
                         <KeyRound className="w-4 h-4" />
                         <span>
@@ -1156,7 +1164,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowDemoPicker((v) => !v)}
-                          className="w-full flex items-center justify-between text-[11px] font-semibold text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-400 py-1 cursor-pointer"
+                          className="w-full flex items-center justify-between text-[11px] font-semibold text-stone-500 dark:text-stone-400 hover:text-sky-700 dark:hover:text-sky-400 py-1 cursor-pointer"
                         >
                           <span>
                             {selectedRole === 'vendor'
@@ -1176,7 +1184,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                                 key={demo.id}
                                 type="button"
                                 onClick={() => handleFillDemoProfile(demo)}
-                                className="w-full flex items-center justify-between p-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/50 hover:border-emerald-500 text-left transition cursor-pointer"
+                                className="w-full flex items-center justify-between p-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/50 hover:border-sky-500 text-left transition cursor-pointer"
                               >
                                 <div className="min-w-0">
                                   <span className="block font-bold text-stone-900 dark:text-white truncate">
@@ -1186,7 +1194,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                                     {demo.organization} · {demo.phone}
                                   </span>
                                 </div>
-                                <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 shrink-0">
+                                <span className="text-[10px] font-bold text-sky-700 dark:text-sky-400 shrink-0">
                                   Fill
                                 </span>
                               </button>
@@ -1200,8 +1208,8 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                   {/* STEP 2: Server-Verified 4-Digit OTP */}
                   {step === 'otp' && (
                     <form onSubmit={handleVerifyOtp} className="space-y-4">
-                      <div className="bg-emerald-50 dark:bg-emerald-950/50 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800 text-center space-y-2">
-                        <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">
+                      <div className="bg-sky-50 dark:bg-sky-950/50 p-4 rounded-2xl border border-sky-300 dark:border-sky-800 text-center space-y-2">
+                        <span className="text-[11px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider block">
                           {currentLang === 'hi'
                             ? '4-अंकीय OTP दर्ज करें'
                             : currentLang === 'mr'
@@ -1224,7 +1232,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                               setEnteredOtp(e.target.value.replace(/\D/g, ''));
                               resetFormErrors();
                             }}
-                            className="w-48 text-center tracking-[0.8em] text-2xl font-black font-mono py-2.5 px-3 bg-white dark:bg-stone-950 border-2 border-emerald-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                            className="w-48 text-center tracking-[0.8em] text-2xl font-black font-mono py-2.5 px-3 bg-white dark:bg-stone-950 border-2 border-sky-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400"
                           />
                         </div>
                         <div className="flex items-center justify-center text-[11px] text-stone-500 dark:text-stone-400">
@@ -1234,7 +1242,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                             <button
                               type="button"
                               onClick={handleRequestOtp}
-                              className="text-emerald-700 dark:text-emerald-400 font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                              className="text-sky-700 dark:text-sky-400 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                             >
                               <RefreshCw className="w-3 h-3" />
                               <span>Resend OTP</span>
@@ -1265,9 +1273,9 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                         <button
                           type="submit"
                           disabled={isBusy}
-                          className="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+                          className="flex-1 py-2.5 bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2"
                         >
-                          <ShieldCheck className="w-4 h-4 text-emerald-200" />
+                          <ShieldCheck className="w-4 h-4 text-sky-200" />
                           <span>
                             {isBusy
                               ? 'Verifying...'
@@ -1358,7 +1366,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                           type="button"
                           disabled={isBusy}
                           onClick={handleCheckApprovalStatus}
-                          className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold flex items-center justify-center gap-2 cursor-pointer transition"
+                          className="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold flex items-center justify-center gap-2 cursor-pointer transition"
                         >
                           <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
                           <span>Check Approval Status</span>
@@ -1414,7 +1422,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
         >
           <div className="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-8">
             <div className="max-w-2xl space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                 {currentLang === 'hi'
                   ? 'प्लेटफ़ॉर्म विशेषताएं'
                   : currentLang === 'mr'
@@ -1438,7 +1446,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                     key={idx}
                     className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 space-y-2.5 shadow-2xs hover:shadow-md transition"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-400 flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-sm sm:text-base font-bold text-stone-900 dark:text-white">
@@ -1488,7 +1496,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                           ? 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400'
                           : group.accent === 'sky'
                           ? 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-400'
-                          : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400'
+                          : 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-400'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -1500,7 +1508,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                   <ul className="space-y-2.5 text-xs sm:text-sm text-stone-600 dark:text-stone-300">
                     {group.points.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -1511,7 +1519,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
           </div>
 
           {/* Bottom CTA */}
-          <div className="rounded-3xl bg-gradient-to-r from-emerald-900 via-teal-900 to-stone-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+          <div className="rounded-3xl bg-gradient-to-r from-sky-900 via-blue-900 to-stone-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
             <div className="space-y-1">
               <h3 className="text-lg sm:text-xl font-black tracking-tight">
                 {currentLang === 'hi'
@@ -1520,7 +1528,7 @@ export const StartLoginPage: React.FC<StartLoginPageProps> = ({
                   ? 'आजच कृषी बंधू मध्ये सामील व्हा'
                   : 'Ready to Trade Safely on Krishi Bandhu?'}
               </h3>
-              <p className="text-xs sm:text-sm text-emerald-100/85">
+              <p className="text-xs sm:text-sm text-sky-100/85">
                 {founderLabel}: <strong>{founderDisplayName}</strong> · APMC Maharashtra Direct Mandi Network
               </p>
             </div>

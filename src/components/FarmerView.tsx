@@ -131,20 +131,20 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
     <div className="space-y-4 sm:space-y-6">
       
       {/* 1. Account Status & Quick Profile Bar */}
-      <div className="bg-emerald-950 text-white p-3 sm:p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 shadow-xs">
+      <div className="bg-sky-950 text-white p-3 sm:p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
             {currentUser.name.slice(0, 2).toUpperCase()}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm">{currentUser.name}</span>
-              <span className="bg-emerald-800 text-emerald-200 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-300" />
+              <span className="bg-sky-800 text-sky-200 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-sky-300" />
                 <span>{t.farmerRole}</span>
               </span>
             </div>
-            <p className="text-xs text-emerald-200/90">
+            <p className="text-xs text-sky-200/90">
               {currentUser.organization || 'Farmer'} · {currentUser.location} · {currentUser.phone}
             </p>
           </div>
@@ -152,7 +152,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
         {/* Quick Demo Switcher for fast verification */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs shrink-0 pb-0.5">
-          <span className="text-[11px] text-emerald-300 font-medium mr-1 hidden sm:inline">
+          <span className="text-[11px] text-sky-300 font-medium mr-1 hidden sm:inline">
             {currentLang === 'hi' ? 'त्वरित किसान खाता:' : currentLang === 'mr' ? 'शेतकरी प्रोफाईल:' : 'Farmer Profile:'}
           </span>
           {DEMO_USERS.filter((u) => u.role === 'farmer').map((farmerUser) => (
@@ -161,8 +161,8 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
               onClick={() => onSwitchUser && onSwitchUser(farmerUser)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                 currentUser.id === farmerUser.id
-                  ? 'bg-white text-emerald-950 font-bold'
-                  : 'bg-emerald-900/80 text-emerald-200 hover:bg-emerald-800'
+                  ? 'bg-white text-sky-950 font-bold'
+                  : 'bg-sky-900/80 text-sky-200 hover:bg-sky-800'
               }`}
             >
               {farmerUser.name.split(' ')[0]}
@@ -171,7 +171,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
           {onOpenLoginModal && (
             <button
               onClick={() => onOpenLoginModal('farmer')}
-              className="px-2.5 py-1 bg-emerald-900/80 hover:bg-emerald-800 text-emerald-300 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border border-emerald-700/60"
+              className="px-2.5 py-1 bg-sky-900/80 hover:bg-sky-800 text-sky-300 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border border-sky-700/60"
             >
               {currentLang === 'hi' ? '+ नया लॉगिन' : currentLang === 'mr' ? '+ नवीन लॉगिन' : '+ Login'}
             </button>
@@ -180,15 +180,15 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       </div>
 
       {/* Top Banner / Farmer Welcome */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
+      <div className="bg-gradient-to-r from-sky-900 via-sky-800 to-blue-900 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              <span className="text-xs font-semibold uppercase tracking-wider text-sky-300">
                 {t.farmerRole}
               </span>
-              <span className="text-[11px] bg-emerald-700/60 text-emerald-100 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-300" />
+              <span className="text-[11px] bg-sky-700/60 text-sky-100 px-2 py-0.5 rounded-full border border-sky-500/30 flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-sky-300" />
                 <span>{t.verifiedUser}</span>
               </span>
             </div>
@@ -199,7 +199,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                 ? 'प्रमाणित व्यापाऱ्यांना थेट भाजीपाला विका'
                 : 'Sell Vegetables Directly with Quality Verification'}
             </h2>
-            <p className="text-[11px] sm:text-xs text-emerald-100/85 max-w-2xl leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-sky-100/85 max-w-2xl leading-relaxed">
               {currentLang === 'hi'
                 ? 'गोपनीयता सुरक्षित प्रणाली: व्यापारियों को फोन और खेत का पता तभी मिलेगा जब आप पूछताछ (Enquiry) स्वीकार करेंगे। ऐसे ही आप व्यापारियों की मांग के लिए संपर्क पूछ सकते हैं।'
                 : currentLang === 'mr'
@@ -223,40 +223,40 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             )}
             <button
               onClick={onOpenSellModal}
-              className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 bg-white text-emerald-900 hover:bg-emerald-50 px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
+              className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 bg-white text-sky-900 hover:bg-sky-50 px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
             >
-              <Plus className="w-4 h-4 text-emerald-700 shrink-0" />
+              <Plus className="w-4 h-4 text-sky-700 shrink-0" />
               <span className="truncate">{t.sellProduce}</span>
             </button>
           </div>
         </div>
 
         {/* Quick KPI stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-emerald-700/50 text-xs">
-          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">{t.activeListings}</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-sky-700/50 text-xs">
+          <div className="bg-sky-950/40 p-2.5 sm:p-3 rounded-xl border border-sky-700/40">
+            <span className="text-sky-300/80 block text-[10px] sm:text-[11px]">{t.activeListings}</span>
             <span className="text-base sm:text-xl font-bold text-white">{listings.length} Lots</span>
           </div>
-          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">{t.quantity}</span>
+          <div className="bg-sky-950/40 p-2.5 sm:p-3 rounded-xl border border-sky-700/40">
+            <span className="text-sky-300/80 block text-[10px] sm:text-[11px]">{t.quantity}</span>
             <span className="text-base sm:text-xl font-bold text-white">{(totalVolumeKg / 100).toFixed(1)} Qtl</span>
           </div>
-          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">
+          <div className="bg-sky-950/40 p-2.5 sm:p-3 rounded-xl border border-sky-700/40">
+            <span className="text-sky-300/80 block text-[10px] sm:text-[11px]">
               {currentLang === 'hi' ? 'संपर्क पूछताछ' : currentLang === 'mr' ? 'चौकशी विनंत्या' : 'Contact Enquiries'}
             </span>
             <span className="text-base sm:text-xl font-bold text-amber-300">
               {incomingEnquiries.length} {pendingIncomingCount > 0 && <span className="text-xs sm:text-sm">({pendingIncomingCount})</span>}
             </span>
           </div>
-          <div className="bg-emerald-950/40 p-2.5 sm:p-3 rounded-xl border border-emerald-700/40">
-            <span className="text-emerald-300/80 block text-[10px] sm:text-[11px]">{t.mandiBenchmark}</span>
-            <span className="text-base sm:text-xl font-bold text-emerald-300">₹{mandiRates[0]?.modalPricePerKg || 27}/kg</span>
+          <div className="bg-sky-950/40 p-2.5 sm:p-3 rounded-xl border border-sky-700/40">
+            <span className="text-sky-300/80 block text-[10px] sm:text-[11px]">{t.mandiBenchmark}</span>
+            <span className="text-base sm:text-xl font-bold text-sky-300">₹{mandiRates[0]?.modalPricePerKg || 27}/kg</span>
           </div>
         </div>
 
         {/* AI Best Financial & Transportation Deal Banner */}
-        <div className="mt-3 sm:mt-4 bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 p-3 sm:p-4 rounded-2xl border border-amber-400/40 text-xs text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4">
+        <div className="mt-3 sm:mt-4 bg-gradient-to-r from-sky-950 via-blue-950 to-stone-950 p-3 sm:p-4 rounded-2xl border border-amber-400/40 text-xs text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
               <Trophy className="w-5 h-5 fill-stone-950 text-stone-950" />
@@ -266,20 +266,20 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                 <span className="bg-amber-400 text-stone-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
                   {currentLang === 'hi' ? 'सर्वोत्तम डील मैच' : currentLang === 'mr' ? 'सर्वोत्तम डील मॅच' : '#1 Optimal Deal Match'}
                 </span>
-                <span className="text-emerald-200 font-bold text-xs">
+                <span className="text-sky-200 font-bold text-xs">
                   {primaryBestDeal.commodityName} ({primaryBestDeal.quantityKg} kg)
                 </span>
-                <span className="bg-emerald-800 text-emerald-200 text-[10px] px-1.5 py-0.2 rounded font-mono">
+                <span className="bg-sky-800 text-sky-200 text-[10px] px-1.5 py-0.2 rounded font-mono">
                   Score: {primaryBestDeal.overallScore}/100
                 </span>
               </div>
-              <p className="text-emerald-100 text-xs font-semibold leading-relaxed">
+              <p className="text-sky-100 text-xs font-semibold leading-relaxed">
                 <span className="text-amber-300 font-bold">
                   {currentLang === 'hi' ? 'वित्तीय + परिवहन कॉम्बो:' : currentLang === 'mr' ? 'आर्थिक + वाहतूक कॉम्बो:' : 'Financial + Transport Combo:'}
                 </span>{' '}
                 {primaryBestDeal.financialChannel.channelName} (₹{primaryBestDeal.financialChannel.grossPricePerKg}/kg) + {primaryBestDeal.transportChannel.vehicleType}
               </p>
-              <p className="text-[11px] text-emerald-100/90 leading-relaxed bg-black/25 p-2 rounded-xl border border-white/10">
+              <p className="text-[11px] text-sky-100/90 leading-relaxed bg-black/25 p-2 rounded-xl border border-white/10">
                 💡 <strong>{currentLang === 'hi' ? 'सलाह:' : currentLang === 'mr' ? 'सल्ला:' : 'Advice:'}</strong>{' '}
                 {currentLang === 'hi'
                   ? primaryBestDeal.summaryExplanationHi
@@ -288,13 +288,13 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                   : primaryBestDeal.summaryExplanationEn}
               </p>
               <div className="flex items-center gap-3 text-[11px] text-stone-300 pt-0.5 flex-wrap">
-                <span className="text-white font-bold bg-emerald-900/80 px-2 py-0.5 rounded border border-emerald-600/50">
+                <span className="text-white font-bold bg-sky-900/80 px-2 py-0.5 rounded border border-sky-600/50">
                   {currentLang === 'hi' ? 'जेब में शुद्ध मुनाफा:' : currentLang === 'mr' ? 'हातात निव्वळ नफा:' : 'Net In Pocket:'} ₹{primaryBestDeal.netTakeHomeCash.toLocaleString('en-IN')} (₹{primaryBestDeal.netRealizationPerKg}/kg)
                 </span>
                 <span className="text-amber-300 font-bold">
                   +{currentLang === 'hi' ? 'अतिरिक्त लाभ' : currentLang === 'mr' ? 'जास्तीचा नफा' : 'Extra Cash'}: +₹{primaryBestDeal.extraProfitGained.toLocaleString('en-IN')} (+{primaryBestDeal.extraProfitPercent}%)
                 </span>
-                <span className="text-teal-300 font-bold">
+                <span className="text-blue-300 font-bold">
                   {currentLang === 'hi' ? 'भाड़े में बचत:' : currentLang === 'mr' ? 'भाड्यात बचत:' : 'Freight Saved:'} ₹{primaryBestDeal.transportSavings.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -318,14 +318,14 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       </div>
 
       {/* 2-Minute Playable Video Showcase & Download Banner */}
-      <div className="bg-gradient-to-r from-stone-900 via-emerald-950 to-stone-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg text-white flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-stone-900 via-sky-950 to-stone-900 border border-sky-500/40 rounded-2xl p-4 sm:p-5 shadow-lg text-white flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 shadow-inner">
-            <Film className="w-6 h-6 text-emerald-400 animate-pulse" />
+          <div className="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0 shadow-inner">
+            <Film className="w-6 h-6 text-sky-400 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="text-[11px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md">
+              <span className="text-[11px] font-black uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded-md">
                 {currentLang === 'hi' ? '२-मिनट वीडियो गाइड' : currentLang === 'mr' ? '२-मिनिटे व्हिडिओ मार्गदर्शक' : '2-Min Video Guide'}
               </span>
               <span className="text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-md flex items-center gap-1">
@@ -354,7 +354,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap w-full md:w-auto justify-end">
           <button
             onClick={() => setActiveTab('video')}
-            className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-md cursor-pointer active:scale-95"
+            className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-md cursor-pointer active:scale-95"
           >
             <Play className="w-3.5 h-3.5 fill-white" />
             <span>{currentLang === 'hi' ? 'वीडियो देखें (Watch Video)' : currentLang === 'mr' ? 'व्हिडिओ पहा' : 'Play Video'}</span>
@@ -379,7 +379,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             onClick={() => setActiveTab('listings')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'listings'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -391,7 +391,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             onClick={() => setActiveTab('enquiries')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'enquiries'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -408,7 +408,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             onClick={() => setActiveTab('mandi')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'mandi'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -421,11 +421,11 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             onClick={() => setActiveTab('transport')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer ${
               activeTab === 'transport'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 font-bold'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300 font-bold'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
-            <Truck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Truck className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
             <span className="sm:hidden">{currentLang === 'hi' ? 'परिवहन' : currentLang === 'mr' ? 'वाहतूक' : 'Transport'}</span>
             <span className="hidden sm:inline">{t.transportDeals}</span>
             <span className="bg-amber-400 text-stone-950 text-[9px] sm:text-[10px] font-black px-1.5 py-0.2 rounded-full shadow-2xs">
@@ -437,7 +437,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             onClick={() => setActiveTab('requirements')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
               activeTab === 'requirements'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -468,7 +468,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
             onClick={() => setActiveTab('video')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1 cursor-pointer ${
               activeTab === 'video'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 font-extrabold bg-emerald-50/50 dark:bg-emerald-950/40 rounded-t-lg'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300 font-extrabold bg-sky-50/50 dark:bg-sky-950/40 rounded-t-lg'
                 : 'border-transparent text-amber-700 dark:text-amber-400 hover:text-amber-800'
             }`}
           >
@@ -481,7 +481,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
         <button
           onClick={onOpenSellModal}
-          className="hidden sm:flex text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline items-center gap-1 mb-2 shrink-0 cursor-pointer"
+          className="hidden sm:flex text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline items-center gap-1 mb-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t.sellProduce}</span>
@@ -500,7 +500,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
               </p>
               <button
                 onClick={onOpenSellModal}
-                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-xs cursor-pointer"
+                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 bg-sky-700 text-white rounded-xl text-xs font-semibold shadow-xs cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{t.sellProduce}</span>
@@ -535,11 +535,11 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
                         {/* Top Quality Badge */}
                         <div className="relative z-10 flex items-center justify-between">
-                          <span className="bg-emerald-800 text-emerald-100 text-xs font-bold px-2.5 py-1 rounded-md shadow-xs">
+                          <span className="bg-sky-800 text-sky-100 text-xs font-bold px-2.5 py-1 rounded-md shadow-xs">
                             {listing.qualityGrade}
                           </span>
                           <span className="bg-stone-900/80 text-white text-xs font-semibold px-2 py-0.5 rounded backdrop-blur-xs flex items-center gap-1">
-                            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
                             <span>{listing.qualityMetrics.freshnessScore}% Fresh</span>
                           </span>
                         </div>
@@ -551,7 +551,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                               <span>Uniformity: {listing.qualityMetrics.uniformityScore}%</span>
                               <span>Defect-Free: {listing.qualityMetrics.defectFreeScore}%</span>
                             </div>
-                            <p className="text-[10px] text-emerald-300 italic truncate">
+                            <p className="text-[10px] text-sky-300 italic truncate">
                               {listing.qualityMetrics.aiVerificationNotes}
                             </p>
                           </div>
@@ -588,7 +588,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                             <div className="text-left sm:text-right shrink-0">
                               <span className="text-[10px] text-stone-500 uppercase font-semibold block">{t.expectedPrice}</span>
                               <div className="flex items-baseline gap-1 sm:justify-end">
-                                <span className="text-2xl font-black text-emerald-800">₹{listing.expectedPricePerKg}</span>
+                                <span className="text-2xl font-black text-sky-800">₹{listing.expectedPricePerKg}</span>
                                 <span className="text-xs text-stone-500">/kg</span>
                               </div>
                             </div>
@@ -610,14 +610,14 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
                             <div className="bg-stone-50 p-2.5 rounded-xl border border-stone-100">
                               <span className="text-stone-500 text-[10px] uppercase font-semibold block">Incoming Bids</span>
-                              <strong className="text-sm text-emerald-700">{listingBids.length} Offers</strong>
+                              <strong className="text-sm text-sky-700">{listingBids.length} Offers</strong>
                             </div>
 
                             <div className="bg-stone-50 p-2.5 rounded-xl border border-stone-100">
                               <span className="text-stone-500 text-[10px] uppercase font-semibold block">Privacy Shield</span>
                               <strong className="text-sm text-stone-700 flex items-center gap-1">
                                 {lotApprovedEnquiry ? (
-                                  <span className="text-emerald-700 font-bold flex items-center gap-1">
+                                  <span className="text-sky-700 font-bold flex items-center gap-1">
                                     <Unlock className="w-3 h-3" />
                                     <span>Shared</span>
                                   </span>
@@ -635,34 +635,34 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                           {matchingRate && (() => {
                             const pred = matchingRate.prediction || generateRatePrediction(matchingRate);
                             return (
-                              <div className="bg-emerald-50/90 dark:bg-stone-800 border-2 border-emerald-300 dark:border-emerald-600/70 rounded-xl p-3 my-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs shadow-xs">
+                              <div className="bg-sky-50/90 dark:bg-stone-800 border-2 border-sky-300 dark:border-sky-600/70 rounded-xl p-3 my-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs shadow-xs">
                                 <div className="flex items-start gap-2">
-                                  <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
+                                  <Sparkles className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
                                   <div>
                                     <div className="flex items-center gap-1.5 flex-wrap">
                                       <span className="font-black text-stone-900 dark:text-white text-xs">
                                         7D Forecast:{' '}
-                                        <span className="text-emerald-700 dark:text-emerald-300 font-black">
+                                        <span className="text-sky-700 dark:text-sky-300 font-black">
                                           ₹{pred.predictedModal7Day}/kg
                                         </span>{' '}
                                         ({pred.trendOutlook}{' '}
-                                        <span className={pred.expectedChange7DayPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
+                                        <span className={pred.expectedChange7DayPercent >= 0 ? 'text-sky-700 dark:text-sky-300 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
                                           {pred.expectedChange7DayPercent >= 0 ? '+' : ''}{pred.expectedChange7DayPercent}%
                                         </span>)
                                       </span>
-                                      <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-1.5 py-0.2 rounded font-bold">
+                                      <span className="text-[10px] bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 px-1.5 py-0.2 rounded font-bold">
                                         Confidence: {pred.confidenceScorePercent}%
                                       </span>
                                     </div>
                                     <span className="text-[11px] text-stone-800 dark:text-stone-200 block mt-1 font-medium">
-                                      💡 <strong className="text-emerald-800 dark:text-emerald-300 font-bold">{currentLang === 'hi' ? 'सलाह:' : currentLang === 'mr' ? 'सल्ला:' : 'Advice:'}</strong> {getFarmerAdvice(pred, currentLang)}
+                                      💡 <strong className="text-sky-800 dark:text-sky-300 font-bold">{currentLang === 'hi' ? 'सलाह:' : currentLang === 'mr' ? 'सल्ला:' : 'Advice:'}</strong> {getFarmerAdvice(pred, currentLang)}
                                     </span>
                                   </div>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => setSelectedPredictionRateId(matchingRate.id)}
-                                  className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-[11px] font-black rounded-lg border border-emerald-600 dark:border-emerald-500 shrink-0 cursor-pointer shadow-xs self-start sm:self-center transition"
+                                  className="px-3 py-1.5 bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-[11px] font-black rounded-lg border border-sky-600 dark:border-sky-500 shrink-0 cursor-pointer shadow-xs self-start sm:self-center transition"
                                 >
                                   {currentLang === 'hi' ? 'पूर्वानुमान देखें' : currentLang === 'mr' ? 'अंदाज पहा' : 'Forecast Details'}
                                 </button>
@@ -675,7 +675,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                             const bestDeal = suggestBestDealForListing(listing, matchingRate);
                             if (!bestDeal) return null;
                             return (
-                              <div className="mt-3 p-3 bg-gradient-to-r from-teal-50 via-emerald-50 to-amber-50/70 dark:from-teal-950/40 dark:via-emerald-950/40 dark:to-stone-900/40 rounded-xl border border-teal-200/90 dark:border-teal-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                              <div className="mt-3 p-3 bg-gradient-to-r from-blue-50 via-sky-50 to-amber-50/70 dark:from-blue-950/40 dark:via-sky-950/40 dark:to-stone-900/40 rounded-xl border border-blue-200/90 dark:border-blue-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                                 <div className="space-y-1">
                                   <div className="flex items-center gap-2">
                                     <span className="bg-amber-400 text-stone-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
@@ -686,7 +686,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                       {bestDeal.deal.vehicleType}
                                     </span>
                                   </div>
-                                  <p className="text-[11px] text-teal-950 dark:text-teal-200 font-medium">
+                                  <p className="text-[11px] text-blue-950 dark:text-blue-200 font-medium">
                                     {getTransportAdvice(bestDeal, currentLang)}
                                   </p>
                                   <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[10px] text-stone-600">
@@ -694,11 +694,11 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                       {currentLang === 'hi' ? 'भाड़ा:' : currentLang === 'mr' ? 'भाडे:' : 'Freight:'} ₹{bestDeal.calculatedFreight.toLocaleString('en-IN')} (₹{bestDeal.freightPerKg}/kg)
                                     </span>
                                     <span>•</span>
-                                    <span className="text-emerald-800 font-bold">
+                                    <span className="text-sky-800 font-bold">
                                       {currentLang === 'hi' ? 'शुद्ध कमाई:' : currentLang === 'mr' ? 'निव्वळ नफा:' : 'Net Realization:'} ₹{bestDeal.netRealizationPerKg}/kg
                                     </span>
                                     <span>•</span>
-                                    <span className="bg-emerald-600 text-white px-1.5 py-0.2 rounded font-bold">
+                                    <span className="bg-sky-600 text-white px-1.5 py-0.2 rounded font-bold">
                                       +{currentLang === 'hi' ? 'बचत' : currentLang === 'mr' ? 'बचत' : 'Save'} ₹{bestDeal.savingsVsSoloHire.toLocaleString('en-IN')}
                                     </span>
                                   </div>
@@ -722,7 +722,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                       setSelectedTransportListingId(listing.id);
                                       setActiveTab('transport');
                                     }}
-                                    className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold rounded-lg shrink-0 cursor-pointer shadow-xs flex items-center gap-1 transition"
+                                    className="px-3 py-1.5 bg-sky-800 hover:bg-sky-900 text-white text-[11px] font-bold rounded-lg shrink-0 cursor-pointer shadow-xs flex items-center gap-1 transition"
                                   >
                                     <span>{currentLang === 'hi' ? 'गाड़ी बुक करें' : currentLang === 'mr' ? 'गाडी बुक करा' : 'Book Truck'}</span>
                                     <ArrowRight className="w-3 h-3" />
@@ -736,7 +736,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                           <div className="mt-4 pt-3 border-t border-stone-100 space-y-3">
                             <div className="flex items-center justify-between">
                               <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
-                                <MessageSquare className="w-3.5 h-3.5 text-emerald-700" />
+                                <MessageSquare className="w-3.5 h-3.5 text-sky-700" />
                                 <span>Incoming Purchase Bids from Vendors ({listingBids.length})</span>
                               </h4>
                             </div>
@@ -765,7 +765,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                         <div>
                                           <div className="flex items-center gap-2">
                                             <span className="font-bold text-stone-900">{bid.vendorName}</span>
-                                            <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold">
+                                            <span className="text-[10px] bg-sky-100 text-sky-800 px-1.5 py-0.2 rounded font-semibold">
                                               {bid.vendorType}
                                             </span>
                                             <span className="text-stone-400">· {bid.vendorLocation}</span>
@@ -774,12 +774,12 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                           {/* Contact phone masked or approved */}
                                           <div className="mt-1 text-[11px]">
                                             {isBidContactApproved ? (
-                                              <span className="text-emerald-800 font-bold flex items-center gap-1.5">
-                                                <Unlock className="w-3 h-3 text-emerald-600" />
+                                              <span className="text-sky-800 font-bold flex items-center gap-1.5">
+                                                <Unlock className="w-3 h-3 text-sky-600" />
                                                 <span>Direct Phone: {bid.vendorPhone}</span>
                                                 <a
                                                   href={`tel:${bid.vendorPhone.replace(/\s+/g, '')}`}
-                                                  className="px-1.5 py-0.2 bg-emerald-700 text-white rounded text-[10px] font-semibold"
+                                                  className="px-1.5 py-0.2 bg-sky-700 text-white rounded text-[10px] font-semibold"
                                                 >
                                                   Call
                                                 </a>
@@ -804,7 +804,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
                                         <div className="text-left sm:text-right shrink-0">
                                           <span className="text-[10px] text-stone-500 uppercase block">{t.offeredPrice}</span>
-                                          <span className="text-lg font-bold text-emerald-800">
+                                          <span className="text-lg font-bold text-sky-800">
                                             ₹{bid.offeredPricePerKg}/kg
                                           </span>
                                           <span className="text-[11px] text-stone-700 block">
@@ -831,7 +831,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                                 setCounterInputId(null);
                                               }
                                             }}
-                                            className="px-3 py-2 bg-emerald-700 text-white rounded-lg text-xs font-semibold cursor-pointer"
+                                            className="px-3 py-2 bg-sky-700 text-white rounded-lg text-xs font-semibold cursor-pointer"
                                           >
                                             Send Counter Rate
                                           </button>
@@ -855,7 +855,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                             <>
                                               <button
                                                 onClick={() => onAcceptBid(bid, listing)}
-                                                className="flex items-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xs transition cursor-pointer"
+                                                className="flex items-center gap-1 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xs transition cursor-pointer"
                                               >
                                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                                 <span>{t.acceptBid}</span>
@@ -880,7 +880,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                               </button>
                                             </>
                                           ) : bid.status === 'accepted' ? (
-                                            <span className="inline-flex items-center gap-1 text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-md text-xs">
+                                            <span className="inline-flex items-center gap-1 text-sky-800 font-bold bg-sky-100 px-2.5 py-1 rounded-md text-xs">
                                               <CheckCircle2 className="w-3.5 h-3.5" />
                                               <span>Deal Finalized · APMC Gate Pass Issued</span>
                                             </span>
@@ -917,7 +917,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       {activeTab === 'enquiries' && (
         <div className="space-y-6">
           <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 flex items-start gap-3 text-xs">
-            <Lock className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+            <Lock className="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
             <div>
               <h3 className="font-bold text-stone-900 text-sm">{t.privacyNotice}</h3>
               <p className="text-stone-600 mt-0.5 leading-relaxed">
@@ -932,16 +932,16 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
           {/* 1. Incoming Enquiries from Vendors to this Farmer */}
           <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
-            <div className="p-4 bg-emerald-50/70 border-b border-emerald-200 flex items-center justify-between">
+            <div className="p-4 bg-sky-50/70 border-b border-sky-200 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-emerald-950 text-sm">
+                <h3 className="font-bold text-sky-950 text-sm">
                   {currentLang === 'hi' ? 'व्यापारियों से प्राप्त पूछताछ (अनुमोदन आवश्यक)' : currentLang === 'mr' ? 'व्यापाऱ्यांकडून आलेल्या चौकशी विनंत्या' : 'Incoming Enquiries from Vendors'}
                 </h3>
                 <p className="text-xs text-stone-600">
                   {currentLang === 'hi' ? 'स्वीकार करने पर व्यापारी को आपका फोन व खेत का पता साझा होगा' : currentLang === 'mr' ? 'संमती दिल्यावर व्यापाऱ्याला तुमचा फोन व शेताचा पत्ता मिळेल' : 'Approve to unlock and share direct contact details'}
                 </p>
               </div>
-              <span className="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">
+              <span className="text-xs font-bold text-sky-800 bg-white px-2.5 py-1 rounded-lg border border-sky-200">
                 {incomingEnquiries.length} total
               </span>
             </div>
@@ -967,7 +967,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                       </div>
 
                       <div className="text-stone-700 font-medium">
-                        Regarding: <strong className="text-emerald-800">{enq.referenceTitle}</strong>
+                        Regarding: <strong className="text-sky-800">{enq.referenceTitle}</strong>
                       </div>
 
                       <p className="text-stone-600 italic bg-stone-50 p-2.5 rounded-lg border border-stone-100">
@@ -975,9 +975,9 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                       </p>
 
                       {enq.status === 'approved' && (
-                        <div className="mt-2 bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-emerald-950 space-y-1.5">
-                          <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-800">
-                            <Unlock className="w-3.5 h-3.5 text-emerald-600" />
+                        <div className="mt-2 bg-sky-50 border border-sky-200 p-3 rounded-xl text-sky-950 space-y-1.5">
+                          <div className="flex items-center gap-1.5 font-bold text-xs text-sky-800">
+                            <Unlock className="w-3.5 h-3.5 text-sky-600" />
                             <span>{t.sharedContactDetails}</span>
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
@@ -987,7 +987,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                                 <strong className="text-stone-900">{enq.vendorContact?.phone || enq.fromPhone}</strong>
                                 <a
                                   href={`tel:${(enq.vendorContact?.phone || enq.fromPhone).replace(/\s+/g, '')}`}
-                                  className="px-2 py-0.5 bg-emerald-700 text-white rounded text-[11px] font-semibold"
+                                  className="px-2 py-0.5 bg-sky-700 text-white rounded text-[11px] font-semibold"
                                 >
                                   Call
                                 </a>
@@ -1007,7 +1007,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                         <>
                           <button
                             onClick={() => onApproveEnquiry(enq.id)}
-                            className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                            className="px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                           >
                             <Unlock className="w-3.5 h-3.5" />
                             <span>{t.approveAndShare}</span>
@@ -1020,7 +1020,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                           </button>
                         </>
                       ) : (
-                        <span className="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-md font-bold text-xs flex items-center gap-1">
+                        <span className="px-3 py-1 bg-sky-100 text-sky-800 rounded-md font-bold text-xs flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{t.enquiryApproved}</span>
                         </span>
@@ -1062,7 +1062,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                       <span
                         className={`px-3 py-1 rounded-md font-bold text-xs ${
                           enq.status === 'approved'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-sky-100 text-sky-800'
                             : enq.status === 'rejected'
                             ? 'bg-stone-100 text-stone-500'
                             : 'bg-amber-100 text-amber-800'
@@ -1077,9 +1077,9 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                     </p>
 
                     {enq.status === 'approved' && (
-                      <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-emerald-900 font-medium space-y-1.5">
+                      <div className="bg-sky-50 border border-sky-200 p-3 rounded-xl text-sky-900 font-medium space-y-1.5">
                         <span className="block font-bold flex items-center gap-1">
-                          <Unlock className="w-3.5 h-3.5 text-emerald-700" />
+                          <Unlock className="w-3.5 h-3.5 text-sky-700" />
                           <span>{t.sharedContactDetails}</span>
                         </span>
                         <div className="flex flex-wrap items-center gap-4 text-xs">
@@ -1128,7 +1128,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => onOpenLoginModal && onOpenLoginModal('vendor')}
-              className="w-full sm:w-auto px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+              className="w-full sm:w-auto px-5 py-3 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-95"
             >
               <KeyRound className="w-4 h-4 text-amber-300" />
               <span>
@@ -1156,9 +1156,9 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
       {activeTab === 'mandi' && (
         <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-xs space-y-0 transition-colors">
           
-          <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-800/80 flex items-center justify-between">
+          <div className="p-4 bg-sky-50/70 dark:bg-sky-950/60 border-b border-sky-200 dark:border-sky-800/80 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+              <ShieldCheck className="w-5 h-5 text-sky-700 dark:text-sky-400" />
               <div>
                 <h3 className="font-bold text-stone-900 dark:text-stone-100 text-sm">
                   {currentLang === 'hi' ? 'महाराष्ट्र APMC लाइव मंडी भाव' : currentLang === 'mr' ? 'महाराष्ट्र APMC थेट बाजारभाव' : 'Live Maharashtra APMC Mandi Benchmark'}
@@ -1182,8 +1182,8 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                   onClick={() => setSelectedMandiYard(yard === 'All Maharashtra Mandis' ? 'All' : yard)}
                   className={`px-3 py-1 rounded-lg whitespace-nowrap font-semibold transition cursor-pointer ${
                     isActive
-                      ? 'bg-emerald-700 text-white shadow-xs'
-                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-600'
+                      ? 'bg-sky-700 text-white shadow-xs'
+                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-sky-600'
                   }`}
                 >
                   {yard}
@@ -1194,10 +1194,10 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
 
           <div className="overflow-x-auto">
             {/* 7-Day Prediction explanation banner */}
-            <div className="px-4 py-2.5 bg-gradient-to-r from-emerald-950 to-stone-900 text-white flex items-center justify-between text-xs border-b border-stone-800">
+            <div className="px-4 py-2.5 bg-gradient-to-r from-sky-950 to-stone-900 text-white flex items-center justify-between text-xs border-b border-stone-800">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="font-semibold text-emerald-200">
+                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                <span className="font-semibold text-sky-200">
                   {currentLang === 'hi'
                     ? '7-दिवसीय भाव भविष्यवाणी: 30 दिन, पिछला वर्ष व वर्तमान/भावी फसल स्टॉक के आधार पर'
                     : currentLang === 'mr'
@@ -1228,14 +1228,14 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                   <th className="px-4 py-3">{t.vegetable}</th>
                   <th className="px-4 py-3">{t.mandiYard}</th>
                   <th className="px-4 py-3">{t.minPrice}</th>
-                  <th className="px-4 py-3 text-emerald-900 dark:text-emerald-400">{t.modalPrice}</th>
+                  <th className="px-4 py-3 text-sky-900 dark:text-sky-400">{t.modalPrice}</th>
                   <th className="px-4 py-3">{t.maxPrice}</th>
                   <th className="px-4 py-3">{t.todayArrivals}</th>
                   <th className="px-4 py-3">{t.trend24h}</th>
                   {/* Separate Prediction Column Header */}
-                  <th className="px-4 py-3 bg-emerald-950/5 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-300 border-x border-emerald-200/80 dark:border-emerald-800 font-bold">
-                    <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-300">
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <th className="px-4 py-3 bg-sky-950/5 dark:bg-sky-950/40 text-sky-950 dark:text-sky-300 border-x border-sky-200/80 dark:border-sky-800 font-bold">
+                    <div className="flex items-center gap-1.5 text-sky-900 dark:text-sky-300">
+                      <Sparkles className="w-3.5 h-3.5 text-sky-700 dark:text-sky-400" />
                       <span>{t.predictionColumn}</span>
                     </div>
                   </th>
@@ -1259,9 +1259,9 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                     return (
                       <tr key={rate.id} className="hover:bg-stone-50/80 dark:hover:bg-stone-800/50 transition">
                         <td className="px-4 py-3 font-bold text-stone-900 dark:text-stone-100">{vegDisplayName}</td>
-                        <td className="px-4 py-3 font-semibold text-emerald-800 dark:text-emerald-400">{rate.mandiName} ({rate.district})</td>
+                        <td className="px-4 py-3 font-semibold text-sky-800 dark:text-sky-400">{rate.mandiName} ({rate.district})</td>
                         <td className="px-4 py-3 text-stone-600 dark:text-stone-400">₹{rate.minPricePerKg}/kg</td>
-                        <td className="px-4 py-3 font-black text-stone-900 dark:text-stone-100 text-sm bg-emerald-50/50 dark:bg-emerald-950/30">
+                        <td className="px-4 py-3 font-black text-stone-900 dark:text-stone-100 text-sm bg-sky-50/50 dark:bg-sky-950/30">
                           ₹{rate.modalPricePerKg}/kg
                         </td>
                         <td className="px-4 py-3 text-stone-600 dark:text-stone-400">₹{rate.maxPricePerKg}/kg</td>
@@ -1271,7 +1271,7 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                         <td className="px-4 py-3">
                           <span
                             className={`font-bold inline-flex items-center gap-0.5 ${
-                              rate.changePercent >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                              rate.changePercent >= 0 ? 'text-sky-700 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'
                             }`}
                           >
                             {rate.changePercent >= 0 ? '+' : ''}
@@ -1280,17 +1280,17 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                         </td>
 
                         {/* SEPARATE 7-DAY PREDICTION COLUMN */}
-                        <td className="px-4 py-3 bg-emerald-50/60 dark:bg-emerald-950/40 border-x border-emerald-200 dark:border-emerald-800">
+                        <td className="px-4 py-3 bg-sky-50/60 dark:bg-sky-950/40 border-x border-sky-200 dark:border-sky-800">
                           <div className="flex flex-col gap-1.5">
                             <div className="flex items-center gap-2">
-                              <span className="font-black text-emerald-800 dark:text-emerald-300 text-sm">
+                              <span className="font-black text-sky-800 dark:text-sky-300 text-sm">
                                 ₹{pred.predictedModal7Day}
                                 <span className="text-[10px] font-semibold text-stone-600 dark:text-stone-300">/kg</span>
                               </span>
                               <span
                                 className={`inline-flex items-center text-[10px] font-black px-1.5 py-0.5 rounded ${
                                   isBullish
-                                    ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
+                                    ? 'bg-sky-100 dark:bg-sky-900/90 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-600'
                                     : isBearish
                                     ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
                                     : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
@@ -1302,9 +1302,9 @@ export const FarmerView: React.FC<FarmerViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setSelectedPredictionRateId(rate.id)}
-                              className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-2 py-0.5 rounded-lg border border-emerald-600 dark:border-emerald-500 transition cursor-pointer w-fit shadow-xs"
+                              className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 px-2 py-0.5 rounded-lg border border-sky-600 dark:border-sky-500 transition cursor-pointer w-fit shadow-xs"
                             >
-                              <Sparkles className="w-3 h-3 text-emerald-200" />
+                              <Sparkles className="w-3 h-3 text-sky-200" />
                               <span>{currentLang === 'hi' ? 'सलाह व 7D पूर्वानुमान' : currentLang === 'mr' ? 'सल्ला व ७D अंदाज' : 'Advice & 7D Forecast'}</span>
                             </button>
                           </div>

@@ -88,21 +88,21 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Logo & Platform Info + Mobile Compact Utilities */}
           <div className="flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-xs shrink-0">
-                <Sprout className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-200" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center shadow-xs shrink-0">
+                <Sprout className="w-5 h-5 sm:w-6 sm:h-6 text-sky-200" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <h1 className="text-lg sm:text-xl font-bold tracking-tight text-stone-900 dark:text-stone-100 truncate leading-tight">
                     {currentLang === 'hi' ? (
-                      <>कृषि<span className="text-emerald-700 dark:text-emerald-400"> बंधु</span></>
+                      <>कृषि<span className="text-sky-700 dark:text-sky-400"> बंधु</span></>
                     ) : currentLang === 'mr' ? (
-                      <>कृषी<span className="text-emerald-700 dark:text-emerald-400"> बंधू</span></>
+                      <>कृषी<span className="text-sky-700 dark:text-sky-400"> बंधू</span></>
                     ) : (
-                      <>Krishi<span className="text-emerald-700 dark:text-emerald-400">Bandhu</span></>
+                      <>Krishi<span className="text-sky-700 dark:text-sky-400">Bandhu</span></>
                     )}
                   </h1>
-                  <span className="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-1.5 py-0.5 rounded shrink-0">
+                  <span className="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 px-1.5 py-0.5 rounded shrink-0">
                     APMC Maharashtra
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={handleFarmerRoleClick}
                 className={`flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   currentRole === 'farmer'
-                    ? 'bg-emerald-700 text-white shadow-xs'
+                    ? 'bg-sky-700 text-white shadow-xs'
                     : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-stone-200/60 dark:hover:bg-stone-700/60'
                 }`}
                 title={
@@ -159,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                 )}
                 {currentRole === 'farmer' && pendingEnquiriesCount > 0 && (
-                  <span className="bg-amber-400 text-emerald-950 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-1">
+                  <span className="bg-amber-400 text-sky-950 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-1">
                     {pendingEnquiriesCount}
                   </span>
                 )}
@@ -171,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={handleVendorRoleClick}
                 className={`flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   currentRole === 'vendor'
-                    ? 'bg-emerald-700 text-white shadow-xs'
+                    ? 'bg-sky-700 text-white shadow-xs'
                     : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-stone-200/60 dark:hover:bg-stone-700/60'
                 }`}
                 title={
@@ -189,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                 )}
                 {currentRole === 'vendor' && pendingEnquiriesCount > 0 && (
-                  <span className="bg-amber-400 text-emerald-950 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-1">
+                  <span className="bg-amber-400 text-sky-950 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-1">
                     {pendingEnquiriesCount}
                   </span>
                 )}
@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={handleApmcRoleClick}
                 className={`flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   currentRole === 'apmc'
-                    ? 'bg-emerald-700 text-white shadow-xs'
+                    ? 'bg-sky-700 text-white shadow-xs'
                     : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-stone-200/60 dark:hover:bg-stone-700/60'
                 }`}
                 title={currentLang === 'hi' ? 'APMC मंडी भाव विवरण' : 'Live APMC Mandi Benchmark Rates'}
@@ -262,13 +262,13 @@ export const Header: React.FC<HeaderProps> = ({
                     <span className="font-bold text-stone-900 dark:text-stone-100 truncate max-w-[120px] sm:max-w-[140px]">
                       {currentUser.name}
                     </span>
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
                   </div>
                   <span className="text-[10px] text-stone-600 dark:text-stone-400 uppercase font-semibold truncate">
                     {currentUser.role === 'farmer' ? t.farmerRole : currentUser.role === 'vendor' ? t.vendorRole : t.apmcRole}
                   </span>
                 </div>
-                <span className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-emerald-800 dark:text-emerald-300 text-[10px] px-2 py-0.5 rounded-md font-bold shadow-2xs shrink-0 whitespace-nowrap">
+                <span className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-sky-800 dark:text-sky-300 text-[10px] px-2 py-0.5 rounded-md font-bold shadow-2xs shrink-0 whitespace-nowrap">
                   {currentLang === 'hi' ? 'बदलें' : currentLang === 'mr' ? 'बदला' : 'Switch'}
                 </span>
               </button>
@@ -278,20 +278,20 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLoginModal('vendor')}
-                  className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-400 px-2 py-1.5 rounded-lg border border-dashed border-stone-300 dark:border-stone-700 hover:border-emerald-500 cursor-pointer transition shrink-0"
+                  className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-400 hover:text-sky-700 dark:hover:text-sky-400 px-2 py-1.5 rounded-lg border border-dashed border-stone-300 dark:border-stone-700 hover:border-sky-500 cursor-pointer transition shrink-0"
                   title="Direct Individual Vendor Login"
                 >
-                  <Store className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                  <Store className="w-3 h-3 text-sky-600 dark:text-sky-400" />
                   <span>{currentLang === 'hi' ? 'व्यापारी लॉगिन' : currentLang === 'mr' ? 'व्यापारी लॉगिन' : 'Vendor Login'}</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => onOpenLoginModal('farmer')}
-                  className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-400 px-2 py-1.5 rounded-lg border border-dashed border-stone-300 dark:border-stone-700 hover:border-emerald-500 cursor-pointer transition shrink-0"
+                  className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-400 hover:text-sky-700 dark:hover:text-sky-400 px-2 py-1.5 rounded-lg border border-dashed border-stone-300 dark:border-stone-700 hover:border-sky-500 cursor-pointer transition shrink-0"
                   title="Direct Individual Farmer Login"
                 >
-                  <Sprout className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                  <Sprout className="w-3 h-3 text-sky-600 dark:text-sky-400" />
                   <span>{currentLang === 'hi' ? 'किसान लॉगिन' : currentLang === 'mr' ? 'शेतकरी लॉगिन' : 'Farmer Login'}</span>
                 </button>
               )}
@@ -315,7 +315,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenSellProduce}
-                className="hidden md:flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-xs transition active:scale-98 cursor-pointer shrink-0"
+                className="hidden md:flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-xs transition active:scale-98 cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>{t.sellProduce}</span>
@@ -326,7 +326,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenPostRequirement}
-                className="hidden md:flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-xs transition active:scale-98 cursor-pointer shrink-0"
+                className="hidden md:flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-xs transition active:scale-98 cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>{t.postRequirement}</span>

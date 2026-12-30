@@ -145,18 +145,18 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
       <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-3xl sm:my-8 max-h-[92dvh] flex flex-col overflow-hidden">
         
         {/* Modal Header */}
-        <div className="bg-emerald-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+        <div className="bg-sky-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-bold truncate">{t.sellProduce}</h2>
-              <p className="text-[11px] sm:text-xs text-emerald-200 mt-0.5 line-clamp-1">
+              <p className="text-[11px] sm:text-xs text-sky-200 mt-0.5 line-clamp-1">
                 {t.uploadPhotoDesc}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="text-emerald-300 hover:text-white p-1.5 rounded-lg transition cursor-pointer shrink-0"
+              className="text-sky-300 hover:text-white p-1.5 rounded-lg transition cursor-pointer shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -187,7 +187,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                     onClick={() => handleVegetableChange(veg.id)}
                     className={`flex flex-col text-left p-2.5 rounded-xl border text-xs transition cursor-pointer ${
                       isSelected
-                        ? 'border-emerald-700 bg-emerald-50/70 text-emerald-950 font-medium ring-1 ring-emerald-700'
+                        ? 'border-sky-700 bg-sky-50/70 text-sky-950 font-medium ring-1 ring-sky-700'
                         : 'border-stone-200 hover:border-stone-300 text-stone-700 bg-white'
                     }`}
                   >
@@ -201,10 +201,10 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
 
           {/* APMC Live Benchmark Card (Read only benchmark) */}
           {matchingRate && (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div>
-                <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
-                  <TrendingUp className="w-4 h-4 text-emerald-600" />
+                <div className="flex items-center gap-1.5 text-sky-800 font-bold">
+                  <TrendingUp className="w-4 h-4 text-sky-600" />
                   <span>{t.mandiBenchmark} ({matchingRate.mandiName})</span>
                 </div>
                 <p className="text-stone-600 mt-0.5">
@@ -215,7 +215,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setExpectedPrice(matchingRate.modalPricePerKg)}
-                  className="bg-emerald-700 hover:bg-emerald-800 text-white font-medium px-3 py-1.5 rounded-lg text-xs transition shrink-0"
+                  className="bg-sky-700 hover:bg-sky-800 text-white font-medium px-3 py-1.5 rounded-lg text-xs transition shrink-0"
                 >
                   Use Mandi Benchmark (₹{matchingRate.modalPricePerKg}/kg)
                 </button>
@@ -234,7 +234,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                   {t.uploadPhotoDesc}
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 rounded">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{t.aiQualityCheck}</span>
               </div>
@@ -265,7 +265,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor={photoInputId}
-                    className="flex-1 flex items-center justify-center gap-2 bg-white border border-stone-300 hover:border-emerald-600 px-3 py-2 rounded-lg text-xs font-medium text-stone-700 hover:text-emerald-700 cursor-pointer transition shadow-xs"
+                    className="flex-1 flex items-center justify-center gap-2 bg-white border border-stone-300 hover:border-sky-600 px-3 py-2 rounded-lg text-xs font-medium text-stone-700 hover:text-sky-700 cursor-pointer transition shadow-xs"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>{t.uploadPhoto}</span>
@@ -280,7 +280,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                   <button
                     type="button"
                     onClick={runAiScanSimulation}
-                    className="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-medium px-3 py-2 rounded-lg transition"
+                    className="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-medium px-3 py-2 rounded-lg transition"
                   >
                     {t.reScan}
                   </button>
@@ -291,7 +291,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
               <div className="bg-white p-3.5 rounded-xl border border-stone-200 space-y-3 text-xs">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-100">
                   <span className="font-semibold text-stone-800">{t.aiQualityCheck}</span>
-                  <span className="font-bold text-emerald-700 text-sm">{qualityGrade}</span>
+                  <span className="font-bold text-sky-700 text-sm">{qualityGrade}</span>
                 </div>
 
                 <div className="space-y-2">
@@ -302,7 +302,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                     </div>
                     <div className="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden">
                       <div
-                        className="bg-emerald-600 h-full rounded-full"
+                        className="bg-sky-600 h-full rounded-full"
                         style={{ width: `${freshnessScore}%` }}
                       ></div>
                     </div>
@@ -315,7 +315,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                     </div>
                     <div className="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden">
                       <div
-                        className="bg-emerald-600 h-full rounded-full"
+                        className="bg-sky-600 h-full rounded-full"
                         style={{ width: `${uniformityScore}%` }}
                       ></div>
                     </div>
@@ -328,7 +328,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                     </div>
                     <div className="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden">
                       <div
-                        className="bg-emerald-600 h-full rounded-full"
+                        className="bg-sky-600 h-full rounded-full"
                         style={{ width: `${defectFreeScore}%` }}
                       ></div>
                     </div>
@@ -346,7 +346,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                         onClick={() => setQualityGrade(g)}
                         className={`flex-1 py-1 text-[11px] font-semibold rounded border transition ${
                           qualityGrade === g
-                            ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
+                            ? 'bg-sky-700 text-white border-sky-700 shadow-xs'
                             : 'bg-white text-stone-600 border-stone-200 hover:border-stone-300'
                         }`}
                       >
@@ -371,7 +371,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(Number(e.target.value))}
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-600 focus:border-transparent"
               />
             </div>
 
@@ -382,7 +382,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
               <select
                 value={unit}
                 onChange={(e) => setUnit(e.target.value as 'kg' | 'quintal' | 'crate')}
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-sky-600 focus:border-transparent"
               >
                 <option value="kg">Kilograms (kg)</option>
                 <option value="quintal">Quintals (100 kg)</option>
@@ -401,7 +401,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 required
                 value={expectedPrice}
                 onChange={(e) => setExpectedPrice(Number(e.target.value))}
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-600 focus:border-transparent"
               />
             </div>
           </div>
@@ -412,7 +412,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
               Total Lot Volume: <strong className="text-stone-900">{totalKg} kg</strong> ({quantity} {unit})
             </span>
             <span>
-              Est. Gross Value: <strong className="text-emerald-700 text-sm">₹{estimatedTotalEarnings.toLocaleString('en-IN')}</strong>
+              Est. Gross Value: <strong className="text-sky-700 text-sm">₹{estimatedTotalEarnings.toLocaleString('en-IN')}</strong>
             </span>
           </div>
 
@@ -428,7 +428,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 value={farmLocation}
                 onChange={(e) => setFarmLocation(e.target.value)}
                 placeholder="e.g. Niphad, Nashik, Maharashtra"
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-600 focus:border-transparent"
               />
             </div>
 
@@ -442,7 +442,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 value={exactFarmAddress}
                 onChange={(e) => setExactFarmAddress(e.target.value)}
                 placeholder="Gat No, Wasti, Taluka..."
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-600 focus:border-transparent"
               />
             </div>
           </div>
@@ -457,7 +457,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
                 type="text"
                 value={variety}
                 onChange={(e) => setVariety(e.target.value)}
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-600 focus:border-transparent"
               />
             </div>
 
@@ -468,7 +468,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
               <select
                 value={mandiYard}
                 onChange={(e) => setMandiYard(e.target.value)}
-                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:border-transparent font-medium"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-sky-600 focus:border-transparent font-medium"
               >
                 <option value="Lasalgaon APMC">Lasalgaon APMC (Nashik District)</option>
                 <option value="Nashik APMC">Nashik APMC (Panchavati, Nashik)</option>
@@ -491,7 +491,7 @@ export const PostProduceModal: React.FC<PostProduceModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-6 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-98 cursor-pointer"
+              className="px-6 py-2 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-98 cursor-pointer"
             >
               {t.publishProduce}
             </button>

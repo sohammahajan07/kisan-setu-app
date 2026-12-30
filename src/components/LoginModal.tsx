@@ -65,6 +65,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   const [enteredOtp, setEnteredOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string | null>(null);
   const [smsBanner, setSmsBanner] = useState<string | null>(null);
+  const [smsNotice, setSmsNotice] = useState<string | null>(null);
   const [otpDeliveryMode, setOtpDeliveryMode] = useState<'sms' | 'preview' | null>(null);
   const [countdown, setCountdown] = useState<number>(30);
   const [isBusy, setIsBusy] = useState<boolean>(false);
@@ -158,12 +159,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       if (data.deliveryMode === 'sms') {
         setOtpDeliveryMode('sms');
         setGeneratedOtp('');
+        setSmsNotice(null);
         setSmsBanner(data.message || `OTP sent via SMS to ${phone}. Please check your phone messages.`);
       } else {
         const preview = String(data.smsPreview || '');
         const match = preview.match(/\b(\d{4})\b/);
         setOtpDeliveryMode('preview');
         setGeneratedOtp(match ? match[1] : '');
+        setSmsNotice(typeof data.notice === 'string' ? data.notice : null);
         setSmsBanner(preview);
       }
       setStep('otp');
@@ -233,12 +236,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-lg sm:my-6 max-h-[92dvh] overflow-y-auto text-stone-900 dark:text-stone-100 transition-colors pb-safe">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-stone-950 text-white px-4 sm:px-6 py-4 sm:py-5 border-b border-emerald-800/40">
+        <div className="bg-gradient-to-r from-sky-950 via-blue-950 to-stone-950 text-white px-4 sm:px-6 py-4 sm:py-5 border-b border-sky-800/40">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2.5 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-800/80 border border-emerald-600/40 text-emerald-100 flex items-center justify-center shadow-xs">
-              <Lock className="w-5 h-5 text-emerald-300" />
+            <div className="w-10 h-10 rounded-xl bg-sky-800/80 border border-sky-600/40 text-sky-100 flex items-center justify-center shadow-xs">
+              <Lock className="w-5 h-5 text-sky-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -253,7 +256,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   Mobile OTP
                 </span>
               </div>
-              <p className="text-xs text-emerald-200/90 mt-0.5">
+              <p className="text-xs text-sky-200/90 mt-0.5">
                 {currentLang === 'hi'
                   ? 'सुरक्षा एवं गोपनीयता: मोबाइल नंबर व OTP द्वारा सुरक्षित सत्यापन'
                   : currentLang === 'mr'
@@ -282,9 +285,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
         {/* SMS Delivery Status / Preview Banner */}
         {smsBanner && (
-          <div className={`${otpDeliveryMode === 'sms' ? 'bg-emerald-900 border-emerald-500/50' : 'bg-emerald-950 border-amber-500/50'} text-white px-5 py-3 border-b flex items-start justify-between gap-3 text-xs animate-in slide-in-from-top-2`}>
+          <div className={`${otpDeliveryMode === 'sms' ? 'bg-sky-900 border-sky-500/50' : 'bg-sky-950 border-amber-500/50'} text-white px-5 py-3 border-b flex items-start justify-between gap-3 text-xs animate-in slide-in-from-top-2`}>
             <div className="flex items-start gap-2.5">
-              <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-full bg-sky-600 flex items-center justify-center shrink-0 mt-0.5">
                 <MessageSquare className="w-3.5 h-3.5 text-white" />
               </div>
               <div>
@@ -293,9 +296,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                     ? 'SMS Sent to Your Phone'
                     : 'Preview Mode · SMS Gateway Not Connected'}
                 </span>
-                <span className="font-mono text-emerald-100 text-xs">
+                <span className="font-mono text-sky-100 text-xs block">
                   {smsBanner}
                 </span>
+                {smsNotice && otpDeliveryMode === 'preview' && (
+                  <span className="text-[10px] text-amber-200/90 block leading-snug mt-0.5">
+                    {smsNotice}
+                  </span>
+                )}
               </div>
             </div>
             {generatedOtp && otpDeliveryMode === 'preview' && (
@@ -325,11 +333,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 onClick={() => handleRoleSelect('farmer')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 cursor-pointer ${
                   selectedRole === 'farmer'
-                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100 font-bold ring-2 ring-emerald-500/30 shadow-xs'
+                    ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/60 text-sky-950 dark:text-sky-100 font-bold ring-2 ring-sky-500/30 shadow-xs'
                     : 'border-stone-200 dark:border-stone-700 hover:border-stone-300 text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-800/40'
                 }`}
               >
-                <Sprout className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Sprout className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 <span className="text-xs font-bold block">{t.farmerRole}</span>
                 <span className="text-[10px] opacity-75">{currentLang === 'hi' ? 'फसल व भाव' : 'Farmer'}</span>
               </button>
@@ -339,11 +347,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 onClick={() => handleRoleSelect('vendor')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 cursor-pointer ${
                   selectedRole === 'vendor'
-                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100 font-bold ring-2 ring-emerald-500/30 shadow-xs'
+                    ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/60 text-sky-950 dark:text-sky-100 font-bold ring-2 ring-sky-500/30 shadow-xs'
                     : 'border-stone-200 dark:border-stone-700 hover:border-stone-300 text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-800/40'
                 }`}
               >
-                <Store className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Store className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 <span className="text-xs font-bold block">{t.vendorRole}</span>
                 <span className="text-[10px] opacity-75">{currentLang === 'hi' ? 'थोक खरीदार' : 'Buyer/Vendor'}</span>
               </button>
@@ -353,11 +361,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 onClick={() => handleRoleSelect('apmc')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 cursor-pointer col-span-2 sm:col-span-1 ${
                   selectedRole === 'apmc'
-                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100 font-bold ring-2 ring-emerald-500/30 shadow-xs'
+                    ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/60 text-sky-950 dark:text-sky-100 font-bold ring-2 ring-sky-500/30 shadow-xs'
                     : 'border-stone-200 dark:border-stone-700 hover:border-stone-300 text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-800/40'
                 }`}
               >
-                <Building2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Building2 className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 <span className="text-xs font-bold block">{t.apmcRole}</span>
                 <span className="text-[10px] opacity-75">Mandi Board</span>
               </button>
@@ -376,7 +384,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                       ? (currentLang === 'hi' ? 'प्रमाणित व्यापारी खाते (चुनें व OTP प्राप्त करें)' : 'Select Verified Vendor Profile:')
                       : (currentLang === 'hi' ? 'प्रमाणित किसान खाते (चुनें व OTP प्राप्त करें)' : 'Select Verified Farmer Profile:')}
                   </span>
-                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">
+                  <span className="text-[10px] text-sky-700 dark:text-sky-400 font-semibold">
                     1-Tap Select
                   </span>
                 </div>
@@ -391,12 +399,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                         onClick={() => handleSelectPreVerifiedAccount(demo)}
                         className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-xs text-left transition cursor-pointer ${
                           isSelected
-                            ? 'bg-emerald-50 dark:bg-emerald-950/70 border-emerald-600 text-emerald-950 dark:text-emerald-100 font-semibold ring-1 ring-emerald-500/30'
+                            ? 'bg-sky-50 dark:bg-sky-950/70 border-sky-600 text-sky-950 dark:text-sky-100 font-semibold ring-1 ring-sky-500/30'
                             : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-stone-300'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs ${isSelected ? 'bg-emerald-700 text-white' : 'bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200'}`}>
+                          <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs ${isSelected ? 'bg-sky-700 text-white' : 'bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200'}`}>
                             {demo.name.charAt(0)}
                           </div>
                           <div>
@@ -405,7 +413,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                           </div>
                         </div>
                         {isSelected && (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
                         )}
                       </button>
                     );
@@ -426,7 +434,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                       placeholder="+91 98XXX XXXXX"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 border border-stone-300 dark:border-stone-700 rounded-xl focus:ring-2 focus:ring-emerald-600 bg-white dark:bg-stone-900 font-mono font-bold text-sm"
+                      className="w-full px-3.5 py-2.5 border border-stone-300 dark:border-stone-700 rounded-xl focus:ring-2 focus:ring-sky-600 bg-white dark:bg-stone-900 font-mono font-bold text-sm"
                     />
                     <Phone className="w-4 h-4 text-stone-400 absolute right-3 top-3" />
                   </div>
@@ -500,7 +508,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   type="button"
                   disabled={isBusy}
                   onClick={handleSendOtp}
-                  className="w-full mt-2 py-3 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  className="w-full mt-2 py-3 bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>
@@ -520,8 +528,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           {/* STEP 2: 4-Digit OTP Entry & Verification */}
           {step === 'otp' && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="bg-emerald-50 dark:bg-emerald-950/50 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800 text-center space-y-1.5">
-                <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">
+              <div className="bg-sky-50 dark:bg-sky-950/50 p-4 rounded-2xl border border-sky-300 dark:border-sky-800 text-center space-y-1.5">
+                <span className="text-[11px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider block">
                   {currentLang === 'hi' ? 'सत्यापन कोड (OTP) दर्ज करें' : 'Enter 4-Digit Verification OTP'}
                 </span>
                 <p className="text-xs text-stone-600 dark:text-stone-300">
@@ -541,7 +549,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                       setEnteredOtp(e.target.value.replace(/\D/g, ''));
                       setOtpError(null);
                     }}
-                    className="w-48 text-center tracking-[1em] text-2xl font-black font-mono py-2.5 px-3 bg-white dark:bg-stone-900 border-2 border-emerald-600 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                    className="w-48 text-center tracking-[1em] text-2xl font-black font-mono py-2.5 px-3 bg-white dark:bg-stone-900 border-2 border-sky-600 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
                 <div className="flex items-center justify-center gap-2 text-[11px] text-stone-500 dark:text-stone-400">
@@ -551,7 +559,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                     <button
                       type="button"
                       onClick={handleSendOtp}
-                      className="text-emerald-700 dark:text-emerald-400 font-bold hover:underline flex items-center gap-1"
+                      className="text-sky-700 dark:text-sky-400 font-bold hover:underline flex items-center gap-1"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>Resend OTP Now</span>
@@ -579,9 +587,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 <button
                   type="submit"
                   disabled={isBusy}
-                  className="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  className="flex-1 py-2.5 bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white font-bold rounded-xl text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
-                  <ShieldCheck className="w-4 h-4 text-emerald-200" />
+                  <ShieldCheck className="w-4 h-4 text-sky-200" />
                   <span>
                     {isBusy
                       ? 'Verifying...'

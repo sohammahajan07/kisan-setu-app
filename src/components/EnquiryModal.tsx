@@ -69,14 +69,14 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       <div className="bg-white dark:bg-stone-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-md sm:my-6 max-h-[92dvh] overflow-y-auto pb-safe">
         
         {/* Header */}
-        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 sm:py-4">
+        <div className="bg-sky-950 text-white px-4 sm:px-6 py-3.5 sm:py-4">
           <div className="w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0" />
               <div className="min-w-0">
                 <h3 className="text-sm font-bold truncate">{t.requestContactModalTitle}</h3>
-                <p className="text-[11px] text-emerald-300">Privacy & Matchmaking Protocol</p>
+                <p className="text-[11px] text-sky-300">Privacy & Matchmaking Protocol</p>
               </div>
             </div>
             <button
@@ -91,7 +91,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 text-xs">
           {/* Privacy Note */}
           <div className="bg-stone-50 border border-stone-200 rounded-xl p-3 flex items-start gap-2.5 text-stone-700">
-            <Lock className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            <Lock className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
               <span className="font-semibold text-stone-900 block">{t.privacyNotice}</span>
               <p className="text-[11px] text-stone-500 leading-relaxed">
@@ -104,7 +104,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             <span className="text-[11px] font-semibold text-stone-500 uppercase block mb-1">
               Produce / Tender Reference
             </span>
-            <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-lg text-emerald-950 font-bold">
+            <div className="p-2.5 bg-sky-50/70 border border-sky-200 rounded-lg text-sky-950 font-bold">
               {referenceTitle}
             </div>
           </div>
@@ -128,7 +128,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t.enquiryMessagePlaceholder}
-              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-xs"
+              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-sky-600 focus:border-transparent text-xs"
             />
           </div>
 
@@ -142,7 +142,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-xs flex items-center gap-1.5"
+              className="px-5 py-2 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg shadow-xs flex items-center gap-1.5"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{t.sendEnquiryButton}</span>

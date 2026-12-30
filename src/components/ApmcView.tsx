@@ -122,14 +122,14 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
     <div className="space-y-4 sm:space-y-6">
       
       {/* Top Banner / APMC Authority Header */}
-      <div className="bg-gradient-to-r from-emerald-950 via-stone-900 to-emerald-950 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
+      <div className="bg-gradient-to-r from-sky-950 via-stone-900 to-sky-950 rounded-2xl p-4 sm:p-6 text-white shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
                 {t.apmcRole}
               </span>
-              <span className="text-[11px] bg-emerald-800/80 text-white px-2 py-0.5 rounded-full border border-emerald-600/40">
+              <span className="text-[11px] bg-sky-800/80 text-white px-2 py-0.5 rounded-full border border-sky-600/40">
                 {t.verifiedUser}
               </span>
             </div>
@@ -148,7 +148,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
           <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
             <button
               onClick={() => setActiveTab('new-gate-pass')}
-              className="w-full md:w-auto flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-sky-700 hover:bg-sky-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition active:scale-98 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>{t.generateGatePass}</span>
@@ -164,7 +164,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
           </div>
           <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
             <span className="text-stone-400 block text-[10px] sm:text-[11px]">Active Mandis</span>
-            <span className="text-base sm:text-xl font-bold text-emerald-400">{uniqueMandisCount} Yards</span>
+            <span className="text-base sm:text-xl font-bold text-sky-400">{uniqueMandisCount} Yards</span>
           </div>
           <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
             <span className="text-stone-400 block text-[10px] sm:text-[11px]">Cleared Gate Passes</span>
@@ -172,7 +172,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
           </div>
           <div className="bg-stone-900/80 p-2.5 sm:p-3 rounded-xl border border-stone-800">
             <span className="text-stone-400 block text-[10px] sm:text-[11px]">{t.mandiCess}</span>
-            <span className="text-base sm:text-xl font-bold text-emerald-300">1.05% Cess</span>
+            <span className="text-base sm:text-xl font-bold text-sky-300">1.05% Cess</span>
           </div>
         </div>
       </div>
@@ -184,7 +184,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             onClick={() => setActiveTab('rates')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'rates'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -194,7 +194,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             onClick={() => setActiveTab('gate-passes')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'gate-passes'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -205,7 +205,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             onClick={() => setActiveTab('new-gate-pass')}
             className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold border-b-2 whitespace-nowrap transition cursor-pointer ${
               activeTab === 'new-gate-pass'
-                ? 'border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300'
+                ? 'border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300'
                 : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
             }`}
           >
@@ -226,9 +226,9 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
         <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-xs space-y-0 transition-colors">
           
           {/* Header notification about non-editable official rate */}
-          <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="p-4 bg-sky-50/70 dark:bg-sky-950/60 border-b border-sky-200 dark:border-sky-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-sky-700 dark:text-sky-400 shrink-0" />
               <div>
                 <h3 className="font-bold text-stone-900 dark:text-stone-100 text-sm">
                   {currentLang === 'hi'
@@ -243,8 +243,8 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 bg-white dark:bg-stone-800 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-700">
-                <Radio className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 animate-pulse" />
+              <div className="flex items-center gap-2 text-sky-800 dark:text-sky-300 bg-white dark:bg-stone-800 px-3 py-1.5 rounded-lg border border-sky-200 dark:border-sky-700">
+                <Radio className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 animate-pulse" />
                 <span>
                   {feedMeta?.source === 'data.gov.in'
                     ? 'AGMARKNET API Live'
@@ -261,7 +261,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                   type="button"
                   onClick={onRefreshRates}
                   disabled={feedMeta?.isLoading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white text-xs font-semibold transition cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${feedMeta?.isLoading ? 'animate-spin' : ''}`} />
                   <span>{feedMeta?.isLoading ? 'Syncing...' : 'Sync Now'}</span>
@@ -284,8 +284,8 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                   onClick={() => setSelectedMandiYard(yard === 'All Maharashtra Mandis' ? 'All' : yard)}
                   className={`px-3 py-1.5 rounded-lg whitespace-nowrap font-semibold transition cursor-pointer ${
                     isActive
-                      ? 'bg-emerald-700 text-white shadow-xs'
-                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-300'
+                      ? 'bg-sky-700 text-white shadow-xs'
+                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-sky-600 hover:text-sky-700 dark:hover:text-sky-300'
                   }`}
                 >
                   {yard === 'All Maharashtra Mandis'
@@ -305,13 +305,13 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
 
           <div className="overflow-x-auto">
             {/* Informational banner about 7-Day rate prediction */}
-            <div className="px-4 py-3 bg-gradient-to-r from-emerald-950 via-stone-900 to-emerald-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs border-b border-stone-800">
+            <div className="px-4 py-3 bg-gradient-to-r from-sky-950 via-stone-900 to-sky-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs border-b border-stone-800">
               <div className="flex items-center gap-2.5">
-                <span className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-400/30 shrink-0">
+                <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-400/30 shrink-0">
                   <Sparkles className="w-4 h-4" />
                 </span>
                 <div>
-                  <strong className="text-emerald-300 font-bold block">
+                  <strong className="text-sky-300 font-bold block">
                     {currentLang === 'hi'
                       ? '7-दिवसीय भाव भविष्यवाणी प्रणाली (30 दिन, पिछला वर्ष व स्टॉक आधारित)'
                       : currentLang === 'mr'
@@ -327,7 +327,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="text-[11px] text-emerald-200 bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/10">
+              <span className="text-[11px] text-sky-200 bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/10">
                 Model: 30D MA + YoY + Stock
               </span>
             </div>
@@ -350,14 +350,14 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                   <th className="px-4 py-3">{t.vegetable}</th>
                   <th className="px-4 py-3">{t.mandiYard}</th>
                   <th className="px-4 py-3">{t.minPrice}</th>
-                  <th className="px-4 py-3 text-emerald-900 dark:text-emerald-400">{t.modalPrice}</th>
+                  <th className="px-4 py-3 text-sky-900 dark:text-sky-400">{t.modalPrice}</th>
                   <th className="px-4 py-3">{t.maxPrice}</th>
                   <th className="px-4 py-3">{t.todayArrivals}</th>
                   <th className="px-4 py-3">{t.trend24h}</th>
                   {/* Separate 7-Day Prediction Column Header */}
-                  <th className="px-4 py-3 bg-emerald-950/5 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-300 border-x border-emerald-200/80 dark:border-emerald-800 font-bold">
-                    <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-300">
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <th className="px-4 py-3 bg-sky-950/5 dark:bg-sky-950/40 text-sky-950 dark:text-sky-300 border-x border-sky-200/80 dark:border-sky-800 font-bold">
+                    <div className="flex items-center gap-1.5 text-sky-900 dark:text-sky-300">
+                      <Sparkles className="w-3.5 h-3.5 text-sky-700 dark:text-sky-400" />
                       <span>{t.predictionColumn}</span>
                     </div>
                   </th>
@@ -399,7 +399,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                       </td>
 
                       {/* Modal Price */}
-                      <td className="px-4 py-3 font-black text-emerald-800 dark:text-emerald-400 text-sm">
+                      <td className="px-4 py-3 font-black text-sky-800 dark:text-sky-400 text-sm">
                         ₹{rate.modalPricePerKg} / kg
                       </td>
 
@@ -417,7 +417,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                       <td className="px-4 py-3">
                         <span
                           className={`font-semibold inline-flex items-center gap-0.5 ${
-                            rate.changePercent >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                            rate.changePercent >= 0 ? 'text-sky-700 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'
                           }`}
                         >
                           {rate.changePercent >= 0 ? '+' : ''}{rate.changePercent}%
@@ -425,17 +425,17 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                       </td>
 
                       {/* SEPARATE PREDICTION COLUMN */}
-                      <td className="px-4 py-3 bg-emerald-50/60 dark:bg-emerald-950/40 border-x border-emerald-200 dark:border-emerald-800">
+                      <td className="px-4 py-3 bg-sky-50/60 dark:bg-sky-950/40 border-x border-sky-200 dark:border-sky-800">
                         <div className="flex flex-col gap-1.5">
                           <div className="flex items-center gap-2">
-                            <span className="font-black text-emerald-800 dark:text-emerald-300 text-sm">
+                            <span className="font-black text-sky-800 dark:text-sky-300 text-sm">
                               ₹{pred.predictedModal7Day}
                               <span className="text-[10px] font-semibold text-stone-600 dark:text-stone-300">/kg</span>
                             </span>
                             <span
                               className={`inline-flex items-center text-[10px] font-black px-1.5 py-0.5 rounded ${
                                 isBullish
-                                  ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
+                                  ? 'bg-sky-100 dark:bg-sky-900/90 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-600'
                                   : isBearish
                                   ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
                                   : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
@@ -447,9 +447,9 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedPredictionRateId(rate.id)}
-                            className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-2 py-0.5 rounded-lg border border-emerald-600 dark:border-emerald-500 transition cursor-pointer w-fit shadow-xs"
+                            className="inline-flex items-center gap-1 text-[11px] font-black text-white bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 px-2 py-0.5 rounded-lg border border-sky-600 dark:border-sky-500 transition cursor-pointer w-fit shadow-xs"
                           >
-                            <Sparkles className="w-3 h-3 text-emerald-200" />
+                            <Sparkles className="w-3 h-3 text-sky-200" />
                             <span>{currentLang === 'hi' ? 'पूर्वानुमान देखें' : currentLang === 'mr' ? 'दर अंदाज पहा' : 'View 7D Forecast'}</span>
                           </button>
                         </div>
@@ -457,8 +457,8 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
 
                       {/* Official Verified Status */}
                       <td className="px-4 py-3 text-right">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/70 px-2 py-0.5 rounded border border-sky-200 dark:border-sky-800">
+                          <CheckCircle2 className="w-3 h-3 text-sky-600 dark:text-sky-400" />
                           <span>Official</span>
                         </span>
                       </td>
@@ -489,7 +489,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             </div>
             <button
               onClick={() => setActiveTab('new-gate-pass')}
-              className="w-full sm:w-auto px-3.5 py-2 bg-emerald-700 text-white text-xs font-semibold rounded-lg hover:bg-emerald-800 transition cursor-pointer"
+              className="w-full sm:w-auto px-3.5 py-2 bg-sky-700 text-white text-xs font-semibold rounded-lg hover:bg-sky-800 transition cursor-pointer"
             >
               + {t.generateGatePass}
             </button>
@@ -501,7 +501,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
               <p>No gate passes issued yet.</p>
               <button
                 onClick={() => setActiveTab('new-gate-pass')}
-                className="text-emerald-700 font-bold hover:underline"
+                className="text-sky-700 font-bold hover:underline"
               >
                 Create an official electronic pass
               </button>
@@ -515,7 +515,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                       <span className="font-mono font-bold text-stone-900 bg-stone-100 px-2 py-0.5 rounded">
                         {pass.passNumber}
                       </span>
-                      <span className="font-bold text-emerald-800 text-sm">{pass.commodity}</span>
+                      <span className="font-bold text-sky-800 text-sm">{pass.commodity}</span>
                     </div>
                     <p className="text-stone-600">
                       Farmer: <strong>{pass.farmerName}</strong> &rarr; Buyer: <strong>{pass.vendorName}</strong>
@@ -531,14 +531,14 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
                       <strong className="text-sm font-bold text-stone-900">
                         ₹{pass.totalAmount.toLocaleString('en-IN')}
                       </strong>
-                      <span className="text-[10px] text-emerald-700 block">
+                      <span className="text-[10px] text-sky-700 block">
                         Cess: ₹{pass.mandiFeeAmount}
                       </span>
                     </div>
 
                     <button
                       onClick={() => onViewGatePass(pass)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg text-xs transition"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg text-xs transition"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>{t.viewGatePass}</span>
@@ -698,7 +698,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
             </div>
 
             {/* Calculations preview */}
-            <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 space-y-1.5 text-xs">
+            <div className="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 rounded-xl p-4 space-y-1.5 text-xs">
               <div className="flex justify-between text-stone-700 dark:text-stone-200">
                 <span>{t.totalDealAmount}:</span>
                 <strong>₹{previewTotalAmount.toLocaleString('en-IN')}</strong>
@@ -719,7 +719,7 @@ export const ApmcView: React.FC<ApmcViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="w-full sm:w-auto px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-sm cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg shadow-sm cursor-pointer"
               >
                 {t.generateGatePass}
               </button>

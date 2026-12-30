@@ -57,14 +57,14 @@ export const MandiRateMobileCards: React.FC<MandiRateMobileCardsProps> = ({
                     {displayName}
                   </h4>
                   {showOfficialBadge && (
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-                      <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/70 px-1.5 py-0.5 rounded border border-sky-200 dark:border-sky-800">
+                      <CheckCircle2 className="w-2.5 h-2.5 text-sky-600 dark:text-sky-400" />
                       <span>Official</span>
                     </span>
                   )}
                 </div>
                 <p className="text-[11px] text-stone-500 dark:text-stone-400 flex items-center gap-1 mt-0.5 truncate">
-                  <MapPin className="w-3 h-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <MapPin className="w-3 h-3 shrink-0 text-sky-600 dark:text-sky-400" />
                   <span className="truncate">
                     {rate.mandiName} · {rate.district}
                   </span>
@@ -72,13 +72,13 @@ export const MandiRateMobileCards: React.FC<MandiRateMobileCardsProps> = ({
               </div>
 
               <div className="text-right shrink-0">
-                <div className="font-black text-emerald-800 dark:text-emerald-300 text-base leading-none">
+                <div className="font-black text-sky-800 dark:text-sky-300 text-base leading-none">
                   ₹{rate.modalPricePerKg}
                   <span className="text-[10px] font-semibold text-stone-500 dark:text-stone-400">/kg</span>
                 </div>
                 <span
                   className={`inline-block text-[10px] font-bold mt-0.5 ${
-                    isPositive24h ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                    isPositive24h ? 'text-sky-700 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'
                   }`}
                 >
                   24h: {isPositive24h ? '+' : ''}
@@ -112,9 +112,9 @@ export const MandiRateMobileCards: React.FC<MandiRateMobileCardsProps> = ({
             </div>
 
             {/* 7D Forecast Strip + Button */}
-            <div className="flex items-center justify-between gap-2 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl p-2.5">
+            <div className="flex items-center justify-between gap-2 bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 rounded-xl p-2.5">
               <div className="min-w-0">
-                <span className="block text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wide">
+                <span className="block text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wide">
                   {t.predictionColumn}
                 </span>
                 <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
@@ -124,7 +124,7 @@ export const MandiRateMobileCards: React.FC<MandiRateMobileCardsProps> = ({
                   <span
                     className={`inline-flex items-center text-[10px] font-black px-1.5 py-0.5 rounded ${
                       isBullish
-                        ? 'bg-emerald-100 dark:bg-emerald-900/90 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600'
+                        ? 'bg-sky-100 dark:bg-sky-900/90 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-600'
                         : isBearish
                         ? 'bg-rose-100 dark:bg-rose-900/90 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-600'
                         : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
@@ -139,9 +139,9 @@ export const MandiRateMobileCards: React.FC<MandiRateMobileCardsProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectPrediction(rate.id)}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-3 py-2 rounded-lg transition active:scale-95 shrink-0 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 px-3 py-2 rounded-lg transition active:scale-95 shrink-0 cursor-pointer shadow-xs"
               >
-                <Sparkles className="w-3.5 h-3.5 text-emerald-200" />
+                <Sparkles className="w-3.5 h-3.5 text-sky-200" />
                 <span>
                   {actionLabel ||
                     (currentLang === 'hi'
